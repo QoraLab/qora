@@ -11,7 +11,8 @@
   },
   "scripts": {
     "test": "node --experimental-strip-types --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "vectors": "node --experimental-strip-types scripts/vectors.ts"
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",

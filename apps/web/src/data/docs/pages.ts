@@ -223,7 +223,7 @@ const specification: DocPage = {
     { type: "h2", id: "derivation", text: "Key derivation" },
     {
       type: "p",
-      text: "Byte strings are concatenated (‖). Tags are UTF-8 strings. Integers are big-endian: `u32` is 4 bytes, `u16` 2 bytes, `u8` 1 byte. `gen` is the tree generation: `0, 1, 2…` for operation trees and `0x80000000 | n` for ColdNote trees.",
+      text: "Byte strings are concatenated (‖). Tags are UTF-8 strings. Integers are big-endian: `u32` is 4 bytes, `u16` 2 bytes, `u8` 1 byte. `gen` is the tree generation: `0, 1, 2…` for operation trees and `0x80000000 + n` for ColdNote trees. The flag is added, which equals bitwise OR for every valid `n` below `2^31`.",
     },
     {
       type: "code",
