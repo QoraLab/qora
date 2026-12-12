@@ -133,7 +133,7 @@ export const Welcome = () => {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <motion.div variants={stagger(0.07)} initial="hidden" animate="show" className="flex flex-col items-center">
+    <motion.div variants={stagger(0.07)} initial={false} animate="show" className="flex flex-col items-center">
       <motion.p variants={fadeUp} className="font-display text-accent text-[0.75rem] tracking-[0.16em] uppercase">
         Qora app · BNB Chain
       </motion.p>

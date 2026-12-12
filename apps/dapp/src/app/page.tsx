@@ -17,7 +17,6 @@ import { Progress } from "@/components/ui/progress";
 import { Tile } from "@/components/ui/tile";
 import { chainName, explorerFor } from "@/config/chains";
 import { useChainActivity } from "@/hooks/use-chain-activity";
-import { useMounted } from "@/hooks/use-mounted";
 import { useStored } from "@/hooks/use-stored";
 import { useVault } from "@/hooks/use-vault";
 import { formatAmount, shortAddress } from "@/lib/format";
@@ -30,14 +29,13 @@ const KEYS = 1024;
 const REKEY_AT = KEYS - 900;
 
 export default function VaultPage() {
-  const mounted = useMounted();
   const state = useVault();
   const scope = state.mode === "demo" ? "demo" : String(state.chainId ?? 0);
   const localActivity = useStored(() => (state.owner ? storage.getActivity(state.owner, scope) : []), [state.owner, scope]) ?? [];
   const { items: activity } = useChainActivity(state, localActivity);
   const unlocked = useSession((s) => Boolean(state.owner && s.unlockedFor === state.owner.toLowerCase()));
 
-  if (mounted && state.mode === "disconnected") return <Welcome />;
+  if (state.mode === "disconnected") return <Welcome />;
 
   const left = KEYS - state.nextLeaf;
   const reserveTone = left < 50 ? "danger" : left <= REKEY_AT ? "warn" : "accent";
@@ -56,12 +54,14 @@ export default function VaultPage() {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
           {state.profile && !state.profile.backedUpAt && (
             <Tile className="border-warn/40 bg-warn/[0.06] md:col-span-2 lg:col-span-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <TriangleAlert className="text-warn size-5 shrink-0" />
-                <p className="text-ink-soft flex-1 text-[0.9375rem]">
-                  Your vault key is not backed up. If this device is lost, funds wait {Math.round(state.inactivityDays)} days for the recovery address. It takes a minute.
-                </p>
-                <ButtonLink href="/backup">Back up now</ButtonLink>
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <div className="flex items-start gap-3">
+                  <TriangleAlert className="text-warn size-5 shrink-0" />
+                  <p className="text-ink-soft text-[0.9375rem] leading-[1.5]">
+                    Your vault key is not backed up. If this device is lost, funds wait {Math.round(state.inactivityDays)} days for the recovery address. It takes a minute.
+                  </p>
+                </div>
+                <ButtonLink href="/backup" className="w-full sm:ml-auto sm:w-auto">Back up now</ButtonLink>
               </div>
             </Tile>
           )}
