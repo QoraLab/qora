@@ -55,5 +55,24 @@ report on the receipt helpers.
 
 ## Deployments
 
-No addresses yet. Published addresses will be verified on BscScan and listed on
-the website's Contracts and Status pages.
+BSC testnet (chain 97), verified on BscScan:
+
+| Contract | Address |
+| --- | --- |
+| `QoraFactory` | `0x31bB445e596605f2D65c4F7B4395967a2f1C9579` |
+| `QoraVault` implementation | `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D` |
+| `tUSDT` mock | `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99` |
+| `tUSDC` mock | `0xEF475adff8B61c3E367172779717F1b1c4518AE1` |
+| Fee-on-transfer mock | `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc` |
+
+No mainnet deployment. Test tokens have no value.
+
+Deploy with a testnet-only key in the environment; never commit it:
+
+```bash
+export DEPLOYER_PRIVATE_KEY=0x...
+export BSC_TESTNET_RPC_URL=https://...
+forge script script/Deploy.s.sol:Deploy --rpc-url "$BSC_TESTNET_RPC_URL" --broadcast --non-interactive --start-fresh --legacy
+```
+
+The script sets a 1 gwei gas price because some testnet RPCs return a near-zero estimate.
