@@ -290,7 +290,7 @@ node     = H("QORA/NODE" ‖ left ‖ right)`,
 const contracts: DocPage = {
   slug: "contracts",
   title: "Contracts",
-  lead: "Three contracts make up Qora: a factory, one vault clone per wallet, and a receipt token per deposited asset.",
+  lead: "Four contracts make up Qora: a WOTS+ verifier library, a factory, one vault clone per wallet, and a non-transferable receipt token per deposited asset.",
   blocks: [
     { type: "h2", id: "deployments", text: "Deployments" },
     {
@@ -303,7 +303,7 @@ const contracts: DocPage = {
     },
     {
       type: "p",
-      text: "Addresses will be published here and verified on [BscScan](https://bscscan.com). Only trust addresses listed on this page.",
+      text: "The contracts are implemented in `contracts/` and covered by Foundry tests that read the same vectors as the SDK. They have not been audited or deployed. Addresses will be published here and verified on [BscScan](https://bscscan.com). Only trust addresses listed on this page.",
     },
     { type: "h2", id: "interface", text: "Vault interface (draft)" },
     {
@@ -326,6 +326,8 @@ interface IQoraFactory {
     function createVault(bytes32 opsRoot, bytes32 voucherRoot, bytes32 pubSeed,
                          bytes32 voucherPubSeed, address recovery) external returns (address);
     function vaultOf(address owner) external view returns (address);
+    function vaultImplementation() external view returns (address);
+    function inactivityPeriod() external view returns (uint64);
 }
 
 interface IQoraVault {
@@ -352,6 +354,8 @@ interface IQoraVault {
     function inactivityPeriod() external view returns (uint64);
     function balanceOf(address token) external view returns (uint256);
     function voucherBudget(address token) external view returns (uint256);
+    function receiptOf(address token) external view returns (address);
+    function factory() external view returns (address);
     function deployBlock() external view returns (uint64);   // where history starts
 
     // Every state change emits an event; the app builds history from them.
@@ -502,7 +506,7 @@ const token: DocPage = {
 const status: DocPage = {
   slug: "status",
   title: "Status",
-  lead: "Qora is in development: the website, documentation, app and SDK are built; contracts, audits and the desktop app are not live yet.",
+  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are not deployed or audited yet, and the desktop app is not live.",
   blocks: [
     { type: "h2", id: "components", text: "Components" },
     {
@@ -512,7 +516,7 @@ const status: DocPage = {
         ["Website and documentation", "Live", "Dec 2026"],
         ["App (web)", "Testnet-ready, demo mode", "Dec 2026"],
         ["SDK (TypeScript)", "Draft, unaudited", "Dec 2026"],
-        ["Contracts", "In development, not deployed", "—"],
+        ["Contracts", "Implemented, not deployed", "Dec 2026"],
         ["Desktop app (Tauri)", "Planned", "—"],
         ["Independent audit", "Not started", "—"],
         ["$QORA token", "Not launched", "—"],

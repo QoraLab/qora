@@ -9,7 +9,7 @@ Qora is a self-custody vault where every outbound action needs two independent k
 
 A stolen wallet key, a leaked wallet seed, or a future quantum attack on ECDSA is not enough to drain a vault. The second key is derived on the user's device from a separate 24-word mnemonic and never leaves the client.
 
-> **Status:** contracts are in development and have not been audited. Nothing is deployed. Testnet and demo mode only. Do not use with real funds.
+> **Status:** contracts are implemented and tested but have not been audited or deployed. Nothing is live. Testnet and demo mode only. Do not use with real funds.
 
 ## Architecture
 
@@ -87,7 +87,7 @@ The Solidity verifier in `contracts/src/WotsVerifier.sol` recomputes the same ro
 | `apps/dapp` | `@qora/dapp` | Web app: onboarding, vault, deposit, send, ColdNotes, settings |
 | `apps/desktop` | `@qora/desktop` | Desktop app interface on preview data, Tauri v2 shell |
 | `packages/sdk` | `@qora/sdk` | WOTS+, Merkle tree, digests, draft ABI, encrypted keystore |
-| `contracts/` | — | Foundry project: WOTS+ verifier; vault, factory, receipt in development |
+| `contracts/` | — | Foundry project: WOTS+ verifier, vault, factory, receipt; Foundry tests green; not deployed |
 
 ## Quick start
 
