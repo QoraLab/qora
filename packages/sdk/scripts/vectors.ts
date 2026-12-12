@@ -134,8 +134,8 @@ const main = async () => {
     { name: "withdraw", action: Action.Withdraw, leaf: 0, token: TOKEN, amount: AMOUNT },
     { name: "send", action: Action.Send, leaf: 1, token: TOKEN, to: TO, amount: AMOUNT },
     { name: "fundColdNotes", action: Action.FundVouchers, leaf: 2, token: TOKEN, amount: AMOUNT, extra: expiryWord },
-    { name: "rekey", action: Action.Rekey, leaf: 3, extra: rekey },
-    { name: "setRecovery", action: Action.SetRecovery, leaf: 4, to: RECOVERY },
+    { name: "setRecovery", action: Action.SetRecovery, leaf: 3, to: RECOVERY },
+    { name: "rekey", action: Action.Rekey, leaf: 4, extra: rekey },
   ];
 
   const actions: ActionVector[] = definitions.map((definition) => {
