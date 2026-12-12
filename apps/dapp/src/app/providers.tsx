@@ -47,7 +47,7 @@ export const Providers = ({ children }: { children: ReactNode }) => {
         appearance: {
           theme: "#000000",
           accentColor: "#bbfc9e",
-          logo: "/assets/logo-glyph.svg",
+          logo: "/assets/logo.svg",
           landingHeader: "Sign in to Qora",
           loginMessage: "Your wallet owns the vault. Your vault key stays separate, on this device.",
           showWalletLoginFirst: false,

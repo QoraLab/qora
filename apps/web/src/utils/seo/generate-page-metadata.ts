@@ -82,12 +82,9 @@ export function generateMetadata({
       images: [{ url: ogImage, alt: siteConfig.ogImageAlt }],
     },
     icons: {
-      /* The rounded mark, with its corners clear, for a browser tab; the full
-         square for the platforms that mask it themselves. */
+      /* The full green mark for the tab and the platforms that mask it; the
+         PNG sizes cover older browsers. `src/app/icon.svg` is linked by Next. */
       icon: [
-        /* `/favicon.ico` itself comes from `src/app/favicon.ico`, which Next
-           serves and links on its own — naming it here too would put the same
-           file in the head twice. */
         { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
         { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
         { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },

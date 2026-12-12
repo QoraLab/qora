@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+<title>Qora</title>
+<defs><linearGradient id="mint" gradientUnits="userSpaceOnUse" x2="0%" y2="100%"><stop stop-color="#d4fdd0"/><stop offset=".48" stop-color="#c9fcc0"/><stop offset="1" stop-color="#affb94"/></linearGradient></defs>
+<rect width="1254" height="1254" fill="url(#mint)"/>
+<path fill="black" d="M544 344 A108 108 0 0 1 710 344 A105 105 0 0 1 843 436 A103 103 0 0 1 897 594 A104 104 0 0 1 849 753 A104 104 0 0 1 708 848 Q686 871 663 880 V960 A36 36 0 0 1 591 960 V880 Q568 871 546 848 A104 104 0 0 1 405 753 A104 104 0 0 1 357 594 A103 103 0 0 1 411 436 A105 105 0 0 1 544 344Z"/>
+<path fill="none" stroke="url(#mint)" stroke-width="32" stroke-linecap="round" d="M453 596H801 M627 420V772 M504 473L750 719 M504 719L750 473" style="stroke:url(#mint)"/>
+</svg>

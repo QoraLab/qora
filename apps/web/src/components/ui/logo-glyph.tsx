@@ -1,87 +1,41 @@
 "use client";
 
 /**
- * The mark inside the header's lime tile — a seed head drawn as eight rays
- * around a core, with the stem running down.
+ * The official Qora mark: a seed head cut out of a black canopy, with the stem
+ * running down. The mark arrives with a short spring and turns slightly under
+ * the pointer.
  *
- * It opens the way the flower does: the core first, then the rays one after
- * the next, swinging out from the middle. Under the pointer the whole glyph
- * turns a few degrees, as the head does when it catches the light.
- *
- * Drawn here rather than loaded as a file because the rays have to move
- * separately, and an `<img>` has no inside.
+ * Drawn here rather than loaded as a file so the header can animate it.
  */
 
-import { animated, useSprings, useSpring } from "@react-spring/web";
-import { useEffect } from "react";
+import { animated, useSpring } from "@react-spring/web";
 
 import { useArrived } from "@/components/common/flight/arrival";
 
-/** The eight rays and the stem, in the order they open. */
-const RAYS = [
-  "M12 5.88V1.44",
-  "M14.46 6.9L17.6 3.76",
-  "M15.48 9.36H19.92",
-  "M14.46 11.82L17.6 14.96",
-  "M9.54 11.82L6.4 14.96",
-  "M8.52 9.36H4.08",
-  "M9.54 6.9L6.4 3.76",
-  "M12 12.84V22.8",
-];
-
-const STEP = 52;
-const OPENING = { tension: 220, friction: 20 };
+/** The official mark, cropped to its bounds. */
+const MARK =
+  "M544 344 A108 108 0 0 1 710 344 A105 105 0 0 1 843 436 A103 103 0 0 1 897 594 A104 104 0 0 1 849 753 A104 104 0 0 1 708 848 Q686 871 663 880 V960 A36 36 0 0 1 591 960 V880 Q568 871 546 848 A104 104 0 0 1 405 753 A104 104 0 0 1 357 594 A103 103 0 0 1 411 436 A105 105 0 0 1 544 344ZM802 580 A16 16 0 0 1 802 612 L665.6274 612L761.3503 707.7229 A16 16 0 0 1 738.7229 730.3503 L643 634.6274L643 771 A16 16 0 0 1 611 771 L611 634.6274L515.2771 730.3503 A16 16 0 0 1 492.6497 707.7229 L588.3726 612L452 612 A16 16 0 0 1 452 580 L588.3726 580L492.6497 484.2771 A16 16 0 0 1 515.2771 461.6497 L611 557.3726L611 421 A16 16 0 0 1 643 421 L643 557.3726L738.7229 461.6497 A16 16 0 0 1 761.3503 484.2771 L665.6274 580Z";
 
 export const LogoGlyph = ({ className = "" }: { className?: string }) => {
   const live = useArrived();
 
-  const [core] = useSpring(
+  const [style] = useSpring(
     () => ({ shown: live ? 1 : 0, config: { tension: 260, friction: 22 } }),
     [live],
   );
 
-  const [rays, api] = useSprings(RAYS.length, () => ({
-    out: 0,
-    config: OPENING,
-  }));
-
-  useEffect(() => {
-    if (!live) return;
-    api.start((index) => ({ out: 1, delay: 120 + index * STEP }));
-  }, [live, api]);
-
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden
-      className={className}
-      /* The turn belongs to the whole mark, so it lives on the group and not
-         on the rays, which are busy opening. */
-    >
-      <g className="origin-center transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:rotate-45">
-        {RAYS.map((d, index) => (
-          <animated.path
-            key={d}
-            d={d}
-            stroke="#04090E"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            style={{
-              opacity: rays[index].out,
-              transformOrigin: "12px 9.36px",
-              transform: rays[index].out.to(
-                (value) => `rotate(${(1 - value) * -38}deg) scale(${0.3 + value * 0.7})`,
-              ),
-            }}
-          />
-        ))}
-        <animated.circle
-          cx="12"
-          cy="9.36"
-          r="0.9"
-          fill="#04090E"
-          style={{ opacity: core.shown, transform: core.shown.to((v) => `scale(${v})`), transformOrigin: "12px 9.36px" }}
+    <svg viewBox="307 332 640 640" aria-hidden className={className}>
+      <g className="origin-center transition-transform duration-[var(--duration-normal)] ease-[var(--ease-entrance)] group-hover:rotate-12">
+        <animated.path
+          d={MARK}
+          fill="#000"
+          fillRule="evenodd"
+          style={{
+            opacity: style.shown,
+            transform: style.shown.to((value) => `scale(${0.88 + value * 0.12})`),
+            transformOrigin: "627px 652px",
+          }}
         />
       </g>
     </svg>

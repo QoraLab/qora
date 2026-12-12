@@ -1,14 +1,14 @@
 {
-  "name": "Stemline — send first, be seen later",
-  "short_name": "Stemline",
-  "description": "Stemline carries your transaction along a private relay path before it ever touches the public mempool.",
+  "name": "Qora — lose the key, keep the vault",
+  "short_name": "Qora",
+  "description": "Quantum-resistant vaults for BEP-20 tokens on BNB Smart Chain.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#010b24",
-  "theme_color": "#010b24",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/android-icon-36x36.png",
