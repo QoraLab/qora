@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+package-lock.json
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/

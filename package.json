@@ -1,0 +1,32 @@
+{
+  "name": "qora",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @qora/web",
+    "dev:app": "npm run dev -w @qora/dapp",
+    "build": "npm run build -w @qora/web && npm run build -w @qora/dapp && npm run build -w @qora/desktop",
+    "typecheck": "npm run typecheck -w @qora/sdk && npm run typecheck -w @qora/dapp && npm run typecheck -w @qora/desktop",
+    "lint": "eslint apps/dapp apps/desktop packages/sdk && npm run lint -w @qora/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:sdk": "npm run test -w @qora/sdk",
+    "dev:desktop": "npm run dev -w @qora/desktop",
+    "tauri:dev": "npm run tauri -w @qora/desktop -- dev",
+    "tauri:build": "npm run tauri -w @qora/desktop -- build"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "16.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0"
+  }
+}

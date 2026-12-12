@@ -1,0 +1,113 @@
+@import "tailwindcss" source("../");
+
+/* Tier 1 — the shared primitives from apps/web, except the backdrop: the app
+   sits on black like the website's dark sections. */
+:root {
+  --raw-color-void-950: #000000;
+  --raw-color-void-900: #0a0a0a;
+  --raw-color-void-800: #161616;
+  --raw-color-lime-300: #bbfc9e;
+  --raw-color-ink-950: #050b14;
+  --raw-color-sky-300: #9fd0fe;
+  --raw-color-amber-400: #ffa724;
+  --raw-color-rose-400: #ff7a8a;
+  --raw-color-white-a04: rgba(255, 255, 255, 0.04);
+  --raw-color-white-a06: rgba(255, 255, 255, 0.06);
+  --raw-color-white-a10: rgba(255, 255, 255, 0.1);
+  --raw-color-white-a12: rgba(255, 255, 255, 0.12);
+  --raw-color-white-a16: rgba(255, 255, 255, 0.16);
+  --raw-color-white-a40: rgba(255, 255, 255, 0.4);
+  --raw-color-white-a62: rgba(255, 255, 255, 0.62);
+  --raw-color-white-a80: rgba(255, 255, 255, 0.8);
+  --raw-color-white-a92: rgba(255, 255, 255, 0.92);
+  --raw-color-black-a35: rgba(0, 0, 0, 0.35);
+
+  /* Tier 2 — semantic roles. */
+  --page: var(--raw-color-void-950);
+  --page-raised: var(--raw-color-void-900);
+  --accent: var(--raw-color-lime-300);
+  --on-accent: var(--raw-color-ink-950);
+  --info: var(--raw-color-sky-300);
+  --warn: var(--raw-color-amber-400);
+  --danger: var(--raw-color-rose-400);
+  --surface: var(--raw-color-white-a04);
+  --surface-strong: var(--raw-color-white-a06);
+  --surface-hover: var(--raw-color-white-a10);
+  --line: var(--raw-color-white-a12);
+  --line-strong: var(--raw-color-white-a16);
+  --ink: var(--raw-color-white-a92);
+  --ink-soft: var(--raw-color-white-a80);
+  --ink-muted: var(--raw-color-white-a62);
+  --ink-quiet: var(--raw-color-white-a40);
+  --code: var(--raw-color-black-a35);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-page-raised: var(--page-raised);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-quiet: var(--ink-quiet);
+  --color-code: var(--code);
+  --font-sans: var(--font-onest);
+  --font-display: var(--font-chakra-petch);
+  --font-script: var(--font-my-soul);
+  --radius-panel: 0.375rem;
+  --radius-tile: 0.875rem;
+}
+
+html {
+  background: var(--page);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink-soft);
+  font-family: var(--font-onest), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scan {
+  0%, 100% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+}
+
+/* Room for the phone tab bar under sheets and toasts. */
+html {
+  scroll-padding-bottom: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

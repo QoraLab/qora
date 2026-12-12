@@ -1,0 +1,25 @@
+{
+  "name": "@qora/sdk",
+  "version": "0.1.0-draft",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@scure/bip39": "^1.6.0",
+    "viem": "^2.30.0",
+    "hash-wasm": "^4.12.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
