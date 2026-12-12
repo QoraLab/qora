@@ -1,4 +1,3 @@
-import { createConfig as createPrivyWagmiConfig } from "@privy-io/wagmi";
 import { createConfig, http, type CreateConnectorFn } from "wagmi";
 import { bsc, bscTestnet } from "wagmi/chains";
 import { injected, walletConnect } from "wagmi/connectors";
@@ -28,14 +27,12 @@ if (WALLETCONNECT_ID) {
 /** Privy handles login (email, Google, passkey, external wallets) when an App ID is set. */
 export const PRIVY_APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID || "";
 
-const transports = {
+export const transports = {
   [bscTestnet.id]: http(process.env.NEXT_PUBLIC_RPC_97 || undefined),
   [bsc.id]: http(process.env.NEXT_PUBLIC_RPC_56 || undefined),
 };
 
-/** wagmi config used under Privy: Privy supplies the connectors. */
-export const privyWagmiConfig = createPrivyWagmiConfig({ chains: SUPPORTED_CHAINS, transports, ssr: true });
-
+/** Wallet-only config: injected wallets and WalletConnect, no auth provider. */
 export const wagmiConfig = createConfig({
   chains: SUPPORTED_CHAINS,
   connectors,

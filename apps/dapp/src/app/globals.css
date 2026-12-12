@@ -17,6 +17,7 @@
   --raw-color-white-a12: rgba(255, 255, 255, 0.12);
   --raw-color-white-a16: rgba(255, 255, 255, 0.16);
   --raw-color-white-a40: rgba(255, 255, 255, 0.4);
+  --raw-color-white-a55: rgba(255, 255, 255, 0.55);
   --raw-color-white-a62: rgba(255, 255, 255, 0.62);
   --raw-color-white-a80: rgba(255, 255, 255, 0.8);
   --raw-color-white-a92: rgba(255, 255, 255, 0.92);
@@ -38,7 +39,7 @@
   --ink: var(--raw-color-white-a92);
   --ink-soft: var(--raw-color-white-a80);
   --ink-muted: var(--raw-color-white-a62);
-  --ink-quiet: var(--raw-color-white-a40);
+  --ink-quiet: var(--raw-color-white-a55);
   --code: var(--raw-color-black-a35);
 }
 

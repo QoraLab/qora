@@ -13,6 +13,7 @@ import { SITE_URL } from "@/config/contracts";
 import { useMounted } from "@/hooks/use-mounted";
 import { shortAddress } from "@/lib/format";
 import { fadeUp, stagger } from "@/lib/motion";
+import { pendingSignIn, usePrivyGate } from "@/app/privy-gate-context";
 
 const ConnectorIcon = ({ connector }: { connector: Connector }) =>
   connector.icon ? (
@@ -202,6 +203,12 @@ const PrivyConnectButton = ({ large = false }: { large?: boolean }) => {
   const { address, isConnected, chainId } = useAccount();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!ready || !mounted || !pendingSignIn.current) return;
+    pendingSignIn.current = false;
+    if (!authenticated) login();
+  }, [ready, mounted, authenticated, login]);
+
   if (!mounted || !ready) return <Button disabled className={large ? "h-12 px-7" : ""}>Connect wallet</Button>;
 
   const supported = SUPPORTED_CHAINS.some((c) => c.id === chainId);
@@ -235,4 +242,29 @@ const PrivyConnectButton = ({ large = false }: { large?: boolean }) => {
   );
 };
 
-export const ConnectButton = PRIVY_APP_ID ? PrivyConnectButton : InjectedConnectButton;
+/**
+ * Before Privy's chunk arrives the gate renders a plain button; the first
+ * click loads the SDK and continues straight into sign-in.
+ */
+const GatedPrivyConnectButton = ({ large = false }: { large?: boolean }) => {
+  const { ready, loading, activate } = usePrivyGate();
+
+  if (ready) return <PrivyConnectButton large={large} />;
+
+  return (
+    <Button
+      onClick={() => {
+        pendingSignIn.current = true;
+        activate();
+      }}
+      disabled={loading}
+      aria-busy={loading}
+      className={large ? "h-12 px-7" : "max-sm:px-4"}
+    >
+      <Wallet className="size-4" />
+      {loading ? "Preparing sign-in" : <>Connect<span className="max-sm:hidden"> wallet</span></>}
+    </Button>
+  );
+};
+
+export const ConnectButton = PRIVY_APP_ID ? GatedPrivyConnectButton : InjectedConnectButton;
