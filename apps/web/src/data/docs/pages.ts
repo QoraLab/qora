@@ -298,8 +298,12 @@ const contracts: DocPage = {
       head: ["Network", "Chain ID", "Factory", "Status"],
       rows: [
         ["BNB Smart Chain", "56", "—", "Not deployed"],
-        ["BNB Smart Chain testnet", "97", "—", "Not deployed"],
+        ["BNB Smart Chain testnet", "97", "0x31bB445e596605f2D65c4F7B4395967a2f1C9579", "Deployed, verified"],
       ],
+    },
+    {
+      type: "p",
+      text: "The vault implementation is `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`. Test tokens have no value: `tUSDT` `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`, `tUSDC` `0xEF475adff8B61c3E367172779717F1b1c4518AE1`, fee token `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`.",
     },
     {
       type: "p",
@@ -506,7 +510,7 @@ const token: DocPage = {
 const status: DocPage = {
   slug: "status",
   title: "Status",
-  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are not deployed or audited yet, and the desktop app is not live.",
+  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are deployed on BSC testnet but not audited, and mainnet is not deployed.",
   blocks: [
     { type: "h2", id: "components", text: "Components" },
     {
@@ -516,7 +520,7 @@ const status: DocPage = {
         ["Website and documentation", "Live", "Dec 2026"],
         ["App (web)", "Testnet-ready, demo mode", "Dec 2026"],
         ["SDK (TypeScript)", "Draft, unaudited", "Dec 2026"],
-        ["Contracts", "Implemented, not deployed", "Dec 2026"],
+        ["Contracts", "Testnet deployed, not audited", "Dec 2026"],
         ["Desktop app (Tauri)", "Planned", "—"],
         ["Independent audit", "Not started", "—"],
         ["$QORA token", "Not launched", "—"],
