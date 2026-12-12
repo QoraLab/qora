@@ -59,7 +59,7 @@ library WotsVerifier {
     /// @dev 64 digest nibbles plus the 3-nibble checksum, high nibble first.
     function _digits(bytes32 digest) private pure returns (uint8[67] memory digits) {
         uint256 digestWord = uint256(digest);
-        uint256 checksum;
+        uint256 checksum = 0;
 
         unchecked {
             for (uint256 i; i < 64; ++i) {
