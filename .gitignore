@@ -12,6 +12,7 @@ apps/desktop/src-tauri/gen/
 contracts/out/
 contracts/cache/
 contracts/broadcast/*/31337/
+foundry.lock
 # env and secrets
 .env
 .env.*

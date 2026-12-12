@@ -77,6 +77,8 @@ keccak256(abi.encode(
 
 Action codes: `1` withdraw, `2` send, `3` fund ColdNotes, `4` re-key, `5` set recovery.
 
+The Solidity verifier in `contracts/src/WotsVerifier.sol` recomputes the same root. Its Foundry tests read the JSON vectors written by the SDK, so a change to hashing, tags or tree indexing has to keep both sides green.
+
 ## Repository
 
 | Path | Package | What |
@@ -85,11 +87,11 @@ Action codes: `1` withdraw, `2` send, `3` fund ColdNotes, `4` re-key, `5` set re
 | `apps/dapp` | `@qora/dapp` | Web app: onboarding, vault, deposit, send, ColdNotes, settings |
 | `apps/desktop` | `@qora/desktop` | Desktop app interface on preview data, Tauri v2 shell |
 | `packages/sdk` | `@qora/sdk` | WOTS+, Merkle tree, digests, draft ABI, encrypted keystore |
-| `contracts/` | — | Foundry project: verifier, vault, factory, receipt (in development) |
+| `contracts/` | — | Foundry project: WOTS+ verifier; vault, factory, receipt in development |
 
 ## Quick start
 
-Node 20.19+ (22 recommended), npm workspaces.
+Node 20.19+ (22 recommended), npm workspaces. Foundry for the contracts.
 
 ```bash
 npm install
@@ -100,6 +102,7 @@ npm run test:sdk
 npm run typecheck
 npm run lint
 npm run build
+forge test --root contracts   # WOTS+ verifier against the SDK vectors
 ```
 
 The dApp runs in **demo mode** when no factory address is configured: real keys and signatures, simulated balances. To connect a chain, copy `apps/dapp/.env.example` to `.env.local` and set the public factory and RPC values.

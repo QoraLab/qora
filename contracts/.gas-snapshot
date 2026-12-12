@@ -1,0 +1,8 @@
+WotsVerifierTest:testActionVectors() (gas: 13901001)
+WotsVerifierTest:testFuzzFlippedAuthNode(uint8,uint8) (runs: 256, μ: 7009421, ~: 7009680)
+WotsVerifierTest:testFuzzFlippedChainByte(uint8,uint8) (runs: 256, μ: 7009097, ~: 7008964)
+WotsVerifierTest:testRejectsLeafOutOfRange() (gas: 434665)
+WotsVerifierTest:testRejectsMalformedAuthPath() (gas: 434388)
+WotsVerifierTest:testTamperedVectorsFail() (gas: 11599932)
+WotsVerifierTest:testVerificationGas() (gas: 7010356)
+WotsVerifierTest:testVoucherVectors() (gas: 8713666)
