@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "vectors": "npm run vectors -w @qora/sdk",
     "abi": "npm run abi -w @qora/sdk",
+    "testnet:e2e": "npm run testnet:e2e -w @qora/sdk",
     "test:sdk": "npm run test -w @qora/sdk",
     "dev:desktop": "npm run dev -w @qora/desktop",
     "tauri:dev": "npm run tauri -w @qora/desktop -- dev",

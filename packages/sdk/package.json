@@ -13,7 +13,8 @@
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "vectors": "node --experimental-strip-types scripts/vectors.ts",
-    "abi": "node --experimental-strip-types scripts/abi.ts"
+    "abi": "node --experimental-strip-types scripts/abi.ts",
+    "testnet:e2e": "node --experimental-strip-types scripts/testnet-e2e.ts"
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",
