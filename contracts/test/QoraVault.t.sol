@@ -170,6 +170,20 @@ contract QoraVaultTest is Test {
         vm.chainId(97);
     }
 
+    function testCrossVaultReplayRejected() public {
+        QoraFactory otherFactory = new QoraFactory(INACTIVITY);
+        vm.prank(OWNER);
+        address otherVault = otherFactory.createVault(opsRoot, voucherRoot, pubSeed, voucherPubSeed, OWNER);
+
+        vm.startPrank(OWNER);
+        IERC20(TOKEN).approve(otherVault, DEPOSIT);
+        QoraVault(otherVault).deposit(TOKEN, DEPOSIT);
+
+        vm.expectRevert(QoraVault.InvalidSignature.selector);
+        QoraVault(otherVault).withdraw(TOKEN, AMOUNT, _signature(0));
+        vm.stopPrank();
+    }
+
     function testVoucherBudgetExceeded() public {
         vm.prank(OTHER);
         vm.expectRevert(QoraVault.VoucherBudgetExceeded.selector);
