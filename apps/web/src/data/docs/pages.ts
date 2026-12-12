@@ -397,9 +397,13 @@ const usingTheApp: DocPage = {
         "Connect a BSC wallet.",
         "Write down the 24 words the app shows. Store them away from your wallet's seed phrase.",
         "Confirm four of the words.",
-        "Choose a passphrase. It encrypts the secret on this device only.",
+        "Choose a passkey or a passphrase. A passkey that does not sync is tied to this device, so the 24 words are the only way back if it is lost.",
         "Let the app build your 1,024 keys, choose a recovery address, and deploy the vault.",
       ],
+    },
+    {
+      type: "p",
+      text: "Before you confirm a withdrawal, send, ColdNote funding or recovery change, the review screen shows the one-time key, the exact action, and the estimated gas and network fee.",
     },
     { type: "h2", id: "everyday", text: "Every day" },
     {
@@ -418,10 +422,26 @@ const usingTheApp: DocPage = {
       type: "p",
       text: "Before you confirm, the review screen reads out what the signature authorizes, for example: “Key #213 authorizes: send 250 USDT to 0xAb…91 on BNB Chain.” The app also verifies the signature locally before anything is sent.",
     },
+    { type: "h2", id: "mainnet-tokens", text: "Verified mainnet tokens" },
+    {
+      type: "p",
+      text: "These BEP-20 addresses are verified on BscScan. Always confirm the token address before depositing.",
+    },
+    {
+      type: "list",
+      items: [
+        "USDT — [0x55d398326f99059fF775485246999027B3197955](https://bscscan.com/token/0x55d398326f99059fF775485246999027B3197955)",
+        "USDC — [0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d](https://bscscan.com/token/0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d)",
+        "FDUSD — [0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409](https://bscscan.com/token/0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409)",
+        "WBNB — [0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c](https://bscscan.com/token/0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c)",
+        "BTCB — [0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c](https://bscscan.com/token/0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c)",
+        "ETH — [0x2170Ed0880ac9A755fd29B2688956BD959F933F8](https://bscscan.com/token/0x2170Ed0880ac9A755fd29B2688956BD959F933F8)",
+      ],
+    },
     { type: "h2", id: "keys", text: "Watching your keys" },
     {
       type: "p",
-      text: "The dashboard shows how many keys are left in the current tree. Below 50 it asks you to re-key, which takes one transaction and keeps your 24 words.",
+      text: "The dashboard shows how many keys are left in the current tree. After 900 keys are used it asks you to re-key, which takes one transaction and keeps your 24 words.",
     },
     { type: "h2", id: "devices", text: "Several devices" },
     {
@@ -431,7 +451,7 @@ const usingTheApp: DocPage = {
     { type: "h2", id: "demo", text: "Demo mode" },
     {
       type: "p",
-      text: "Until contracts are live, the app offers a demo vault. Key generation, signing and local verification are real; balances and transactions are simulated and marked as such.",
+      text: "When no factory is configured for the network, the app offers a demo vault. Key generation, signing and local verification are real; balances and transactions are simulated and marked as such.",
     },
   ],
 };
