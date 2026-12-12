@@ -377,6 +377,10 @@ interface IQoraVault {
       type: "p",
       text: "Each deposited token gets a receipt token named `q` + the token's name, with the same decimals. `transfer`, `transferFrom` and `approve` always revert, so a receipt cannot be moved, sold or approved to another contract.",
     },
+    {
+      type: "p",
+      text: "The full testnet flow passed on chain: create, deposit, withdraw, send, fund and claim a ColdNote, change recovery and re-key. Every transaction and block is listed in the [QoraLab profile](https://github.com/QoraLab).",
+    },
   ],
 };
 
@@ -510,7 +514,7 @@ const token: DocPage = {
 const status: DocPage = {
   slug: "status",
   title: "Status",
-  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are deployed on BSC testnet but not audited, and mainnet is not deployed.",
+  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are deployed on BSC testnet and the on-chain flow passed, but they are not audited and mainnet is not deployed.",
   blocks: [
     { type: "h2", id: "components", text: "Components" },
     {
@@ -518,9 +522,9 @@ const status: DocPage = {
       head: ["Component", "State", "Updated"],
       rows: [
         ["Website and documentation", "Live", "Dec 2026"],
-        ["App (web)", "Testnet-ready, demo mode", "Dec 2026"],
+        ["App (web)", "Testnet live, demo fallback", "Dec 2026"],
         ["SDK (TypeScript)", "Draft, unaudited", "Dec 2026"],
-        ["Contracts", "Testnet deployed, not audited", "Dec 2026"],
+        ["Contracts", "Testnet live, E2E passed, not audited", "Dec 2026"],
         ["Desktop app (Tauri)", "Planned", "—"],
         ["Independent audit", "Not started", "—"],
         ["$QORA token", "Not launched", "—"],

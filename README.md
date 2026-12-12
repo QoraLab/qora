@@ -9,7 +9,7 @@ Qora is a self-custody vault where every outbound action needs two independent k
 
 A stolen wallet key, a leaked wallet seed, or a future quantum attack on ECDSA is not enough to drain a vault. The second key is derived on the user's device from a separate 24-word mnemonic and never leaves the client.
 
-> **Status:** contracts are implemented, tested and deployed on BNB Smart Chain testnet; they have not been audited and mainnet is not deployed. Do not use with real funds.
+> **Status:** contracts are deployed on BNB Smart Chain testnet and the full create → deposit → withdraw → send → ColdNote → re-key flow passed on chain. They have not been audited and mainnet is not deployed. Do not use with real funds.
 
 ## Architecture
 
@@ -117,6 +117,8 @@ Never put the Privy App secret in a client environment file. Only `NEXT_PUBLIC_P
 | BNB Smart Chain | 56 | — | Not deployed |
 
 The vault implementation is `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`. Test tokens have no value: `tUSDT` `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`, `tUSDC` `0xEF475adff8B61c3E367172779717F1b1c4518AE1`, fee token `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`.
+
+The full testnet flow was exercised on chain: create, deposit, withdraw, send, fund and claim a ColdNote, change recovery and re-key. The [QoraLab profile](https://github.com/QoraLab) lists every transaction and block.
 
 ## Security model
 
