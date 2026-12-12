@@ -38,6 +38,7 @@ export interface VaultState {
   lastActivity?: number;
   inactivityDays: number;
   opsRoot?: Hex;
+  pubSeed?: Hex;
   voucherRoot?: Hex;
   voucherPubSeed?: Hex;
   balances: TokenBalance[];
@@ -85,6 +86,7 @@ export const useVault = (): VaultState => {
           { address: liveVault, abi: qoraVaultAbi, functionName: "lastActivity" },
           { address: liveVault, abi: qoraVaultAbi, functionName: "inactivityPeriod" },
           { address: liveVault, abi: qoraVaultAbi, functionName: "opsRoot" },
+          { address: liveVault, abi: qoraVaultAbi, functionName: "pubSeed" },
           { address: liveVault, abi: qoraVaultAbi, functionName: "voucherRoot" },
           { address: liveVault, abi: qoraVaultAbi, functionName: "voucherPubSeed" },
           ...tokens.flatMap((t) => [
@@ -121,6 +123,7 @@ export const useVault = (): VaultState => {
         recovery: demoVault?.recovery,
         lastActivity: demoVault?.lastActivity,
         opsRoot: profile?.ops?.root,
+        pubSeed: profile?.ops?.pubSeed,
         voucherRoot: profile?.vouchers?.root,
         voucherPubSeed: profile?.vouchers?.pubSeed,
         claimedVoucherLeaves: demoVault?.claimedVoucherLeaves ?? [],
@@ -147,13 +150,14 @@ export const useVault = (): VaultState => {
       lastActivity: val<bigint>(4) ? Number(val<bigint>(4)) * 1000 : undefined,
       inactivityDays: period ? Number(period) / 86400 : INACTIVITY_DAYS,
       opsRoot: val<Hex>(6),
-      voucherRoot: val<Hex>(7),
-      voucherPubSeed: val<Hex>(8),
+      pubSeed: val<Hex>(7),
+      voucherRoot: val<Hex>(8),
+      voucherPubSeed: val<Hex>(9),
       claimedVoucherLeaves: [],
       balances: tokens.map((token, i) => ({
         token,
-        amount: val<bigint>(9 + i * 2) ?? 0n,
-        budget: val<bigint>(10 + i * 2) ?? 0n,
+        amount: val<bigint>(10 + i * 2) ?? 0n,
+        budget: val<bigint>(11 + i * 2) ?? 0n,
       })),
     };
   }, [owner, chainId, isConnected, supported, deployed, demoPreferred, demo, profile, demoVault, tokens, liveVault, vaultOf, reads]);

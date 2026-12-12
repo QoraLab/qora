@@ -76,12 +76,12 @@ const CreateVouchers = ({ state, actions }: Props) => {
 
   if (!actions.master && state.owner && state.profile) return <UnlockPanel owner={state.owner} profile={state.profile} />;
 
-  const fund = () => {
+  const fund = async () => {
     setMessage(undefined);
     try {
       if (!fundSel || !fundAmount) return;
       const expiry = BigInt(Math.floor(Date.now() / 1000) + 365 * DAY);
-      setPrepared(actions.prepare({ action: Action.FundVouchers, token: fundSel.token.address, amount: fundAmount, extra: pad(viemHex(expiry), { size: 32 }) as Hex }));
+      setPrepared(await actions.prepare({ action: Action.FundVouchers, token: fundSel.token.address, amount: fundAmount, extra: pad(viemHex(expiry), { size: 32 }) as Hex }));
     } catch (e) {
       setMessage({ ok: false, text: e instanceof Error ? e.message : "Could not sign" });
     }

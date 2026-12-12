@@ -42,6 +42,8 @@ export interface PreparedAction {
   to?: Address;
   amount?: bigint;
   extra?: Hex;
+  gas?: bigint;
+  fee?: bigint;
 }
 
 export interface SignedVoucher {
@@ -113,9 +115,41 @@ export const useVaultActions = (state: VaultState) => {
     [client, writeContractAsync, chainId],
   );
 
+  /** Builds the contract call for a prepared action, shared by gas estimation and submit. */
+  const requestFor = useCallback(
+    (p: {
+      action: ActionCode;
+      token?: Address;
+      to?: Address;
+      amount?: bigint;
+      extra?: Hex;
+      sig: HashSignature;
+    }) => {
+      if (!vault) throw new Error("No vault");
+      const sig = sigArg(p.sig);
+
+      if (p.action === Action.Withdraw) {
+        return { address: vault, abi: qoraVaultAbi, functionName: "withdraw", args: [p.token!, p.amount!, sig] } as const;
+      }
+      if (p.action === Action.Send) {
+        return { address: vault, abi: qoraVaultAbi, functionName: "send", args: [p.token!, p.to!, p.amount!, sig] } as const;
+      }
+      if (p.action === Action.FundVouchers) {
+        return {
+          address: vault,
+          abi: qoraVaultAbi,
+          functionName: "fundVouchers",
+          args: [p.token!, p.amount!, BigInt(p.extra ?? 0), sig],
+        } as const;
+      }
+      return { address: vault, abi: qoraVaultAbi, functionName: "setRecovery", args: [p.to!, sig] } as const;
+    },
+    [vault],
+  );
+
   /** Signs the next action with the next unused key and verifies it locally. */
   const prepare = useCallback(
-    (params: { action: ActionCode; token?: Address; to?: Address; amount?: bigint; extra?: Hex }): PreparedAction => {
+    async (params: { action: ActionCode; token?: Address; to?: Address; amount?: bigint; extra?: Hex }): Promise<PreparedAction> => {
       if (!owner || !chainId || !vault) throw new Error("No vault");
       if (!master) throw new Error("Unlock your keys first");
       if (!profile?.ops) throw new Error("No key tree on this device");
@@ -127,9 +161,26 @@ export const useVaultActions = (state: VaultState) => {
       const digest = actionDigestHex({ chainId: BigInt(chainId), vault, generation: tree.generation, leaf, ...params });
       const sig = signDigest(master, tree, leaf, fromHex(digest));
       const verified = verifyDigest(fromHex(profile.ops.root), tree.pubSeed, tree.generation, leaf, fromHex(digest), sig);
-      return { ...params, leaf, generation: tree.generation, digest, sig, verified };
+
+      let gas: bigint | undefined;
+      let fee: bigint | undefined;
+      if (!demo && client && params.action !== Action.Rekey) {
+        try {
+          const estimate = await client.estimateContractGas({
+            ...requestFor({ ...params, sig }),
+            account: owner,
+          } as never);
+          const price = await client.getGasPrice();
+          gas = estimate;
+          fee = estimate * price;
+        } catch {
+          // The review still works; the wallet will estimate on submit.
+        }
+      }
+
+      return { ...params, leaf, generation: tree.generation, digest, sig, verified, gas, fee };
     },
-    [owner, chainId, vault, master, profile, state.generation, state.nextLeaf],
+    [owner, chainId, vault, master, profile, state.generation, state.nextLeaf, demo, client, requestFor],
   );
 
   const createVault = useCallback(
@@ -192,16 +243,19 @@ export const useVaultActions = (state: VaultState) => {
           return next;
         });
       } else {
-        const sig = sigArg(p.sig);
-        const call =
-          p.action === Action.Withdraw
-            ? ({ functionName: "withdraw", args: [p.token!, p.amount!, sig] } as const)
-            : p.action === Action.Send
-              ? ({ functionName: "send", args: [p.token!, p.to!, p.amount!, sig] } as const)
-              : p.action === Action.FundVouchers
-                ? ({ functionName: "fundVouchers", args: [p.token!, p.amount!, BigInt(p.extra ?? 0), sig] } as const)
-                : ({ functionName: "setRecovery", args: [p.to!, sig] } as const);
-        const hash = await send({ address: vault, abi: qoraVaultAbi, ...call } as never, `${call.functionName === "setRecovery" ? "Change recovery" : call.functionName === "fundVouchers" ? "Fund ColdNotes" : call.functionName === "send" ? "Send" : "Withdraw"}${label ? ` ${label}` : ""} · key #${p.leaf}`);
+        const request = requestFor({ ...p, sig: p.sig });
+        const labelPrefix =
+          p.action === Action.SetRecovery
+            ? "Change recovery"
+            : p.action === Action.FundVouchers
+              ? "Fund ColdNotes"
+              : p.action === Action.Send
+                ? "Send"
+                : "Withdraw";
+        const hash = await send(
+          { ...request, ...(p.gas ? { gas: (p.gas * 11n) / 10n } : {}) } as never,
+          `${labelPrefix}${label ? ` ${label}` : ""} · key #${p.leaf}`,
+        );
         Object.assign(extra, { hash });
       }
 
@@ -210,7 +264,7 @@ export const useVaultActions = (state: VaultState) => {
       if (p.action === Action.FundVouchers) log("fund", "ColdNote budget", `Key #${p.leaf}`, { ...extra, amount: label });
       if (p.action === Action.SetRecovery) log("recovery", "Recovery address changed", `Key #${p.leaf}`, extra);
     },
-    [owner, vault, demo, send, log],
+    [owner, vault, demo, send, log, requestFor],
   );
 
   /** Signs an offline voucher with the next voucher key this device has not used. */
@@ -264,7 +318,7 @@ export const useVaultActions = (state: VaultState) => {
     async (ops: TreeInfo & { leaves: string }, vouchers: TreeInfo & { leaves: string }) => {
       if (!owner || !vault || !profile) throw new Error("No vault");
       const extra = rekeyExtra(ops.root, vouchers.root, ops.pubSeed, vouchers.pubSeed);
-      const p = prepare({ action: Action.Rekey, extra });
+      const p = await prepare({ action: Action.Rekey, extra });
       if (!p.verified) throw new Error("Local verification failed; nothing was sent");
       storage.setLeaves(owner, ops.generation, ops.leaves);
       storage.setLeaves(owner, vouchers.generation, vouchers.leaves);

@@ -50,10 +50,10 @@ export default function SettingsPage() {
     }
   };
 
-  const prepareRecovery = () => {
+  const prepareRecovery = async () => {
     setMessage(undefined);
     try {
-      setPrepared(actions.prepare({ action: Action.SetRecovery, to: recovery.trim() as Address }));
+      setPrepared(await actions.prepare({ action: Action.SetRecovery, to: recovery.trim() as Address }));
     } catch (e) {
       setMessage({ ok: false, text: e instanceof Error ? e.message : "Could not sign" });
     }
@@ -71,15 +71,62 @@ export default function SettingsPage() {
     }, "Re-keyed: 1,024 fresh keys are active.");
 
   const rebuildCache = () =>
-    run(async () => {
-      if (!actions.master || !state.owner || !state.profile?.ops || !state.profile.vouchers) throw new Error("Unlock your keys first");
-      const master = toHex(actions.master);
-      for (const info of [state.profile.ops, state.profile.vouchers]) {
-        const tree = await buildTreeInWorker({ master, generation: info.generation }, () => undefined);
-        if (tree.root !== info.root) throw new Error("These words do not match this vault's keys.");
-        storage.setLeaves(state.owner, info.generation, tree.leaves);
-      }
-    }, "Key cache rebuilt and checked against the roots.");
+    run(
+      async () => {
+        const profile = state.profile;
+        if (!actions.master || !state.owner || !profile?.ops || !profile.vouchers) throw new Error("Unlock your keys first");
+
+        if (state.mode === "live") {
+          if (!state.opsRoot || !state.voucherRoot || !state.pubSeed || !state.voucherPubSeed) {
+            throw new Error("The vault roots are still loading. Try again in a moment.");
+          }
+          if (
+            profile.ops.generation !== state.generation ||
+            profile.vouchers.generation !== voucherGeneration(state.generation)
+          ) {
+            throw new Error("This device holds keys for another tree. Re-key or restore the matching backup.");
+          }
+        }
+
+        const master = toHex(actions.master);
+        const entries = [
+          {
+            info: profile.ops,
+            root: state.opsRoot ?? profile.ops.root,
+            pubSeed: state.pubSeed ?? profile.ops.pubSeed,
+          },
+          {
+            info: profile.vouchers,
+            root: state.voucherRoot ?? profile.vouchers.root,
+            pubSeed: state.voucherPubSeed ?? profile.vouchers.pubSeed,
+          },
+        ];
+
+        for (const { info, root, pubSeed } of entries) {
+          const tree = await buildTreeInWorker({ master, generation: info.generation }, () => undefined);
+          if (tree.root.toLowerCase() !== root.toLowerCase()) {
+            throw new Error(
+              state.mode === "live"
+                ? "These words do not match the vault's on-chain keys."
+                : "These words do not match this vault's keys.",
+            );
+          }
+          if (tree.pubSeed.toLowerCase() !== pubSeed.toLowerCase()) {
+            throw new Error("These words do not match the vault's public seed.");
+          }
+          storage.setLeaves(state.owner, info.generation, tree.leaves);
+        }
+
+        storage.setProfile({
+          ...profile,
+          ops: { ...profile.ops, root: entries[0].root, pubSeed: entries[0].pubSeed },
+          vouchers: { ...profile.vouchers, root: entries[1].root, pubSeed: entries[1].pubSeed },
+        });
+      },
+      state.mode === "live"
+        ? "Key cache rebuilt and checked against the on-chain roots."
+        : "Key cache rebuilt and checked against the roots.",
+    );
 
   const addToken = () =>
     run(async () => {

@@ -36,17 +36,16 @@ export default function SendPage() {
   const tooMuch = amount !== undefined && selected !== undefined && amount > selected.amount;
   const recipientOk = mode === "withdraw" || isAddress(to);
 
-  const review = () => {
+  const review = async () => {
     setMessage(undefined);
     try {
       if (!selected || !amount) return;
       setPrepared(
-        actions.prepare({
-          action: mode === "withdraw" ? Action.Withdraw : Action.Send,
-          token: selected.token.address,
-          to: mode === "withdraw" ? state.owner : (to.trim() as Address),
-          amount,
-        }),
+        await actions.prepare(
+          mode === "withdraw"
+            ? { action: Action.Withdraw, token: selected.token.address, amount }
+            : { action: Action.Send, token: selected.token.address, to: to.trim() as Address, amount },
+        ),
       );
     } catch (e) {
       setMessage({ ok: false, text: e instanceof Error ? e.message : "Could not sign" });
@@ -120,7 +119,7 @@ export default function SendPage() {
                 <>
                   {mode === "withdraw" ? "withdraw" : "send"}{" "}
                   <span className="text-ink font-mono">{formatAmount(prepared.amount!, selected.token.decimals)} {selected.token.symbol}</span> to{" "}
-                  <span className="text-ink font-mono">{shortAddress(prepared.to)}</span> on {chainName(state.chainId)}.
+                  <span className="text-ink font-mono">{shortAddress(mode === "withdraw" ? state.owner : prepared.to)}</span> on {chainName(state.chainId)}.
                 </>
               }
             />

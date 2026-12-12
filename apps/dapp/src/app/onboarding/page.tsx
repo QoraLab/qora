@@ -237,6 +237,11 @@ export default function OnboardingPage() {
                     </button>
                   ))}
                 </div>
+                {method === "passkey" && (
+                  <p className="text-ink-quiet mt-3 text-[0.75rem] leading-[1.5]">
+                    A passkey that does not sync (some Windows Hello setups) is tied to this device. If the device is lost, the 24-word backup is the only way back. Back it up right after setup.
+                  </p>
+                )}
                 <AnimatePresence initial={false}>
                   {method === "passphrase" && (
                     <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">

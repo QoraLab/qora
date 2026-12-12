@@ -2,6 +2,7 @@
 
 import { LEN, TREE_HEIGHT } from "@qora/sdk";
 import type { ReactNode } from "react";
+import { formatEther } from "viem";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,19 @@ export const ReviewCard = ({
         <dt className="text-ink-quiet">Signature</dt>
         <dd className="text-ink font-mono">{((LEN + TREE_HEIGHT) * 32).toLocaleString()} B</dd>
       </div>
-      <div className="col-span-2">
+      <div>
+        <dt className="text-ink-quiet">Gas</dt>
+        <dd className="text-ink font-mono">
+          {prepared.gas ? prepared.gas.toLocaleString("en-US") : simulated ? "Simulated" : "—"}
+        </dd>
+      </div>
+      <div>
+        <dt className="text-ink-quiet">Est. fee</dt>
+        <dd className="text-ink font-mono">
+          {prepared.fee ? `${Number(formatEther(prepared.fee)).toFixed(6)} BNB` : simulated ? "Simulated" : "—"}
+        </dd>
+      </div>
+      <div className="col-span-2 sm:col-span-4">
         <dt className="text-ink-quiet">Digest</dt>
         <dd className="text-ink truncate font-mono">{prepared.digest}</dd>
       </div>
