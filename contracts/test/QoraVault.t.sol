@@ -200,6 +200,22 @@ contract QoraVaultTest is Test {
         vault.recover(tokens);
     }
 
+    function testNoKeysLeftAt1024() public {
+        _deposit(DEPOSIT);
+
+        // Slot 7 packs generation (0), nextLeaf (4), voucherGeneration (8),
+        // lastActivity (12) and deployBlock (20).
+        uint256 word = uint256(vm.load(VAULT, bytes32(uint256(7))));
+        word = (word & ~(uint256(0xffffffff) << 32)) | (uint256(1024) << 32);
+        vm.store(VAULT, bytes32(uint256(7)), bytes32(word));
+
+        assertEq(vault.nextLeaf(), 1024);
+
+        vm.prank(OWNER);
+        vm.expectRevert(QoraVault.NoKeysLeft.selector);
+        vault.withdraw(TOKEN, 1e18, _signature(0));
+    }
+
     function testFeeOnTransferDeposit() public {
         QoraFactory feeFactory = new QoraFactory(INACTIVITY);
         vm.prank(OWNER);
