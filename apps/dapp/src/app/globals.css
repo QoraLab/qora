@@ -63,7 +63,6 @@
   --color-code: var(--code);
   --font-sans: var(--font-onest);
   --font-display: var(--font-chakra-petch);
-  --font-script: var(--font-my-soul);
   --radius-panel: 0.375rem;
   --radius-tile: 0.875rem;
 }

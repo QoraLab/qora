@@ -2,15 +2,34 @@
 
 import { ArrowDownToLine, History, LayoutGrid, Lock, Send, Settings, Ticket, type LucideIcon } from "lucide-react";
 import { LayoutGroup, motion } from "motion/react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { useWalletGate } from "@/app/wallet-gate-context";
+import { Tile } from "@/components/ui/tile";
 import { SITE_URL } from "@/config/contracts";
 import { useSession } from "@/state/session";
 
 import { ConnectButton } from "./connect-button";
-import { ModeBadge } from "./mode-badge";
+import { Welcome } from "./welcome";
+
+const ModeBadge = dynamic(() => import("./mode-badge").then((mod) => mod.ModeBadge), { ssr: false });
+
+const ConnectWall = () => (
+  <div className="mx-auto flex min-h-[60dvh] max-w-[34rem] flex-col items-center justify-center">
+    <Tile className="w-full text-center">
+      <h1 className="font-display text-ink text-[1.5rem] leading-[1.1] uppercase">Connect a wallet</h1>
+      <p className="text-ink-muted mx-auto mt-3 max-w-[26rem] text-[0.9375rem] leading-[1.6]">
+        The app loads your vault, balances and one-time keys once a wallet is connected. Nothing leaves this device.
+      </p>
+      <div className="mt-7 flex justify-center">
+        <ConnectButton large />
+      </div>
+    </Tile>
+  </div>
+);
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -25,7 +44,7 @@ const NAV: NavItem[] = [
 const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
 /** Desktop pill nav: the highlight slides between items (21st.dev "Tubelight Navbar" behaviour). */
-const DesktopNav = ({ pathname }: { pathname: string }) => (
+const DesktopNav = ({ pathname, prefetch }: { pathname: string; prefetch: boolean }) => (
   <LayoutGroup id="desktop-nav">
     <nav aria-label="App" className="border-line bg-surface hidden items-center gap-1 rounded-panel border p-1 lg:flex">
       {[...NAV, { href: "/settings", label: "Settings", icon: Settings }].map((item) => {
@@ -34,6 +53,7 @@ const DesktopNav = ({ pathname }: { pathname: string }) => (
           <Link
             key={item.href}
             href={item.href}
+            prefetch={prefetch}
             aria-current={active ? "page" : undefined}
             className={`font-display relative rounded-[0.25rem] px-4 py-2 text-[0.75rem] tracking-[0.12em] uppercase transition-colors ${active ? "text-on-accent" : "text-ink-muted hover:text-ink"}`}
           >
@@ -51,7 +71,7 @@ const DesktopNav = ({ pathname }: { pathname: string }) => (
  * (https://21st.dev/@arunachalam/components/bottom-nav-bar): pill bar, the
  * active tab grows its label with a spring.
  */
-const BottomNav = ({ pathname }: { pathname: string }) => (
+const BottomNav = ({ pathname, prefetch }: { pathname: string; prefetch: boolean }) => (
   <motion.nav
     aria-label="App"
     initial={{ y: 24, opacity: 0 }}
@@ -66,6 +86,7 @@ const BottomNav = ({ pathname }: { pathname: string }) => (
         <Link
           key={item.href}
           href={item.href}
+          prefetch={prefetch}
           aria-label={item.label}
           aria-current={active ? "page" : undefined}
           className={`relative flex h-11 min-w-11 items-center justify-center rounded-full px-3 transition-colors ${active ? "text-on-accent" : "text-ink-muted active:bg-surface-hover"}`}
@@ -88,6 +109,7 @@ const BottomNav = ({ pathname }: { pathname: string }) => (
 
 export const AppShell = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
+  const { ready } = useWalletGate();
   const unlocked = useSession((s) => Boolean(s.master));
   const lock = useSession((s) => s.lock);
 
@@ -103,11 +125,11 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
             <span className="font-display text-ink text-[1rem] tracking-[0.08em] uppercase max-[380px]:hidden">Qora</span>
           </Link>
 
-          <DesktopNav pathname={pathname} />
+          <DesktopNav pathname={pathname} prefetch={ready} />
 
           <div className="ml-auto flex items-center gap-2">
-            <ModeBadge />
-            {unlocked && (
+            {ready && <ModeBadge />}
+            {ready && unlocked && (
               <button
                 type="button"
                 onClick={lock}
@@ -120,6 +142,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
             )}
             <Link
               href="/settings"
+              prefetch={ready}
               aria-label="Settings"
               aria-current={pathname.startsWith("/settings") ? "page" : undefined}
               className={`grid size-11 place-items-center rounded-panel transition-colors lg:hidden ${pathname.startsWith("/settings") ? "bg-surface-strong text-accent" : "text-ink-muted hover:text-ink"}`}
@@ -131,21 +154,23 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[80rem] flex-1 px-6 pt-10 pb-24 max-lg:pb-32 max-sm:px-4 max-sm:pt-6">{children}</main>
+      <main className="mx-auto w-full max-w-[80rem] flex-1 px-6 pt-10 pb-24 max-lg:pb-32 max-sm:px-4 max-sm:pt-6">
+        {ready ? children : pathname === "/" ? <Welcome /> : <ConnectWall />}
+      </main>
 
       <footer className="border-line border-t max-lg:pb-24">
         <div className="text-ink-quiet mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-3 px-6 py-6 text-[0.8125rem] max-sm:px-4">
           <span>Qora · draft software, unaudited. Use testnet or demo funds.</span>
           <span className="flex flex-wrap gap-5">
-            <Link href="/claim" className="hover:text-ink">Claim a ColdNote</Link>
-            <Link href="/recover" className="hover:text-ink">Recovery</Link>
+            <Link href="/claim" prefetch={ready} className="hover:text-ink">Claim a ColdNote</Link>
+            <Link href="/recover" prefetch={ready} className="hover:text-ink">Recovery</Link>
             <a href={`${SITE_URL}/docs/using-the-app`} className="hover:text-ink">Guide</a>
             <a href={`${SITE_URL}/docs/security`} className="hover:text-ink">Security</a>
           </span>
         </div>
       </footer>
 
-      <BottomNav pathname={pathname} />
+      <BottomNav pathname={pathname} prefetch={ready} />
     </div>
   );
 };
