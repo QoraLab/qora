@@ -8,16 +8,18 @@ import { Sparkline } from "@/components/ui/charts";
 import { Modal } from "@/components/ui/modal";
 import { PageHeader, Private } from "@/components/ui/page-header";
 import { Badge, Button, Panel, Segmented, TokenMark } from "@/components/ui/primitives";
-import { cn, EASE, num, usd } from "@/lib/util";
+import { cn, EASE, num, short, usd } from "@/lib/util";
 import { totalUsd, useApp } from "@/store/app";
 
 type Sort = "value" | "change" | "name";
 
 export const Assets = () => {
-  const { assets, settings, go, live, vault } = useApp();
+  const { assets, settings, go, live, vault, account, deposit: depositTx } = useApp();
   const [sort, setSort] = useState<Sort>("value");
   const [q, setQ] = useState("");
   const [deposit, setDeposit] = useState<string | null>(null);
+  const [depAmount, setDepAmount] = useState("");
+  const [depBusy, setDepBusy] = useState(false);
   const total = totalUsd(assets) || 1;
 
   const rows = useMemo(() => {
@@ -103,19 +105,37 @@ export const Assets = () => {
         </table>
       </Panel>
 
-      <Modal open={deposit !== null} onOpenChange={(v) => !v && setDeposit(null)} title={`Deposit ${deposit ?? ""}`} description="Send BEP-20 tokens to your vault on BNB Chain. Use your owner wallet, so the deposit is credited to you.">
+      <Modal open={deposit !== null} onOpenChange={(v) => !v && setDeposit(null)} title={`Deposit ${deposit ?? ""}`} description="Send BEP-20 tokens to your owner wallet, then deposit them from this computer. The vault only accepts deposits from its owner.">
         <div className="flex flex-col items-center">
           <motion.div className="rounded-panel bg-white p-3" initial={{ scale: 0.9, opacity: 0, filter: "blur(6px)" }} animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-            <QRCodeSVG value={vault ?? ""} size={176} />
+            <QRCodeSVG value={account ?? ""} size={176} />
           </motion.div>
-          <p className="text-ink mt-4 font-mono text-[0.8125rem] break-all" data-selectable>{vault}</p>
+          <p className="text-ink mt-4 font-mono text-[0.8125rem] break-all" data-selectable>{account}</p>
           <div className="mt-4 flex w-full gap-2">
-            <Button variant="ghost" className="flex-1" onClick={() => { void navigator.clipboard?.writeText(vault ?? ""); toast.success("Vault address copied"); }}>
-              <Copy className="size-3.5" />Copy address
+            <Button variant="ghost" className="flex-1" onClick={() => { void navigator.clipboard?.writeText(account ?? ""); toast.success("Owner address copied"); }}>
+              <Copy className="size-3.5" />Copy owner address
+            </Button>
+          </div>
+          <div className="mt-4 flex w-full gap-2">
+            <input value={depAmount} onChange={(e) => setDepAmount(e.target.value.replace(/[^0-9.]/g, ""))} placeholder="0.0" aria-label="Deposit amount" className="border-line bg-code text-ink placeholder:text-ink-quiet focus:border-accent/70 h-11 flex-1 rounded-panel border px-3 font-mono text-[0.9375rem] outline-none" />
+            <Button size="lg" disabled={!Number(depAmount) || depBusy} onClick={async () => {
+              if (deposit === null) return;
+              setDepBusy(true);
+              try {
+                await depositTx(deposit, Number(depAmount));
+                setDepAmount("");
+                setDeposit(null);
+              } catch (error) {
+                toast.error("Deposit failed", { description: error instanceof Error ? error.message.split("\n")[0] : "The node rejected it" });
+              } finally {
+                setDepBusy(false);
+              }
+            }}>
+              {depBusy ? "Depositing…" : "Deposit"}
             </Button>
           </div>
           <p className="text-ink-quiet mt-4 text-center text-[0.75rem]">
-            <Badge tone="info">BEP-20 only</Badge> Other networks or native BNB sent here are not recoverable by the vault.
+            <Badge tone="info">BEP-20 only</Badge> Other networks or native BNB sent here are not recoverable. Vault <span className="font-mono">{short(vault)}</span>.
           </p>
         </div>
       </Modal>

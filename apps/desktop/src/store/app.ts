@@ -7,7 +7,7 @@ import { TOKENS, readVault, vaultOf } from "@/lib/chain";
 import { readKeystore, writeKeystore } from "@/lib/keychain";
 import { openSecret, sealSecret } from "@/lib/secret";
 import { ensureVault, newDesktopSecret, openSession, type Session } from "@/lib/vault";
-import { send as sendAction, withdraw } from "@/lib/vault-actions";
+import { deposit as depositAction, send as sendAction, withdraw } from "@/lib/vault-actions";
 
 export type Phase = "boot" | "onboarding" | "locked" | "app";
 export type View = "overview" | "assets" | "send" | "vouchers" | "keys" | "activity" | "devices" | "settings";
@@ -63,6 +63,7 @@ type State = {
   setOffline: (v: boolean) => void;
   setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
   spend: (kind: "withdraw" | "send", symbol: string, amount: number, to?: string) => Promise<number>;
+  deposit: (symbol: string, amount: number) => Promise<void>;
   signVoucher: (symbol: string, amount: number, recipient: string, days: number, code: string) => SignedVoucher;
   rekey: () => void;
   forgetDevice: (id: string) => void;
@@ -199,6 +200,22 @@ export const useApp = create<State>((set, get) => ({
     toast(offline ? "Offline mode on" : "Back online", { description: offline ? "Network calls are paused. Signing still works." : "Reconnected to BNB Chain." });
   },
   setSetting: (key, value) => set((s) => ({ settings: { ...s.settings, [key]: value } })),
+
+  deposit: async (symbol, amount) => {
+    const state = get();
+    if (!state.session || !state.vault) throw new Error("Unlock the vault first");
+    const token = TOKENS.find((t) => t.symbol === symbol);
+    if (!token) throw new Error("Unknown token");
+    const value = BigInt(Math.round(amount * 10 ** token.decimals));
+    await depositAction(state.session, state.vault as `0x${string}`, token.address, value);
+    set((s) => ({
+      assets: s.assets.map((a) => (a.symbol === symbol ? { ...a, amount: a.amount + amount } : a)),
+      lastActivity: Date.now(),
+      activity: [{ id: id(), kind: "deposit", title: "Deposit", detail: symbol, amount: `+${amount.toLocaleString("en-US")} ${symbol}`, at: Date.now() }, ...s.activity],
+    }));
+    toast.success("Deposited", { description: `${amount} ${symbol} from this wallet` });
+    void get().refresh();
+  },
 
   spend: async (kind, symbol, amount, to) => {
     const state = get();

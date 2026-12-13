@@ -16,7 +16,7 @@ import {
   voucherGeneration,
   type ActionCode,
 } from "@qora/sdk";
-import type { Address, Hex } from "viem";
+import { erc20Abi, type Address, type Hex } from "viem";
 import { bsc } from "viem/chains";
 
 import { client } from "./chain";
@@ -41,11 +41,11 @@ const sign = (session: Session, action: ActionCode, leaf: number, params: Action
   return payload(signature);
 };
 
-const write = async (session: Session, vault: Address, functionName: string, args: readonly unknown[], value?: bigint) => {
+const write = async (session: Session, address: Address, abi: readonly unknown[], functionName: string, args: readonly unknown[], value?: bigint) => {
   const wallet = walletFor(session.secret);
   const hash = await wallet.writeContract({
-    address: vault,
-    abi: qoraVaultAbi,
+    address,
+    abi: abi as never,
     functionName: functionName as never,
     args: args as never,
     value,
@@ -58,14 +58,20 @@ const write = async (session: Session, vault: Address, functionName: string, arg
 };
 
 export const withdraw = async (session: Session, vault: Address, token: Address, amount: bigint, leaf: number) =>
-  write(session, vault, "withdraw", [token, amount, sign(session, Action.Withdraw, leaf, { vault, token, amount })]);
+  write(session, vault, qoraVaultAbi, "withdraw", [token, amount, sign(session, Action.Withdraw, leaf, { vault, token, amount })]);
+
+/** Approve the vault and pull tokens from the owner wallet. */
+export const deposit = async (session: Session, vault: Address, token: Address, amount: bigint) => {
+  await write(session, token, erc20Abi, "approve", [vault, amount]);
+  return write(session, vault, qoraVaultAbi, "deposit", [token, amount]);
+};
 
 export const send = async (session: Session, vault: Address, token: Address, to: Address, amount: bigint, leaf: number) =>
-  write(session, vault, "send", [token, to, amount, sign(session, Action.Send, leaf, { vault, token, to, amount })]);
+  write(session, vault, qoraVaultAbi, "send", [token, to, amount, sign(session, Action.Send, leaf, { vault, token, to, amount })]);
 
 export const fundVouchers = async (session: Session, vault: Address, token: Address, amount: bigint, expiry: bigint, leaf: number) => {
   const extra = `0x${expiry.toString(16).padStart(64, "0")}` as Hex;
-  return write(session, vault, "fundVouchers", [token, amount, expiry, sign(session, Action.FundVouchers, leaf, { vault, token, amount, extra })]);
+  return write(session, vault, qoraVaultAbi, "fundVouchers", [token, amount, expiry, sign(session, Action.FundVouchers, leaf, { vault, token, amount, extra })]);
 };
 
 export const claimVoucher = async (
@@ -83,11 +89,11 @@ export const claimVoucher = async (
   if (!verifyDigest(session.vouchers.root, session.vouchers.pubSeed, generation, voucherLeaf, fromHex(digest), signature)) {
     throw new Error("ColdNote signature does not verify locally");
   }
-  return write(session, vault, "claimVoucher", [{ token, recipient, amount, expiry, leaf: voucherLeaf }, payload(signature)]);
+  return write(session, vault, qoraVaultAbi, "claimVoucher", [{ token, recipient, amount, expiry, leaf: voucherLeaf }, payload(signature)]);
 };
 
 export const setRecovery = async (session: Session, vault: Address, recovery: Address, leaf: number) =>
-  write(session, vault, "setRecovery", [recovery, sign(session, Action.SetRecovery, leaf, { vault, to: recovery })]);
+  write(session, vault, qoraVaultAbi, "setRecovery", [recovery, sign(session, Action.SetRecovery, leaf, { vault, to: recovery })]);
 
 /** Re-keys to the next generation and returns the new session. */
 export const rekey = async (session: Session, vault: Address, leaf: number): Promise<Session> => {
@@ -95,7 +101,7 @@ export const rekey = async (session: Session, vault: Address, leaf: number): Pro
   const nextOps = buildTree(session.master, nextGeneration);
   const nextVouchers = buildTree(session.master, voucherGeneration(nextGeneration));
   const extra = rekeyExtra(toHex(nextOps.root), toHex(nextVouchers.root), toHex(nextOps.pubSeed), toHex(nextVouchers.pubSeed));
-  await write(session, vault, "rekey", [
+  await write(session, vault, qoraVaultAbi, "rekey", [
     toHex(nextOps.root),
     toHex(nextVouchers.root),
     toHex(nextOps.pubSeed),
