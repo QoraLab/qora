@@ -1,0 +1,59 @@
+name: release-desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0
+        id: tauri
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tagName: desktop-v__VERSION__
+          releaseName: Qora Desktop v__VERSION__
+          releaseBody: |
+            Qora Desktop for Windows. Unofficial build, unaudited software.
+
+            The installer is unsigned: Windows SmartScreen may warn. Verify the
+            SHA-256 checksum before running. Testnet and mainnet vaults use the
+            same app; keys stay on this device.
+          releaseDraft: false
+          prerelease: false
+          args: --bundles nsis
+
+      - name: Write checksums
+        shell: pwsh
+        run: |
+          $version = node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version"
+          $out = "SHA256SUMS-desktop-v$version.txt"
+          Get-ChildItem apps/desktop/src-tauri/target/release/bundle/nsis/*.exe |
+            ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } |
+            Set-Content $out
+          Get-Content $out
+
+      - name: Upload checksums
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version"
+          gh release upload "desktop-v$version" "SHA256SUMS-desktop-v$version.txt" --clobber

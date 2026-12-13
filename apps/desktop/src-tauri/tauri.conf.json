@@ -24,7 +24,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://*.bnbchain.org https://*.binance.org ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://*.bnbchain.org https://*.binance.org https://*.alchemy.com https://*.publicnode.com ipc: http://ipc.localhost"
     }
   },
   "bundle": {
