@@ -97,7 +97,7 @@ export const Onboarding = () => {
             <Button size="lg" className="w-full" disabled={!canDeploy || busy} onClick={() => void deploy(recovery)}>
               <ShieldCheck className="size-4" /> {busy ? "Deploying vault…" : canDeploy ? "Deploy vault" : "Waiting for BNB"}
             </Button>
-            <p className="text-ink-quiet text-center text-[0.75rem] leading-[1.5]">Vault <span className="font-mono">{short(session.account.address)}</span> · BNB Chain mainnet</p>
+            <p className="text-ink-quiet text-center text-[0.75rem] leading-[1.5]">Owner <span className="font-mono">{short(session.account.address)}</span> · BNB Chain mainnet</p>
           </div>
         )}
 
