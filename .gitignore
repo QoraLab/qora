@@ -26,3 +26,7 @@ foundry.lock
 coverage/
 test-results/
 playwright-report/
+
+# Cloudflare/Next build output
+.open-next/
+apps/*/out/

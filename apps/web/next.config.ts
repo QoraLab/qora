@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
+import path from "node:path";
+
+const isExport = process.env.QORA_EXPORT === "1";
 
 const nextConfig: NextConfig = {
+  ...(isExport ? { output: "export" as const, trailingSlash: true } : {}),
+  // Turbopack resolves from the monorepo root; OpenNext builds from this app.
+  turbopack: { root: path.resolve(import.meta.dirname, "../..") },
+
   // Drop the `X-Powered-By: Next.js` response header.
   poweredByHeader: false,
 
@@ -16,6 +23,7 @@ const nextConfig: NextConfig = {
   images: {
     // Modern formats — smaller than JPEG/PNG; the browser picks what it supports.
     formats: ["image/avif", "image/webp"],
+    ...(isExport ? { unoptimized: true } : {}),
     // Breakpoints `next/image` uses to build `srcset`. `deviceSizes` covers
     // full-width images (aligned with the adaptive-grid breakpoints + retina);
     // `imageSizes` covers smaller, fixed-width images and icons.

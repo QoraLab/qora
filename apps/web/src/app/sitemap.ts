@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 import { docHref, docPages } from "@/data/docs/pages";
 import { siteConfig } from "@/lib/site";
 
