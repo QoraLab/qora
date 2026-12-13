@@ -28,7 +28,7 @@ export const Keys = () => {
   const used = tree === "ops" ? usedKeys : usedVoucherKeys;
   const cells = useMemo(() => Array.from({ length: N }, (_, i) => i), []);
   const leaves = tree === "ops" ? session?.ops.leaves : session?.vouchers.leaves;
-  const leafHash = (i: number) => (leaves?.[i] ? `${toHex(leaves[i]).slice(0, 18)}…` : "—");
+  const leafHash = (i: number) => (leaves?.[i] ? `${toHex(leaves[i]).slice(0, 18)}…` : "-");
 
   const startRekey = () => {
     setConfirm(false);

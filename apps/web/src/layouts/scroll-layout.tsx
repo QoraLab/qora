@@ -54,7 +54,7 @@ function ScrollController() {
     // Lenis drives off the app-wide ticker rather than a loop of its own: a
     // page that carries a scene was running two forever-rAFs side by side, and
     // one loop with two subscribers is the whole point of having a ticker
-    // (optimize-3d-scene §4). Every tick, never throttled — the scroll is the
+    // (optimize-3d-scene §4). Every tick, never throttled - the scroll is the
     // one thing that must not be sampled at half rate.
     const untick = subscribeToTicker(
       (time) => lenis.raf(time),
@@ -62,7 +62,7 @@ function ScrollController() {
     );
 
     return () => {
-      // Leave the loop before destroying Lenis — otherwise the ticker keeps
+      // Leave the loop before destroying Lenis - otherwise the ticker keeps
       // calling `raf` on a destroyed instance after unmount/HMR.
       untick();
       lenis.destroy();

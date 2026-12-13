@@ -1,5 +1,5 @@
 /**
- * A bag of animatable values — the shape `from`/`to` take on every spring
+ * A bag of animatable values - the shape `from`/`to` take on every spring
  * component. Values are plain numbers, or strings carrying a CSS unit or
  * transform function (`"10px"`, `"45deg"`, `"translate(10px)"`).
  */

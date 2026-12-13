@@ -4,7 +4,7 @@
  * The live relay count in the header, in the chip the design fills with lime.
  *
  * Under the pointer the chip turns itself inside out: the fill drains, the
- * digits take the accent, and the edge it leaves behind is **drawn** — a single
+ * digits take the accent, and the edge it leaves behind is **drawn** - a single
  * stroke that starts at the top left and travels the whole way round. The chip
  * is the one thing on the header that claims to be live, so its outline is laid
  * the way the panel lays its track and the logo opens its rays: a path being
@@ -12,9 +12,9 @@
  * itself back to where it started.
  *
  * The outline is an SVG rather than a ring on the box because a box cannot be
- * drawn part of the way round. Its viewBox is the chip's own measure — 37.5 ×
+ * drawn part of the way round. Its viewBox is the chip's own measure - 37.5 ×
  * 20 at the frame's base, and the chip keeps that ratio at every width because
- * both its type and its padding are rem — so the stroke sits on the chip's edge
+ * both its type and its padding are rem - so the stroke sits on the chip's edge
  * without being scaled off it.
  */
 
@@ -57,7 +57,7 @@ export const CountChip = ({
         className="text-accent pointer-events-none absolute inset-0 size-full overflow-visible"
       >
         {/* `pathLength` normalises the run to 1, so the offset is simply how
-            much of the way round is still to go — whatever the chip measures.
+            much of the way round is still to go - whatever the chip measures.
             `non-scaling-stroke` keeps the line a hairline while the box it is
             drawn on is stretched to the chip. */}
         <animated.rect

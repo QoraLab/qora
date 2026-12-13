@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The call to action, wherever it stands — the opening screen, the closing one,
+ * The call to action, wherever it stands - the opening screen, the closing one,
  * and the menu. One component rather than three copies, because the hover is a
  * single state that both halves answer: the plate takes the lime from the left
  * and the square, arriving at the end of it, holds a finished packet.
@@ -22,7 +22,7 @@ import { CtaIcon } from "@/components/ui/cta-icon";
 export interface CtaButtonProps {
   href: string;
   label: string;
-  /** The button's own box — every frame sets its width. */
+  /** The button's own box - every frame sets its width. */
   className?: string;
   /** The plate's box inside it, which the design measures separately. */
   plateClassName?: string;

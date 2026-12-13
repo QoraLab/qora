@@ -8,7 +8,7 @@ export type Frame = "wide" | "laptop" | "tablet" | "phone";
 /**
  * Which of the design's frames the viewport is being drawn to.
  *
- * Nearly everything adaptive here is a measure, and a measure belongs in CSS —
+ * Nearly everything adaptive here is a measure, and a measure belongs in CSS -
  * a token the media queries re-set, or a `max-laptop:` variant on the block it
  * moves. This is for the rest: readings the design takes by eye that a screen
  * has to interpolate between in JS, where a class name cannot reach. The

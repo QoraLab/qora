@@ -90,7 +90,7 @@ export const DownloadView = () => (
         <h2 className="font-display text-foreground-strong text-[1.5rem] leading-[1.2] uppercase">Limits</h2>
         <p className="mt-3 max-w-[42rem] leading-[1.6]">
           Draft software, unaudited. The owner wallet and the recovery address are still ECDSA; only tokens inside a vault get the hash-based
-          second key. ColdNote signing and claiming are not enabled in this desktop build yet — use the web app for those. Do not install this
+          second key. ColdNote signing and claiming are not enabled in this desktop build yet - use the web app for those. Do not install this
           build on a computer you do not control.
         </p>
       </section>

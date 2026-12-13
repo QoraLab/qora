@@ -10,7 +10,7 @@
 export interface SceneTokens {
   /** Canvas clear colour. */
   backdrop: string;
-  /** The pappus — the white hairs that make up the clock. */
+  /** The pappus - the white hairs that make up the clock. */
   fluff: string;
   /** The seed grains part-way along each ray. */
   seedBody: string;
@@ -20,12 +20,12 @@ export interface SceneTokens {
   stem: string;
   /** The core burning at the centre of the head. */
   glow: string;
-  /** The pollen adrift around it — separate, so the two can be set apart. */
+  /** The pollen adrift around it - separate, so the two can be set apart. */
   pollen: string;
   /** The petal of the flower that opens at the end: rim, and throat. */
   petalLight: string;
   petalDeep: string;
-  /** The second flower's stem — cooler than the dandelion's, to match it. */
+  /** The second flower's stem - cooler than the dandelion's, to match it. */
   bloomStem: string;
   /** The closing iris's outer fibres: the two ends of their gradient. */
   irisLime: string;
@@ -34,7 +34,7 @@ export interface SceneTokens {
   fluffEdge: string;
   /** …and comes up this colour, before the head goes to seed. */
   fluffYoung: string;
-  /** The cards that leave with the petals — see `fly-cards.ts`. */
+  /** The cards that leave with the petals - see `fly-cards.ts`. */
   card: {
     /** The page's display face, as the browser resolved it. */
     font: string;
@@ -82,7 +82,7 @@ const FALLBACKS: SceneTokens = {
   },
 };
 
-/** The gradient behind the flower — a separate scene, so a separate palette. */
+/** The gradient behind the flower - a separate scene, so a separate palette. */
 export interface BackdropTokenSet {
   ground: string;
   deep: string;

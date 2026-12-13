@@ -4,7 +4,7 @@
  * Both canvases in the hero are driven by this one number, so it is defined
  * once. The geometry is **measured on mount and on resize, never per frame**:
  * `getBoundingClientRect()` forces a layout, and Lenis is writing transforms in
- * the same frame — the two together are a stutter you can feel while scrolling
+ * the same frame - the two together are a stutter you can feel while scrolling
  * (optimize-3d-scene §9). Per frame this reads `window.scrollY` and nothing else.
  *
  * **Smoothing is for touch only.** Lenis smooths the wheel (see
@@ -12,7 +12,7 @@
  * lags the page, then catches up, which reads as the scene speeding up and
  * slowing down under a wheel turning at a steady rate. But Lenis deliberately
  * leaves touch to the OS, so on a phone `scrollY` arrives in the discrete steps
- * of the momentum scroller and every value derived from it jitters — worst on a
+ * of the momentum scroller and every value derived from it jitters - worst on a
  * scene that is redrawing at 30 fps. There the position is low-passed once,
  * here, upstream of both canvases, so they inherit the same easing and can
  * never disagree about where the page is (optimize-3d-scene §10).
@@ -43,7 +43,7 @@ export const measureStage = (canvas: Element): StageMetrics => {
 
 /**
  * How much of the remaining distance the smoothed position closes per 60th of
- * a second — retention 0.75, which is `helion`'s tuned band. Lower than this
+ * a second - retention 0.75, which is `helion`'s tuned band. Lower than this
  * and the scene reads as disconnected from the thumb once the 30 fps cap is
  * stacked on top.
  */
@@ -55,7 +55,7 @@ const SMOOTHING = 0.25;
  */
 const JUMP = 1.5;
 
-/** Whether this session smooths at all — read once; a device keeps its pointer. */
+/** Whether this session smooths at all - read once; a device keeps its pointer. */
 let onTouch: boolean | null = null;
 /** The eased position, and the frame it was last advanced on. */
 let eased = 0;

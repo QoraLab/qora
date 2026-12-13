@@ -106,7 +106,7 @@ export const SettingsScreen = () => {
               <span className="bg-accent grid size-14 place-items-center rounded-[1rem]"><img src="/logo-glyph.svg" alt="" className="size-8" /></span>
               <div>
                 <p className="font-display text-ink text-[1.125rem] tracking-[0.1em] uppercase">Qora</p>
-                <p className="text-ink-quiet font-mono text-[0.75rem]">v0.1.2 · {inTauri() ? "Tauri" : "browser"} · {platform()}</p>
+                <p className="text-ink-quiet font-mono text-[0.75rem]">v0.1.3 · {inTauri() ? "Tauri" : "browser"} · {platform()}</p>
               </div>
             </div>
             <p className={cn("text-ink-muted mt-5 flex gap-2 text-[0.875rem] leading-[1.55]")}>

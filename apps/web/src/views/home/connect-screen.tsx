@@ -1,24 +1,24 @@
 /**
- * "07 Connect" — Figma 4209:752. The last screen of the flight, over the iris
+ * "07 Connect" - Figma 4209:752. The last screen of the flight, over the iris
  * the scene closes on, and the page's footer with it.
  *
  * The heading is set three lines at 0.92, the middle one stepped in by 204, in
- * the accent — the only place on the page the lime carries type this size. At
+ * the accent - the only place on the page the lime carries type this size. At
  * 80 the design stops kerning the swashes by rule and does it by eye, pair by
  * pair, so each line hands `SwashText` its own readings. The
  * column on the right holds the same aside the copy screens use and the same
  * call to action the opening screen does. Everything below is the footer
  * proper: three columns of links, a rule, and the small print.
  *
- * The design draws this frame 784 tall rather than 800 — it is trimmed at the
- * bottom — so everything below the fold is hung off the bottom edge: the rule
+ * The design draws this frame 784 tall rather than 800 - it is trimmed at the
+ * bottom - so everything below the fold is hung off the bottom edge: the rule
  * and the small print 24 up from it, the columns 105. The heading and the
  * column beside it keep to the top, as the rest of the flight does.
  *
  * It arrives the way the opening screen does once the preloader lifts: the
  * heading a letter at a time out of focus, each line a beat behind the one
  * above; the aside rising a word at a time; the button coming into focus where
- * it stands; then the footer — its links in one run, the rule drawn, the small
+ * it stands; then the footer - its links in one run, the rule drawn, the small
  * print last. Its `ScreenFade` does not fade it (`entry="own"`), so all of that
  * plays on a screen at full strength, and scrolling back above it plays it out.
  *
@@ -46,7 +46,7 @@ export type ConnectScreenProps = Omit<ConnectContent, "window">;
 /** The footer's links come in one after another, as one run. */
 const LINK = 44;
 /**
- * The beat between the heading's lines — the opening heading's, so the two
+ * The beat between the heading's lines - the opening heading's, so the two
  * read as the same voice.
  */
 const LINE = 260;
@@ -91,7 +91,7 @@ export const ConnectScreen = ({
   }));
 
   useEffect(() => {
-    /* Scrolled back above the screen, the footer goes the way it came — the
+    /* Scrolled back above the screen, the footer goes the way it came - the
        run reversed, last link first. */
     if (!live) {
       headsApi.start(() => ({ on: 0, delay: 0 }));
@@ -152,7 +152,7 @@ export const ConnectScreen = ({
         </p>
 
         {/* The cell and its icon are two shapes with a 2px gutter, as the opening
-          screen sets them — this one is just wider. */}
+          screen sets them - this one is just wider. */}
         <animated.span
           style={{
             opacity: sharp,
@@ -196,7 +196,7 @@ export const ConnectScreen = ({
                   <Link
                     href={link.href}
                     /* The lime runs through the letters, as it does in the
-                     header — one hover for every link on the page. */
+                     header - one hover for every link on the page. */
                     className="ink-fill [--ink-from:var(--color-scene-foreground)]"
                   >
                     {link.label}

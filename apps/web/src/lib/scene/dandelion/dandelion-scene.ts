@@ -1,5 +1,5 @@
 /**
- * The dandelion scene — plain TypeScript, no React.
+ * The dandelion scene - plain TypeScript, no React.
  *
  * React owns the canvas element and the lifecycle; this owns the WebGL. Shape:
  * construct → `prewarm()` (everything compiles and uploads here) → `update(dt)`
@@ -70,7 +70,7 @@ export interface DandelionSceneConfig {
   /** Half-width of the box the airborne motes drift through. */
   dustSpan: number;
   dustSpeed: number;
-  /** Absolute particle counts — these parts do not thin with the tier. */
+  /** Absolute particle counts - these parts do not thin with the tier. */
   dustParticles: number;
   /** Share of the tier's budget the inner lattice takes. */
   patternShare: number;
@@ -108,8 +108,8 @@ export interface DandelionSceneConfig {
     openFold: number;
     /** Radians the whorl unwinds as it opens. */
     twist: number;
-    /** Pitch of the open face back from the vertical — a side view, not
-     *  square-on — and the near-vertical attitude the closed bud starts from. */
+    /** Pitch of the open face back from the vertical - a side view, not
+     *  square-on - and the near-vertical attitude the closed bud starts from. */
     tilt: number;
     budTilt: number;
     roll: number;
@@ -128,9 +128,9 @@ export interface DandelionSceneConfig {
     tumble: number;
     /** Share of the ending spent letting petals go, one at a time. */
     stagger: number;
-    /** Where the heart gives way — the stem follows it down its own length. */
+    /** Where the heart gives way - the stem follows it down its own length. */
     heartBreak: number;
-    /** Radians the departing petals wind round the middle — the spiral vortex —
+    /** Radians the departing petals wind round the middle - the spiral vortex -
      *  and the rad/s everything keeps turning at with the scroll standing still. */
     vortex: number;
     /** How much a departing petal sinks as it drifts out. */
@@ -163,7 +163,7 @@ export interface DandelionSceneConfig {
     gather: number;
     grain: number;
     gain: number;
-    /** rad/s it turns on its own — this figure has no scroll left to drive it. */
+    /** rad/s it turns on its own - this figure has no scroll left to drive it. */
     idleSpin: number;
   };
   /** Where the plant sits across the frame, in half-widths. Positive is right. */
@@ -173,25 +173,25 @@ export interface DandelionSceneConfig {
   /**
    * What happens when the pointer is on the head.
    *
-   * The plant does not move for the pointer — it lights up for it.
+   * The plant does not move for the pointer - it lights up for it.
    *
-   * - `reach` — how near the pointer has to be, in **head radii**, so the
+   * - `reach` - how near the pointer has to be, in **head radii**, so the
    *   target grows and shrinks with the plant instead of being a fixed patch
    *   of screen.
-   * - `lit` — how much brighter the plant is under the hand.
+   * - `lit` - how much brighter the plant is under the hand.
    */
   touch: {
     reach: number;
     lit: number;
   };
   /**
-   * The one sway the plant makes as it comes up — see `update`. It is the only
+   * The one sway the plant makes as it comes up - see `update`. It is the only
    * motion the plant is given besides its turn, and only while it appears.
    *
-   * - `bend` — scale of the swing, in world units at the top of the stem.
-   * - `period` — seconds for one full swing, there and back.
-   * - `settle` — seconds for the swing to die away by e.
-   * - `onset` — seconds the push takes to come on (a smootherstep).
+   * - `bend` - scale of the swing, in world units at the top of the stem.
+   * - `period` - seconds for one full swing, there and back.
+   * - `settle` - seconds for the swing to die away by e.
+   * - `onset` - seconds the push takes to come on (a smootherstep).
    */
   wind: {
     bend: number;
@@ -199,7 +199,7 @@ export interface DandelionSceneConfig {
     settle: number;
     onset: number;
   };
-  /** How much of the rings' arrival one structure takes — the rest is the
+  /** How much of the rings' arrival one structure takes - the rest is the
    *  queue behind it. */
   latticeStagger: number;
   /** Where the pappus turns from white to blue, and how hard that lands. */
@@ -229,7 +229,7 @@ export interface DandelionSceneConfig {
   depthFront: number;
   pointSize: number;
   minPointSize: number;
-  /** Ceiling on a sprite's size, in CSS pixels — matters inside the fly-through. */
+  /** Ceiling on a sprite's size, in CSS pixels - matters inside the fly-through. */
   maxPointSize: number;
   glowDensity: number;
   /** Head rotation, rad/s of scene time. */
@@ -249,7 +249,7 @@ export interface DandelionSceneConfig {
    * finishing its rise as the head starts to open.
    */
   growthOpenAt: number;
-  /** How much of its light the shut bud keeps, 0–1 — see the vertex shader. */
+  /** How much of its light the shut bud keeps, 0–1 - see the vertex shader. */
   budAlpha: number;
   /** The scroll-driven fly-through. */
   journey: {
@@ -293,7 +293,7 @@ export interface DandelionSceneConfig {
     /** Progress over which everything blows apart around the core. */
     scatterStart: number;
     scatterEnd: number;
-    /** The core and the rings each have their own clock — see the shader. */
+    /** The core and the rings each have their own clock - see the shader. */
     glowScatterStart: number;
     glowScatterEnd: number;
     patternScatterStart: number;
@@ -307,7 +307,7 @@ export interface DandelionSceneConfig {
     /** Where the rings fade in, as the camera closes on the head. */
     latticeStart: number;
     latticeEnd: number;
-    /** Where the head starts loosening — a long, gentle ramp before it leaves. */
+    /** Where the head starts loosening - a long, gentle ramp before it leaves. */
     thinStart: number;
     thinEnd: number;
     /** How far a particle travels on the scatter, in world units. */
@@ -324,13 +324,13 @@ export interface DandelionSceneConfig {
   };
   /**
    * Drawing-buffer height, in pixels, the look is tuned at. Brightness is scaled
-   * from it — see `resolutionFactor()`.
+   * from it - see `resolutionFactor()`.
    */
   referenceHeight: number;
   bloom: { strength: number; radius: number; threshold: number };
   /**
    * Height, in pixels, of the buffer the bloom is computed in. Fixed on purpose
-   * — see `bloomSize()`.
+   * - see `bloomSize()`.
    */
   bloomHeight: number;
   exposure: number;
@@ -346,7 +346,7 @@ export interface DandelionSceneOptions {
   tokens: SceneTokens;
   config: DandelionSceneConfig;
   /**
-   * The flower's buffers, already built — `buildDandelionOffThread` with
+   * The flower's buffers, already built - `buildDandelionOffThread` with
    * `dandelionGeometryOptions(config)` grows them in a worker so the page's
    * thread never carries that second of arithmetic. Built here when absent.
    */
@@ -405,7 +405,7 @@ const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
  * Everything the scroll drives is staged with this rather than with a
  * smoothstep. An eased ramp means the thing it drives speeds up and slows down
  * while the wheel turns at a constant rate, and the scene reads as fighting the
- * scroll. Linear, the scene tracks the wheel exactly — which is the same reason
+ * scroll. Linear, the scene tracks the wheel exactly - which is the same reason
  * `uLatticeSpin` has always been linear in progress.
  *
  * Load-time staging (the plant growing in) is a different thing and keeps its
@@ -427,7 +427,7 @@ const FLOWER_DISTANCE = 5.4;
 /** And how far in front of it the closing iris sits. */
 const BLACK = new Color(0, 0, 0);
 const IRIS_DISTANCE = 4.6;
-/** The iris's own half-width, in its units — fibres reach 1, tufts overshoot. */
+/** The iris's own half-width, in its units - fibres reach 1, tufts overshoot. */
 const IRIS_SPREAD = 1.12;
 /** The open flower's half-width, as a multiple of a petal's length. */
 const FLOWER_SPREAD = 1.05;
@@ -458,7 +458,7 @@ export class DandelionScene {
    * Under a scroll they are noise: the camera is already moving, the whole
    * frame is already moving, and a plant swaying inside that reads as drift in
    * the scene rather than as life. It goes quiet while the page is scrolling
-   * and comes back when it stops — eased both ways, because a plant that
+   * and comes back when it stops - eased both ways, because a plant that
    * freezes on the first notch of a wheel is a plant that broke.
    */
   private calm = 1;
@@ -474,7 +474,7 @@ export class DandelionScene {
   private readonly headEdge = new Vector3();
   private pointerX = 0;
   private pointerY = 0;
-  /** The backdrop as the page ships it, and the colour actually cleared to —
+  /** The backdrop as the page ships it, and the colour actually cleared to -
    *  the second is the first fading to black as the camera comes round. */
   private readonly backdrop: Color;
   private readonly clear = new Color();
@@ -483,7 +483,7 @@ export class DandelionScene {
   private growthElapsed = 0;
   /** Scroll through the hero stage, 0–1. */
   private progress = 0;
-  /** Camera distance the composition is framed at — the start of the journey. */
+  /** Camera distance the composition is framed at - the start of the journey. */
   private baseDistance: number;
   /** The cards riding the scatter, if this scene was given any. */
   private readonly cards: FlyCards | null;
@@ -522,7 +522,7 @@ export class DandelionScene {
       depth: false,
       powerPreference: this.tier === "desktop" ? "high-performance" : "default",
     });
-    // The tone curve pass encodes sRGB itself — see shaders.ts.
+    // The tone curve pass encodes sRGB itself - see shaders.ts.
     this.renderer.outputColorSpace = LinearSRGBColorSpace;
     this.renderer.setPixelRatio(this.pixelRatio);
     this.backdrop = new Color(tokens.backdrop);
@@ -608,7 +608,7 @@ export class DandelionScene {
         uBloomVortex: { value: config.flower.vortex },
         uBloomDrift: { value: config.flower.idleDrift },
         /* What the flower turns through per unit of the scatter ramp, so a
-           freed petal can give that turn back — see the vertex shader. */
+           freed petal can give that turn back - see the vertex shader. */
         uBloomSpinRate: {
           value:
             (config.flower.spinTurns *
@@ -674,7 +674,7 @@ export class DandelionScene {
     });
 
     this.points = new Points(this.geometry, this.material);
-    // Positions are displaced in the shader — a bounding sphere would be a lie.
+    // Positions are displaced in the shader - a bounding sphere would be a lie.
     this.points.frustumCulled = false;
     this.scene.add(this.points);
 
@@ -725,7 +725,7 @@ export class DandelionScene {
    * Same job as `framingDistance()` does for the dandelion: the field of view is
    * vertical, so on a tall narrow viewport a flower framed by height runs off
    * both sides. Pushed back far enough, the whole plant is in shot on every
-   * aspect — which is the point of the scene looking the same everywhere.
+   * aspect - which is the point of the scene looking the same everywhere.
    */
   private flowerDistance(): number {
     const { fov, flower } = this.config;
@@ -766,12 +766,12 @@ export class DandelionScene {
    * Places the camera for the current scroll progress.
    *
    * At `progress = 0` this is exactly the framed composition. From there the
-   * camera arcs `turnDegrees` around the flower's axis — which reads as the
-   * flower turning — while closing on the head, and comes to rest on the core at
+   * camera arcs `turnDegrees` around the flower's axis - which reads as the
+   * flower turning - while closing on the head, and comes to rest on the core at
    * `endDistance`, which the world then scatters away from. The look target
    * leads the camera along its own path rather than staying on the flower, or
    * the camera would spin round to face the head again the moment it passed
-   * anything — which is exactly what an earlier build did.
+   * anything - which is exactly what an earlier build did.
    */
   private applyCamera(): void {
     const { cameraTarget, journey } = this.config;
@@ -784,7 +784,7 @@ export class DandelionScene {
     //   dive    the turning stops, the closing speeds up, and the camera goes
     //           straight through the head and out the far side
     //
-    // They are two legs on purpose — this is the shape of the sequence, not an
+    // They are two legs on purpose - this is the shape of the sequence, not an
     // accident of the maths. The thing to avoid is a leg that *stops*: both are
     // linear, so at the seam the angular rate falls to nothing exactly as the
     // radial rate jumps, and the motion carries through rather than pausing.
@@ -793,7 +793,7 @@ export class DandelionScene {
     const orbit = ramp(journey.travelStart, journey.orbitEnd, p);
     const dive = ramp(journey.orbitEnd, journey.travelEnd, p);
     // **The turn does not stop at the seam.** It runs at one rate across both
-    // legs, so there is no moment where the rotation ends — ending it there is a
+    // legs, so there is no moment where the rotation ends - ending it there is a
     // hard stop in the most visible motion on screen, and it reads as a jolt.
     // What separates the legs is the *radius*: barely moving through the orbit,
     // dropping fast through the dive. The turn carrying on through the dive also
@@ -803,8 +803,8 @@ export class DandelionScene {
     const turn =
       ramp(journey.travelStart, journey.travelEnd, p) *
       ((journey.turnDegrees * Math.PI) / 180);
-    // The orbit closes to `orbitDistance` — still outside the pappus, so the
-    // whole plant is in frame for the turn — and the dive carries on from there
+    // The orbit closes to `orbitDistance` - still outside the pappus, so the
+    // whole plant is in frame for the turn - and the dive carries on from there
     // to `endDistance`, which is **negative**: that is what takes the camera out
     // the far side rather than parking it nose-against the core.
     //
@@ -816,7 +816,7 @@ export class DandelionScene {
     const distance = closing + (journey.endDistance - closing) * dive;
 
     // The orbit centre lifts from the composition's target onto the head, so the
-    // camera circles the head rather than the composition — and is there well
+    // camera circles the head rather than the composition - and is there well
     // before the turn is.
     const lift = clamp01(orbit / 0.5);
     const cx = cameraTarget[0] + (this.headCenter.x - cameraTarget[0]) * lift;
@@ -828,7 +828,7 @@ export class DandelionScene {
     // **The plant sits off-centre.** The camera is translated sideways, which
     // moves the subject the other way on screen; the shift is measured in
     // half-widths of the frame and scales with the distance, so the plant holds
-    // its place in the composition as the camera closes — and goes to nothing on
+    // its place in the composition as the camera closes - and goes to nothing on
     // its own as the distance does, which is what has to happen before the
     // pass-through. Rotating the aim instead would swing the plant through the
     // frame as the camera arced round it.
@@ -851,7 +851,7 @@ export class DandelionScene {
     this.camera.position.set(px, cy, pz);
 
     // **The aim stays on the flower.** The camera is orbiting it, so it looks at
-    // it for the whole of the approach — that is what an orbit is. Leading the
+    // it for the whole of the approach - that is what an orbit is. Leading the
     // aim along the path was needed only while the flight went *through* the
     // head and out the far side; with the camera circling and closing there is
     // nothing ahead to look at, and leading the aim just turned the flower out
@@ -859,14 +859,14 @@ export class DandelionScene {
     // **The camera looks along its own inward ray**, always: one unit ahead of
     // itself, down the line it is travelling.
     //
-    // For a camera outside the head this *is* "look at the orbit centre" — the
-    // ray points straight at it — so the orbit keeps the flower dead centre and
+    // For a camera outside the head this *is* "look at the orbit centre" - the
+    // ray points straight at it - so the orbit keeps the flower dead centre and
     // the zoom lands on the core. Past the centre it points away from it, which
     // is a fly-through. One rule, continuous the whole way.
     //
     // Aiming at a **point** instead cannot survive the crossing. The aim was
     // `centre + (position - centre - 2·dir)·ahead`, blended onto the lead only
-    // over the last third of the dive — so through the crossing it was the
+    // over the last third of the dive - so through the crossing it was the
     // centre itself, and `aim - position` shrank to **zero** exactly there and
     // then flipped 180°. `lookAt` has no direction to work with at that instant:
     // the camera swung away, the core left the frame for a few frames, and it
@@ -885,7 +885,7 @@ export class DandelionScene {
     );
 
     // A small turn on all three axes, following the pointer. It is orientation
-    // only — the camera does not move, so nothing about the journey's framing
+    // only - the camera does not move, so nothing about the journey's framing
     // changes and the tilt cannot fight the scroll.
     const { pointerTilt } = this.config;
     this.camera.rotateX(-this.pointerY * pointerTilt.pitch);
@@ -914,7 +914,7 @@ export class DandelionScene {
 
     // Once the flower opens, the focus moves onto it. It sits well outside the
     // focal plane the fly-through leaves behind, and the depth of field dims
-    // whatever it defocuses — which is why the first build of the flower looked
+    // whatever it defocuses - which is why the first build of the flower looked
     // underexposed however much brightness went into its particles.
     const bloom = ramp(journey.bloomStart, journey.bloomEnd, p);
     if (bloom > 0) {
@@ -935,7 +935,7 @@ export class DandelionScene {
     //
     // It applies to the **plant and its interior only**. The flower and the iris
     // sit at fixed distances of their own and have nothing to do with where the
-    // fly-through's camera ended up — riding this, their exposure drifted with
+    // fly-through's camera ended up - riding this, their exposure drifted with
     // the travel curve, which is how a change to the camera's pacing turned into
     // a change to how bright the closing figures are.
     material.uniforms.uInsideGain.value =
@@ -949,7 +949,7 @@ export class DandelionScene {
       journey.detailEnd,
       p,
     );
-    // The bands turn with the scroll — linear in progress, so the motion tracks
+    // The bands turn with the scroll - linear in progress, so the motion tracks
     // the wheel exactly rather than easing away from it.
     // Plus a slow turn off the clock, so nothing in the frame is ever still.
     material.uniforms.uLatticeSpin.value =
@@ -981,18 +981,18 @@ export class DandelionScene {
     );
     // And the head loosens on the way in, long before it leaves.
     material.uniforms.uThin.value = ramp(journey.thinStart, journey.thinEnd, p);
-    // Dim from outside — it should only smoulder through the pappus — and
+    // Dim from outside - it should only smoulder through the pappus - and
     // blazing once the camera is on top of it. Starting at full brightness turns
     // the whole flower into a golden ball from across the frame.
     material.uniforms.uGlowGain.value = 0.3 + closeness * this.config.glowGain;
 
     // The flower opens where the core was. Its geometry is local to the camera's
-    // basis — right, up and forward — which is what keeps the stem vertical on
+    // basis - right, up and forward - which is what keeps the stem vertical on
     // screen whatever direction the fly-through ended up pointing.
     material.uniforms.uBloom.value = bloom;
     // It turns on its own axis from the moment it arrives until the scroll ends,
     // and keeps turning while it comes apart. Linear in progress, like the
-    // lattice's bands — the motion tracks the wheel instead of easing away.
+    // lattice's bands - the motion tracks the wheel instead of easing away.
     const spinSpan = Math.max(1 - journey.bloomStart, 0.001);
     material.uniforms.uBloomSpin.value =
       clamp01((p - journey.bloomStart) / spinSpan) *
@@ -1051,7 +1051,7 @@ export class DandelionScene {
       .applyMatrix4(this.camera.matrixWorldInverse).z;
 
     // The cards leave on the petals' own ramp, flown between the boxes the
-    // design draws them in — they need the camera, not the flower.
+    // design draws them in - they need the camera, not the flower.
     if (this.cards) {
       this.cardsView.position = this.camera.position;
       this.cardsView.right = this.cameraRight;
@@ -1089,7 +1089,7 @@ export class DandelionScene {
    * pollen for as long as it is there.
    *
    * Both the reach and the lean are worked in **projected** terms rather than
-   * guessed at in pixels — the head is a moving object in a moving camera, and
+   * guessed at in pixels - the head is a moving object in a moving camera, and
    * a hit box in screen coordinates would be right in one frame of the flight
    * and wrong in the rest. The head's centre and a point one radius to its side
    * are both projected, so the target is the head's own size on screen whatever
@@ -1140,7 +1140,7 @@ export class DandelionScene {
     this.progress = clamp01(progress);
   }
 
-  /** View-space z of the head centre — the midpoint of the depth cue. */
+  /** View-space z of the head centre - the midpoint of the depth cue. */
   private headViewZ(): number {
     return this.headCenter.clone().applyMatrix4(this.camera.matrixWorldInverse)
       .z;
@@ -1159,7 +1159,7 @@ export class DandelionScene {
    * with the square of the buffer height (the field of view is vertical). So the
    * same particles spread over that much more area, and the light landing on any
    * one pixel falls by the same factor. A 4K monitor was therefore rendering an
-   * image several times darker than a small window — which is why its bloom, a
+   * image several times darker than a small window - which is why its bloom, a
    * threshold against that image, looked switched off, and why the flower itself
    * read thin. Nothing about the geometry or the bloom was wrong.
    *
@@ -1183,7 +1183,7 @@ export class DandelionScene {
   }
 
   /**
-   * Bloom is identical on every tier and at every viewport size — strength,
+   * Bloom is identical on every tier and at every viewport size - strength,
    * radius and threshold all come straight from the config. ADR-0028, ADR-0029.
    */
   private bloomFor(): DandelionSceneConfig["bloom"] {
@@ -1198,7 +1198,7 @@ export class DandelionScene {
    * this size, so its spread is a constant fraction of the buffer *per axis*.
    * Sized to the viewport, that means a 2560-wide monitor smears the same glow
    * over twice the pixels a 1280-wide window does, and the halo dilutes until it
-   * looks switched off — which is exactly what was reported. Pinning the height
+   * looks switched off - which is exactly what was reported. Pinning the height
    * and following the aspect makes the spread track the viewport height in both
    * axes, and the flower is sized by the (vertical) field of view, so halo and
    * subject now scale together on any screen. It is cheaper than full
@@ -1253,7 +1253,7 @@ export class DandelionScene {
    *
    * Compiling the programs, uploading sixteen card textures and rendering the
    * composer three times is on the order of a second of solid main thread, and
-   * done in one go it is a second in which nothing else on the page can move —
+   * done in one go it is a second in which nothing else on the page can move -
    * measured at 1.1 s, and it is exactly the stall the preloader was supposed
    * to be covering. Handed back a step at a time, the caller can spend one per
    * frame and the screen stays alive through it (optimize-3d-scene §3).
@@ -1264,7 +1264,7 @@ export class DandelionScene {
     /* `compileAsync` rather than `compile`: where the driver supports parallel
        shader compilation it does the work off the main thread and resolves when
        it is done, which is the only way this particular second can be given
-       back — it is one call into the driver and nothing on our side can break
+       back - it is one call into the driver and nothing on our side can break
        it up. Where the extension is missing three falls back to the synchronous
        path and this is simply the old behaviour. */
     const steps: (() => void | Promise<void>)[] = [
@@ -1276,7 +1276,7 @@ export class DandelionScene {
     /**
      * **A warming draw is never the frame that is shown.** These draws go to
      * the same canvas the reader is looking at through the preloader's
-     * keyhole, and the loop draws the real plant on the frames between them —
+     * keyhole, and the loop draws the real plant on the frames between them -
      * so a grown plant, a half-grown one and a sheet of cards each got one
      * frame on screen among the real ones, which is what the keyhole's
      * flicker was. Every warming step therefore ends by drawing the real state
@@ -1291,7 +1291,7 @@ export class DandelionScene {
     };
 
     /* The cards are a second scene with a program and sixteen textures of its
-       own, and nothing touches it until the scatter — two thirds of the way
+       own, and nothing touches it until the scatter - two thirds of the way
        through the flight. Compiled and uploaded here it costs the loader a few
        frames; left alone it costs a stall in the middle of the one moment the
        screen is busiest. */
@@ -1342,16 +1342,16 @@ export class DandelionScene {
 
     /* **One sway as it comes up, and then still.** A single push, and the
        stem answers it as a damped spring does: out one way, back past the
-       middle by less, a little way out again, and at rest — dead centre.
+       middle by less, a little way out again, and at rest - dead centre.
        Carried as x(s) = bend · ease(s) · e^(−s/settle) · sin(2πs/period):
        the ease-in and the sine both start at zero, so it leaves the upright
        with no velocity at all, and the exponential brings it home without a
-       last step. It starts at 60 % of the growth, on the wall clock — with
+       last step. It starts at 60 % of the growth, on the wall clock - with
        the slower onset the first swing peaks about a second later, as the
        keyhole has opened; started much earlier, that swing happened behind
        the preloader and the reader only ever saw the way back.
        The first real scroll takes what is left of it away, over a few frames
-       rather than one — a plant that stops dead mid-swing looks switched off.
+       rather than one - a plant that stops dead mid-swing looks switched off.
        Real scroll, not the canvas's "was there a scroll event": the page
        settling its scroll on load fires one, and read that way the sway never
        started. */
@@ -1360,8 +1360,8 @@ export class DandelionScene {
     const s = this.swayTime;
     /* Smootherstep, not smoothstep, and over most of the first swing rather
        than the start of it: the old 0.45 s smoothstep ran into the sine with
-       a kink in its acceleration — measured, a jerk of 360 units/s³ against
-       20 now — and that kink was the stutter at the start of the swing. */
+       a kink in its acceleration - measured, a jerk of 360 units/s³ against
+       20 now - and that kink was the stutter at the start of the swing. */
     const onset = clamp01(s / Math.max(wind.onset, 0.001));
     /* Past six e-folds it is a tenth of a pixel: call it home, so the shader
        stops bending a plant that is standing straight. */
@@ -1401,7 +1401,7 @@ export class DandelionScene {
     this.renderer.autoClear = true;
   }
 
-  /** Jump straight to the settled form — the reduced-motion / frozen path. */
+  /** Jump straight to the settled form - the reduced-motion / frozen path. */
   settle(): void {
     this.growthElapsed = this.config.growthDuration;
     this.windGone = true;

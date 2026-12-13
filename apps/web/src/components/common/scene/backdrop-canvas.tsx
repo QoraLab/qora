@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * The client leaf that owns the backdrop gradient's lifecycle — the animated
+ * The client leaf that owns the backdrop gradient's lifecycle - the animated
  * ground the dandelion stands on.
  *
  * React holds the canvas and the gates; `BackdropGradient` holds the WebGL. It
  * draws through the app-wide ticker, throttled by the device tier's frame
- * budget, and only while it is on screen and the tab is visible — exactly like
+ * budget, and only while it is on screen and the tab is visible - exactly like
  * the scene above it (optimize-3d-scene §4, §5).
  *
  */
@@ -51,7 +51,7 @@ const IN_VIEW_MARGIN = "100% 0px";
  * The pointer is **felt, not tracked**: a fast lead node chased by a slower
  * body. One lerp can only decelerate into its target, so a direction change
  * hinges on a corner and the tail of every move reads as dead weight. Two poles
- * swing through the turn and coast for a beat after the hand stops — and the
+ * swing through the turn and coast for a beat after the hand stops - and the
  * **gap between them is the velocity**, which opens while the hand moves and
  * closes by itself, so the field gets a wake with no history buffer anywhere.
  */
@@ -76,7 +76,7 @@ export const BackdropCanvas = ({
   const clockRef = useRef(0);
   const stageRef = useRef(EMPTY_STAGE);
   const pointerRef = useRef({ tx: 0, ty: 0, ax: 0, ay: 0, x: 0, y: 0 });
-  /** Whether the last drawn frame had any light in it — see the loop. */
+  /** Whether the last drawn frame had any light in it - see the loop. */
   const litRef = useRef(true);
   const [running, setRunning] = useState(false);
 
@@ -92,7 +92,7 @@ export const BackdropCanvas = ({
         config,
       });
     } catch (error) {
-      // No WebGL2, or the context was refused — the section's own background
+      // No WebGL2, or the context was refused - the section's own background
       // colour stands in, and the scene above is unaffected. The preloader is
       // waiting on this to cut its keyhole: a gradient that will never come is
       // still an answer, or the keyhole never appears at all.
@@ -149,7 +149,7 @@ export const BackdropCanvas = ({
 
     // One handler for both events, doing exactly one job: write the target.
     // Everything that moves is integrated in the loop, so a flick that fires
-    // forty events inside a frame costs the same as one that fires one — and a
+    // forty events inside a frame costs the same as one that fires one - and a
     // touch aims on contact instead of staying dead until the first drag.
     const aim = (event: PointerEvent): void => {
       if (!gradient.followsPointer) return;
@@ -203,8 +203,8 @@ export const BackdropCanvas = ({
         lastTimeRef.current = time;
 
         // **The gradient is skipped once it has nothing left to show.** The
-        // scene above puts the ground out early — `darkenEnd` is a fifth of the
-        // way through the flight — and past that this shader resolves to black
+        // scene above puts the ground out early - `darkenEnd` is a fifth of the
+        // way through the flight - and past that this shader resolves to black
         // over the whole viewport for the remaining four fifths. A full-screen
         // fragment pass that contributes nothing is the most expensive kind of
         // nothing there is (optimize-3d-scene §7). One frame is still drawn as

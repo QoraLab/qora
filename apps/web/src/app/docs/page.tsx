@@ -7,7 +7,7 @@ import { DocPageView } from "@/views/docs/doc-page";
 const page = findDoc("overview");
 
 export const metadata = pageMetadata({
-  title: "Docs — Qora",
+  title: "Docs - Qora",
   description: page?.lead,
   url: "/docs",
 });

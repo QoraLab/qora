@@ -21,7 +21,7 @@ const onest = Onest({
   display: "swap",
 });
 
-/** The hero's voice — Regular for copy, Medium for the small caps labels. */
+/** The hero's voice - Regular for copy, Medium for the small caps labels. */
 const chakraPetch = Chakra_Petch({
   variable: "--font-chakra-petch",
   subsets: ["latin"],

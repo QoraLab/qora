@@ -10,12 +10,12 @@ import type { HeroPanelContent } from "@/data/mocks/home";
 export type HeroPanelProps = HeroPanelContent;
 
 /**
- * Info panel · v2 — Figma "01 Hero" 4337:5425, and 4382:1002 (1024),
+ * Info panel · v2 - Figma "01 Hero" 4337:5425, and 4382:1002 (1024),
  * 4382:1061 (768), 4382:1123 (390). A glass card resting off the screen's
  * bottom corner, as the design rests it: the last broadcast above the rule,
  * the relay path below it.
  *
- * The card keeps its 140 on every frame and changes only its width — 447, then
+ * The card keeps its 140 on every frame and changes only its width - 447, then
  * 313 on both middle frames, then 350 across the phone's own gutters, where it
  * is centred rather than hung off a corner. Everything inside is placed from
  * the card's own corner, as the design draws it, which is why the card's
@@ -30,7 +30,7 @@ export type HeroPanelProps = HeroPanelContent;
  * **The order it builds in.** The network exists before the route does: the
  * accent edge, then the card's readings top to bottom, then the four relays,
  * then the track laid between them, then the stretch the packet has already
- * crossed — and only then do the relays light, one after the next, as it
+ * crossed - and only then do the relays light, one after the next, as it
  * reaches them, with the pulse landing on the one it is standing on. Any
  * other order would be a diagram assembling itself the way the thing it
  * describes could not happen. None of it starts until the opening screen has
@@ -92,7 +92,7 @@ export const HeroPanel = ({
     }));
   }, [live, readingApi, nodesApi, routeApi]);
 
-  /** A reading fades in where it stands — it is data, not an object. */
+  /** A reading fades in where it stands - it is data, not an object. */
   const read = (step: number) => ({ opacity: reading[step].on });
   /** A relay arrives as a point and grows to its size. */
   const node = (index: number) => ({
@@ -248,7 +248,7 @@ export const HeroPanel = ({
       </animated.span>
 
       {/* The chevron's stroke reaches past its 5 × 9 slot, as the design
-          exports it — the wrapper is the slot, the inset is the overhang. The
+          exports it - the wrapper is the slot, the inset is the overhang. The
           313 card has no room left at the end of the path and the design
           drops it. */}
       <animated.span

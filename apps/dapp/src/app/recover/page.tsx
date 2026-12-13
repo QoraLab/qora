@@ -170,7 +170,7 @@ export default function RecoverPage() {
 
         <Tile className="md:col-span-2" title="Will be sent" action={open ? <Badge tone="accent" dot>Open</Badge> : info ? <Badge tone="info" dot>Locked</Badge> : undefined}>
           {held.length === 0 ? (
-            <p className="text-ink-quiet py-6 text-center text-[0.875rem]">{info ? "Nothing to recover." : "—"}</p>
+            <p className="text-ink-quiet py-6 text-center text-[0.875rem]">{info ? "Nothing to recover." : "-"}</p>
           ) : (
             <ul className="divide-line divide-y">
               {held.map(({ token, amount }) => (

@@ -249,8 +249,8 @@ export const Send = () => {
               ["Key", `Tree ${generation} · #${usedKeys}`, true],
               ["Action", mode === "send" ? "Send" : "Withdraw", true],
               ["Token", symbol, true],
-              ["Recipient", dest ? short(dest) : "—", Boolean(dest) && toOk],
-              ["Amount", amount ? `${num(value)} ${symbol}` : "—", amountOk],
+              ["Recipient", dest ? short(dest) : "-", Boolean(dest) && toOk],
+              ["Amount", amount ? `${num(value)} ${symbol}` : "-", amountOk],
             ].map(([k, v, ok], i) => (
               <motion.li key={String(k)} className="flex items-center gap-3" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.04 }}>
                 <span className={cn("grid size-5 place-items-center rounded-full transition-colors", ok ? "bg-accent/15 text-accent" : "bg-surface-strong text-ink-quiet")}>

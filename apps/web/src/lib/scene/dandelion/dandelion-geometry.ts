@@ -1,16 +1,16 @@
 /**
  * Builds the dandelion clock as a particle cloud, on the CPU, once.
  *
- * The form is static — there is no path to walk, so every particle's rest
+ * The form is static - there is no path to walk, so every particle's rest
  * position is baked here and the vertex shader only adds sway, the reveal and
  * the dust drift. Ten parts share one buffer:
  *
- *   hairs      the pappus — one plumose parachute per seed, barbs and all
+ *   hairs      the pappus - one plumose parachute per seed, barbs and all
  *   stalks     the rays from the receptacle out to each parachute
  *   bodies     the seed grains: the warm speckles inside the ball
  *   core       the dense brown receptacle every ray converges on
- *   pattern    the lattice inside the head — what the camera flies through
- *   glow       the core burning at its centre — what the camera flies at
+ *   pattern    the lattice inside the head - what the camera flies through
+ *   glow       the core burning at its centre - what the camera flies at
  *   bloom      the blue flower that opens once the core has gone
  *   stem       a shaded tube, micro-spined, running out of frame
  *   dust       airborne motes, drifting across frame in the shader
@@ -18,7 +18,7 @@
  * > The dust and the core are written first, at fixed counts, so a smaller tier's
  * > draw-range prefix always contains all of them. **Everything after them is
  * > shuffled**: an unshuffled buffer would hand a phone every hair and no stem at
- * > all. Only things you could count in the frame get a fixed size — masses take
+ * > all. Only things you could count in the frame get a fixed size - masses take
  * > a share, or they eat the whole budget. ADR-0028, optimize-3d-scene §7.
  *
  */
@@ -41,7 +41,7 @@ export const PART = {
 } as const;
 
 export interface DandelionGeometryOptions {
-  /** Buffer size — the largest tier's particle count. */
+  /** Buffer size - the largest tier's particle count. */
   total: number;
   /** Seeds in the head; each carries one stalk and one parachute. */
   seedCount: number;
@@ -56,9 +56,9 @@ export interface DandelionGeometryOptions {
   stemBow: number;
   /** Half-width of the box the airborne motes drift through. */
   dustSpan: number;
-  /** Particles of airborne dust — an absolute count, not a share. */
+  /** Particles of airborne dust - an absolute count, not a share. */
   dustParticles: number;
-  /** Particles in the burning core — an absolute count, not a share. */
+  /** Particles in the burning core - an absolute count, not a share. */
   glowParticles: number;
   /** Motes adrift around the head. Countable, so an absolute count too. */
   pollenParticles: number;
@@ -67,7 +67,7 @@ export interface DandelionGeometryOptions {
   /** The flower that opens at the end. */
   bloomShare: number;
   bloomPetals: number;
-  /** Its stem: length below the head, and half-thickness — flower units. */
+  /** Its stem: length below the head, and half-thickness - flower units. */
   bloomStemLength: number;
   bloomStemRadius: number;
   /** Petal length and half-width, in world units, before `uBloomScale`. */
@@ -82,7 +82,7 @@ export interface DandelionGeometryOptions {
   bloomAttachInner: number;
   bloomBendOuter: number;
   bloomBendInner: number;
-  /** One roll for every petal — alternating it turns each petal's margin into
+  /** One roll for every petal - alternating it turns each petal's margin into
    *  its neighbour's, and the two edges cross. */
   bloomRoll: number;
   /** The iris that gathers out of the dark at the very end. Radii are in its
@@ -100,7 +100,7 @@ export interface DandelionGeometry {
   position: Float32Array;
   /** Baked brightness: light, self-shadowing, and the fade along each bristle. */
   shade: Float32Array;
-  /** Point-size multiplier — barbs are finer than the stem. */
+  /** Point-size multiplier - barbs are finer than the stem. */
   size: Float32Array;
   /** Per-particle randomness: reveal delay, shimmer, dust drift. */
   seed: Float32Array;
@@ -129,14 +129,14 @@ export interface DandelionGeometry {
    * The cloud's bounding sphere, as three's `computeBoundingSphere` would find
    * it (the box's centre, the farthest point's distance). The renderer asks for
    * it on the first frame to sort the transparent points, and on a phone that
-   * walk over the whole buffer was a 50 ms piece of the first frame — so the
+   * walk over the whole buffer was a 50 ms piece of the first frame - so the
    * worker works it out with the buffers. Absent, three computes it as before.
    */
   sphere?: { center: [number, number, number]; radius: number };
 }
 
 /**
- * Share of the *remaining* budget each part of the plant receives — what is left
+ * Share of the *remaining* budget each part of the plant receives - what is left
  * once the fixed-size parts are written. Sums to 1.
  */
 const SHARE = {
@@ -162,12 +162,12 @@ const mulberry32 = (seed: number): (() => number) => {
 
 const TAU = Math.PI * 2;
 
-/** Hermite ease over 0–1, clamped — the petal shape is built out of these. */
+/** Hermite ease over 0–1, clamped - the petal shape is built out of these. */
 const smoothstep01 = (t: number): number => {
   const x = Math.min(1, Math.max(0, t));
   return x * x * (3 - 2 * x);
 };
-/** π · (3 − √5) — the step that spreads points evenly over a sphere. */
+/** π · (3 − √5) - the step that spreads points evenly over a sphere. */
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 const normalize = (v: number[]): number[] => {
@@ -193,7 +193,7 @@ const basis = (d: number[]): [number[], number[]] => {
 
 /**
  * One parachute: bristles fanning out of `origin` around `axis`, each of them
- * **plumose** — a shaft with barbs feathering off it.
+ * **plumose** - a shaft with barbs feathering off it.
  *
  * The feathering is the whole look. A parachute of bare shafts reads as a
  * starburst; it is the barbs that make the head lacy and let the light catch in
@@ -235,7 +235,7 @@ const writeParachute = (
         (u[2] * Math.cos(phi) + v[2] * Math.sin(phi)) * sinTheta,
     ]);
 
-    // A few bristles run long — a perfectly even silhouette reads as CG.
+    // A few bristles run long - a perfectly even silhouette reads as CG.
     const stray = random() < 0.08 ? 1.3 + random() * 0.3 : 1;
     const length = bristleLength * (0.78 + random() * 0.38) * stray;
     const facing = 0.76 + 0.24 * Math.max(0, dot(dir, LIGHT));
@@ -351,7 +351,7 @@ export const buildDandelion = (
 
   // Only the dust and the core are fixed-size. The lattice and the flower are
   // **masses**, not countable objects, so they take a share of the tier's budget
-  // like the plant does — pinning them meant a phone spent its whole draw range
+  // like the plant does - pinning them meant a phone spent its whole draw range
   // on them and rendered a dandelion you could see through. Fixed size is for
   // things you could count in the frame; everything else scales. ADR-0028.
   const remainder = Math.max(
@@ -377,7 +377,7 @@ export const buildDandelion = (
 
   // The dust is **fixed-size and written first**; every other part is a share of
   // what is left. A smaller tier draws a prefix of the buffer, so anything at the
-  // front survives every tier at full count — which is what the motes need: they
+  // front survives every tier at full count - which is what the motes need: they
   // are sparse, individually countable objects, and thinning them makes a phone
   // show a different composition rather than a softer one. The plant behind them
   // thins evenly instead. ADR-0028.
@@ -436,7 +436,7 @@ export const buildDandelion = (
   const bodyPerSeed = Math.floor(budget.bodies / seedCount);
 
   for (let s = 0; s < seedCount; s += 1) {
-    // Spherical Fibonacci — an even head with no visible spiral.
+    // Spherical Fibonacci - an even head with no visible spiral.
     const k = (s + 0.5) / seedCount;
     const cosTheta = 1 - 2 * k;
     const sinTheta = Math.sqrt(Math.max(0, 1 - cosTheta * cosTheta));
@@ -457,7 +457,7 @@ export const buildDandelion = (
       headCenter[2] + d[2] * tipRadius,
     ];
 
-    // The rays. Brown where they leave the receptacle, pale further out — this
+    // The rays. Brown where they leave the receptacle, pale further out - this
     // is the radial structure that shows through the fluff in the reference.
     for (let p = 0; p < stalkPerSeed; p += 1, i += 1) {
       const t = 0.1 + random() * 0.9;
@@ -507,7 +507,7 @@ export const buildDandelion = (
   // Tilted well off the horizontal, and thick enough to have a body.
   //
   // It used to be a disc flattened along world Y, which put it exactly edge-on
-  // to a camera sitting at head height — a razor-thin bright line across the
+  // to a camera sitting at head height - a razor-thin bright line across the
   // frame, and the radial scatter then pulled that line out sideways instead of
   // breaking it up. Anything flat inside the head has to be tilted.
   const receptacleAxis = normalize([0.34, 1, 0.26]);
@@ -579,7 +579,7 @@ export const buildDandelion = (
   // between them. The rings turn with the scroll, each at its own rate, which is
   // what makes the cage read as an instrument rather than a static prop.
   //
-  // Dotting the lines and jittering them — an early version did both — turns the
+  // Dotting the lines and jittering them - an early version did both - turns the
   // whole thing into a speckle field at close range: busy, and not legibly
   // geometric. Weight belongs in the rings; everything else is support.
   //
@@ -616,7 +616,7 @@ export const buildDandelion = (
 
     // **When this structure arrives, as a fraction of the lattice's window.**
     // The rings come in one after another rather than all together, and a band
-    // is the unit that arrives — so the order is baked per structure, like
+    // is the unit that arrives - so the order is baked per structure, like
     // everything else here that moves as a piece. `aTone` is free on the
     // lattice, so it carries it.
     //
@@ -643,7 +643,7 @@ export const buildDandelion = (
         const a = (n / count) * TAU;
         const cosA = Math.cos(a);
         const sinA = Math.sin(a);
-        // Radial and axial offsets inside the tube — sqrt keeps the section
+        // Radial and axial offsets inside the tube - sqrt keeps the section
         // evenly filled rather than clustered on its axis.
         const ta = random() * TAU;
         const tr = tube * Math.sqrt(random());
@@ -691,7 +691,7 @@ export const buildDandelion = (
       });
     });
 
-    // Great circles at golden-angle tilts — what turns concentric rings into a
+    // Great circles at golden-angle tilts - what turns concentric rings into a
     // woven cage rather than a set of targets.
     const perHoop = Math.max(1, Math.floor(hoopBudget / hoops));
     for (let h = 0; h < hoops; h += 1) {
@@ -715,7 +715,7 @@ export const buildDandelion = (
       );
     }
 
-    // Spokes: few, thin, and dim — they mark the centre, nothing more.
+    // Spokes: few, thin, and dim - they mark the centre, nothing more.
     const perSpoke = Math.max(1, Math.floor(spokeBudget / spokes));
     for (let sp = 0; sp < spokes; sp += 1) {
       const k = (sp + 0.5) / spokes;
@@ -799,8 +799,8 @@ export const buildDandelion = (
   // Positions here are **local to the flower's own plane**, not world space: the
   // shader pitches that plane back from the vertical and stands it on a stem, so
   // the flower is seen from the side the way the dandelion is (x, y across the
-  // face, z out of it). Anything that reads `position` as a world coordinate —
-  // sway, growth, the scatter — skips it.
+  // face, z out of it). Anything that reads `position` as a world coordinate -
+  // sway, growth, the scatter - skips it.
   //
   // **One spiral of petals at the golden angle, not rings of them.** Every petal
   // is the *same shape*. Only four things change along the spiral, and all four
@@ -808,8 +808,8 @@ export const buildDandelion = (
   // sits higher (`lift`, added by the shader) and it attaches nearer the middle.
   //
   // That is what stops petals passing through each other, and nothing else does.
-  // Petals have to overlap — a flower whose petals do not touch is a star with
-  // gaps — so the only question is whether the overlap is a *stack* or an
+  // Petals have to overlap - a flower whose petals do not touch is a star with
+  // gaps - so the only question is whether the overlap is a *stack* or an
   // *intersection*. Two surfaces that differ by a translation along the axis can
   // never intersect, however far they overlap. Give each petal its own random
   // length, width, bend, roll and frill, which is what this did, and
@@ -817,7 +817,7 @@ export const buildDandelion = (
   //
   // The golden angle earns its keep twice over here. Consecutive petals in the
   // spiral are 137.5° apart, so the ones that actually overlap are 3 and 5 steps
-  // away — and a small step in lift therefore puts a large gap between exactly
+  // away - and a small step in lift therefore puts a large gap between exactly
   // the petals that need one.
   //
   // `aDetail` carries the petal's place in the spiral (0 outermost → 1 inner),
@@ -877,7 +877,7 @@ export const buildDandelion = (
       /**
        * A point on the petal. The spine starts at the **attachment radius** and
        * arcs out and up; the section rolls about it, so the margins face
-       * different ways along its length. `z` is the petal's own relief only —
+       * different ways along its length. `z` is the petal's own relief only -
        * the lift is added by the shader, which hinges the petal there.
        */
       const surface = (t: number, across: number): number[] => {
@@ -907,11 +907,11 @@ export const buildDandelion = (
       // **Each petal is drawn as three populations, not as a cloud.** A petal
       // filled with evenly scattered particles has no boundary, and a flower of
       // them is a haze with no shape in it:
-      //   margin  a bright line right along the edge — this is what makes one
+      //   margin  a bright line right along the edge - this is what makes one
       //           petal legible against the one behind it
       //   veins   a midrib and ribs fanning off it
       //   tissue  a dim field between them, so the petal is a surface and not a
-      //           wireframe — and *dim*, or it drowns the two above
+      //           wireframe - and *dim*, or it drowns the two above
       const marginCount = Math.floor(perPetal * 0.26);
       const veinCount = Math.floor(perPetal * 0.3);
 
@@ -964,7 +964,7 @@ export const buildDandelion = (
 
         out.shade[i] = weight * (0.3 + 1.15 * lambert) * shelter * tuck;
         // Colour follows the light: lit faces pale, creases and throats deep.
-        // The margin runs paler still — a real petal edge is thin enough to glow
+        // The margin runs paler still - a real petal edge is thin enough to glow
         // slightly against whatever is behind it.
         out.tone[i] = Math.min(
           1,
@@ -982,14 +982,14 @@ export const buildDandelion = (
         out.seed[i] = attach;
         out.type[i] = PART.bloom;
         // Its place in the spiral: lift, identity, and the opening phase.
-        // Outermost first — the **only** order that does not tear the flower
+        // Outermost first - the **only** order that does not tear the flower
         // apart, since an inner petal laying back while the ones outside it are
         // still standing would have to pass through them to get there, which a
         // real flower cannot do either. The tight middle opens last.
         out.detail[i] = u;
         // Its azimuth, turns rather than radians. The shader splits the petal
         // into along/across/up about this direction, because a petal has to bend
-        // about **one** axis — the tangent at its attachment — and a fold worked
+        // about **one** axis - the tangent at its attachment - and a fold worked
         // out per point from that point's own radius shears it instead.
         out.spin[i] = (((angle % TAU) + TAU) % TAU) / TAU;
       }
@@ -1001,7 +1001,7 @@ export const buildDandelion = (
     // petals appear to float around a gap. Real flowers have a receptacle there
     // and it is what the eye reads as the centre.
     //
-    // It sits in the face plane like the petals, but takes no fold — it is the
+    // It sits in the face plane like the petals, but takes no fold - it is the
     // thing they hinge *on*.
     const heartBudget = Math.floor(bloomParticles * 0.05);
     const heartRadius = bloomAttachOuter * 1.05;
@@ -1039,16 +1039,16 @@ export const buildDandelion = (
     // Marked by `spin = -1` and `tone = 2`: the shader reads those as "this is
     // the stalk" and gives it the stem colour, the world vertical and a growth
     // of its own instead of a petal's hinge. Coordinates here are
-    // **world-aligned** (x across, y up, z out), not in the face plane — the
+    // **world-aligned** (x across, y up, z out), not in the face plane - the
     // head is pitched back to be seen from the side, and a stem pitched with it
     // would hang out of the bottom of the frame at an angle.
     for (let n = 0; n < stalkBudget && i < total; n += 1, i += 1) {
       const t = random();
-      // A gentle bow, the same idea as the dandelion's — a ruler-straight stem
+      // A gentle bow, the same idea as the dandelion's - a ruler-straight stem
       // is the one thing that reads as drawn rather than grown.
       const bow = Math.sin(t * Math.PI * 0.85) * bloomStemLength * 0.07;
       const angle = random() * TAU;
-      // Three populations, like the petals — a stem drawn as an even scatter
+      // Three populations, like the petals - a stem drawn as an even scatter
       // through a cylinder is a column of sand, because the density is the same
       // everywhere and there is no line in it anywhere.
       //   core   a tight bright axis, which is what the eye follows
@@ -1093,7 +1093,7 @@ export const buildDandelion = (
 
   // ── Pollen ───────────────────────────────────────────────────────────────
   // Motes adrift around the head, bright enough to earn a halo of their own.
-  // Unlike the dust they sit **near** the plant, in focus, and orbit it — they
+  // Unlike the dust they sit **near** the plant, in focus, and orbit it - they
   // are part of the plant's air, not the room's.
   //
   // `aSpin` carries each one's orbit rate, signed, and `aSeed` its drift phase.
@@ -1106,7 +1106,7 @@ export const buildDandelion = (
     out.position[i * 3] = headCenter[0] + Math.cos(theta) * sn * r;
     out.position[i * 3 + 1] = headCenter[1] + u * r * 0.85;
     out.position[i * 3 + 2] = headCenter[2] + Math.sin(theta) * sn * r;
-    // A few are much brighter than the rest — an even field of motes reads as
+    // A few are much brighter than the rest - an even field of motes reads as
     // sensor noise, a few bright ones read as pollen catching the light.
     const bright = Math.pow(random(), 2.8);
     out.shade[i] = 0.3 + bright * 2.2;
@@ -1130,7 +1130,7 @@ export const buildDandelion = (
   //
   //   fibres  strands running from the pupil to the rim, straight and tight at
   //           the pupil and meandering more the further out they get
-  //   curls   short turbulent arcs across the outer half — the smoky whorls
+  //   curls   short turbulent arcs across the outer half - the smoky whorls
   //           that break the radial rhythm up
   //   rim     a feathered edge, short tufts crossing the boundary, so the
   //           silhouette is torn rather than cut
@@ -1179,8 +1179,8 @@ export const buildDandelion = (
         out.position[i * 3 + 1] = Math.sin(theta) * rr;
         out.position[i * 3 + 2] = (random() - 0.5) * 0.03;
 
-        // Crisp at the pupil — that boundary is a circle and should look like
-        // one — and fading out at the rim, so no strand ends on a hard stop
+        // Crisp at the pupil - that boundary is a circle and should look like
+        // one - and fading out at the rim, so no strand ends on a hard stop
         // there, which is what would read as a wheel spoke.
         const ends =
           smoothstep01(t / 0.03) * (1 - 0.55 * smoothstep01((t - 0.86) / 0.14));
@@ -1277,7 +1277,7 @@ export const buildDandelion = (
     out.type[i] = PART.hair;
   }
 
-  // Only the plant is shuffled — the fixed-size parts must stay at the front.
+  // Only the plant is shuffled - the fixed-size parts must stay at the front.
   shuffle(out, fixedEnd, total, random);
 
   return out;

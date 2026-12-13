@@ -6,20 +6,20 @@ export interface HeroHeadlineProps {
 }
 
 /**
- * The page heading — Figma "01 Hero" 4337:5414 / 4337:5466, and the narrow
+ * The page heading - Figma "01 Hero" 4337:5414 / 4337:5466, and the narrow
  * frames 4380:8077 (1024), 4380:8155 (768), 4382:1111 (390).
  *
  * Two lines, the second stepped in behind the first. Where the pair sits is
  * the one thing the frames disagree on: 1440 and 1024 rest it on the bottom
  * edge, 768 hangs it from the top under the header, and 390 makes it the head
- * of the block the copy and the button finish — there it is laid out by the
+ * of the block the copy and the button finish - there it is laid out by the
  * stack in `Hero` rather than by itself, and the step in front of the second
  * line goes, because 350 has no room to give it.
  *
  * On the wide frames it hangs off the bottom edge, where the design rests it:
  * 27 under the second line's box on the 800 frame. The screen is always the
  * viewport's own height, so a measure taken from the middle would drift off
- * that edge on every other height — from the bottom it cannot.
+ * that edge on every other height - from the bottom it cannot.
  *
  * Both the size and the step from line to line are tokens the narrow frames
  * re-set, so they are read from the theme rather than written here: 1024 and
@@ -38,7 +38,7 @@ export const HeroHeadline = ({ id, lines }: HeroHeadlineProps) => (
   >
     {/* Each line is held to exactly its step. The swash is a tall glyph and
         its inline box asks the line box it sits in for a few px more than the
-        strut — harmless where it paints, but it would push the second line off
+        strut - harmless where it paints, but it would push the second line off
         the measure the design steps by. */}
     <span className="block h-[calc(1em*var(--line-headline-step))] whitespace-nowrap">
       {/* "firSt." is kerned by hand: the swash opening the line keeps the

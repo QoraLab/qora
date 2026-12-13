@@ -18,7 +18,7 @@ const TRANSFORM = new Set(["x", "y", "z", "scale", "scaleX", "scaleY", "rotate",
 const px = (v: unknown) => (typeof v === "number" ? `${v}px` : String(v));
 const deg = (v: unknown) => (typeof v === "number" ? `${v}deg` : String(v));
 
-/** The spring's resting values as static CSS — the element exactly at `to`. */
+/** The spring's resting values as static CSS - the element exactly at `to`. */
 const restStyle = (to: Record<string, unknown> = {}, style?: CSSProperties): CSSProperties => {
   const out: Record<string, unknown> = { ...style };
   const parts: string[] = [];
@@ -39,7 +39,7 @@ const restStyle = (to: Record<string, unknown> = {}, style?: CSSProperties): CSS
 
 /**
  * The engine's `<Spring>`, except on the robot form (D-016): there it renders
- * the plain element at its `to` state — no spring, no controller, nothing to
+ * the plain element at its `to` state - no spring, no controller, nothing to
  * hydrate but the element. People get the engine's `<Spring>` unchanged.
  * Swap an import to this file; the vendored engine is untouched.
  */

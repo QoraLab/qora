@@ -11,7 +11,7 @@ const onest = Onest({ variable: "--font-onest", subsets: ["latin"], display: "sw
 const chakra = Chakra_Petch({ variable: "--font-chakra-petch", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Qora App — quantum-resistant vaults on BNB Chain",
+  title: "Qora Shield Post Quantum",
   description: "Create a Qora vault, deposit BEP-20 tokens and withdraw with a one-time hash-based signature.",
 };
 

@@ -16,7 +16,7 @@ export const stagger = (each = 0.06, delay = 0): Variants => ({
   show: { transition: { staggerChildren: each, delayChildren: delay } },
 });
 
-export const short = (a?: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—");
+export const short = (a?: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "-");
 
 export const usd = (n: number, digits = 2) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits });

@@ -11,7 +11,7 @@ export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3101
 const CHANNELS_PENDING = "/docs/status#channels";
 
 export const LINKS = {
-  github: process.env.NEXT_PUBLIC_GITHUB_URL ?? CHANNELS_PENDING,
-  x: process.env.NEXT_PUBLIC_X_URL ?? CHANNELS_PENDING,
+  github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/QoraLab",
+  x: process.env.NEXT_PUBLIC_X_URL ?? "https://x.com/qoradotsh",
   telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL ?? CHANNELS_PENDING,
 } as const;

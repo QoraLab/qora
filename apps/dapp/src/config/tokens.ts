@@ -35,7 +35,7 @@ export const TOKENS: Record<number, TokenInfo[]> = {
   ],
 };
 
-/** Tokens the demo vault starts with — simulated, never on chain. */
+/** Tokens the demo vault starts with - simulated, never on chain. */
 export const DEMO_TOKENS: TokenInfo[] = TOKENS[56].slice(0, 4);
 
 export const tokensFor = (chainId: number | undefined, demo: boolean): TokenInfo[] =>

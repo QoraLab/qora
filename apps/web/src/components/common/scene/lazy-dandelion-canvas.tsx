@@ -2,8 +2,8 @@
 
 /**
  * Code-splits the scene: `three` lands in its own chunk that only loads in the
- * browser, so the server never renders it and a crawler — which is served the
- * hero without this component at all — never fetches it (optimize-3d-scene §1).
+ * browser, so the server never renders it and a crawler - which is served the
+ * hero without this component at all - never fetches it (optimize-3d-scene §1).
  */
 
 import dynamic from "next/dynamic";

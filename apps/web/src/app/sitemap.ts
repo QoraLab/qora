@@ -6,7 +6,7 @@ import { docHref, docPages } from "@/data/docs/pages";
 import { siteConfig } from "@/lib/site";
 
 /**
- * Generates `/sitemap.xml` — one entry per public route.
+ * Generates `/sitemap.xml` - one entry per public route.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

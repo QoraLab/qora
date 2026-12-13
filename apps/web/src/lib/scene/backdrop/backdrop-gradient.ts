@@ -1,5 +1,5 @@
 /**
- * The animated gradient behind the hero — currently **Kindle**: a fire front
+ * The animated gradient behind the hero - currently **Kindle**: a fire front
  * creeping across a field, char behind it, an ember line, licks above.
  *
  * The front is a **level set of the fuel**, and the fuel scrolls past rather
@@ -7,14 +7,14 @@
  * fire is a seam. Scrolling the field gives an edge that advances forever and
  * never repeats.
  *
- * **This is plain WebGL2** — one fullscreen triangle, one fragment shader, no
+ * **This is plain WebGL2** - one fullscreen triangle, one fragment shader, no
  * three.js and no build step. It is deliberately not a three.js scene: it shares
  * nothing with the dandelion but the canvas stack, and keeping it raw is what
  * makes it cheap enough to sit under a scene that is already spending a frame
  * budget of its own.
  *
  * Every transformation happens in the shader. Per frame the caller lerps four
- * pointer scalars, uploads four uniforms and issues one `drawArrays` — there is
+ * pointer scalars, uploads four uniforms and issues one `drawArrays` - there is
  * no JS animation here, and no CSS animation or filter on the canvas.
  *
  * **The module is named for its job, not for this look.** Swapping in another
@@ -59,7 +59,7 @@ export interface BackdropConfig {
   /** Film grain, and whether it re-seeds (1) or stays still (0). */
   grain: number;
   grainAnim: number;
-  /** Triangular dither — not decoration: a field this smooth bands without it. */
+  /** Triangular dither - not decoration: a field this smooth bands without it. */
   dither: number;
   vignette: number;
   /** 0 ignores the pointer entirely and the field goes fully ambient. */
@@ -70,7 +70,7 @@ export interface BackdropConfig {
   wake: number;
   /** How far the field slides under the pointer. */
   parallax: number;
-  /** Hard ceiling on device pixel ratio — the cost here is quadratic in it. */
+  /** Hard ceiling on device pixel ratio - the cost here is quadratic in it. */
   maxDpr: number;
 }
 
@@ -98,7 +98,7 @@ out vec4 fragColor;
 
 uniform vec2  iResolution;
 uniform float iTime;
-// Aspect-corrected units, the same space as uv — it trails the cursor.
+// Aspect-corrected units, the same space as uv - it trails the cursor.
 uniform vec2  iMouse;
 // Lead minus body: where the pointer is heading, and how hard.
 uniform vec2  iMouseVel;
@@ -148,7 +148,7 @@ vec3 ramp4(float t) {
   return c;
 }
 
-// Triangular-PDF dither — the only reliable cure for 8-bit gradient banding.
+// Triangular-PDF dither - the only reliable cure for 8-bit gradient banding.
 float triDither(vec2 fc) {
   float a = fract(sin(dot(fc, vec2(12.9898, 78.233))) * 43758.5453);
   float b = fract(sin(dot(fc + 17.0, vec2(12.9898, 78.233))) * 43758.5453);
@@ -178,7 +178,7 @@ void main() {
   float near = exp(-dot(d, d) / max(1e-4, uPointerRadius * uPointerRadius));
 
   // The front is a level set of the fuel, and the FUEL scrolls past rather than
-  // the threshold moving — a threshold that ramps has to wrap, and a wrap in a
+  // the threshold moving - a threshold that ramps has to wrap, and a wrap in a
   // fire is a seam. Scrolling gives an edge that advances forever.
   vec2 p = (uv - iMouse * uParallax) * uScale + vec2(t * uSpread, 0.0);
   float fuel = fbm(p * 1.5) * 0.5 + 0.5;
@@ -308,7 +308,7 @@ export class BackdropGradient {
     this.gl.uniform1f(this.location(name), value);
   }
 
-  /** The palette is the tokens and the tokens only — never the shader. */
+  /** The palette is the tokens and the tokens only - never the shader. */
   applyTokens(tokens: BackdropTokens): void {
     const { gl } = this;
     gl.useProgram(this.program);
@@ -400,7 +400,7 @@ export class BackdropGradient {
    * Releases the program and nothing else. **The context is deliberately left
    * alone**: `WEBGL_lose_context` would be the tidier-looking ending, but React
    * double-invokes effects in development, and `getContext` on the same canvas
-   * hands the second instance the context the first one just killed — every
+   * hands the second instance the context the first one just killed - every
    * shader then fails to compile **with a null info log**, which looks like a
    * shader bug and is not one. The canvas leaves the DOM with the component and
    * the context goes with it.

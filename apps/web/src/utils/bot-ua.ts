@@ -1,5 +1,5 @@
 /**
- * Crawlers and lab tools, told apart by user agent — the one list both the
+ * Crawlers and lab tools, told apart by user agent - the one list both the
  * request proxy (which has no `headers()`) and `isBot()` read.
  *
  * Lighthouse and PageSpeed Insights identify themselves with "Lighthouse" in

@@ -13,13 +13,13 @@ export interface HeroIntroProps {
 }
 
 /**
- * The left column — Figma "01 Hero" 4337:5415, and 4380:8081 (1024),
+ * The left column - Figma "01 Hero" 4337:5415, and 4380:8081 (1024),
  * 4382:1051 (768), 4382:1113 (390). A paragraph and the call to action under
  * it; the button keeps its 220 × 49 on every frame.
  *
  * On the wide frames the block sits between the header and the heading, so it
- * takes its place as a share of the screen's height — 35% at 1440 (y 280 of
- * 800), 33.4% at 1024 (y 234 of 700) — rather than as a measure off either
+ * takes its place as a share of the screen's height - 35% at 1440 (y 280 of
+ * 800), 33.4% at 1024 (y 234 of 700) - rather than as a measure off either
  * edge. From 768 down the heading leaves the bottom corner and the column
  * takes it instead, hung off the bottom; at 390 the two become one block, laid
  * out by the stack in `Hero`.
@@ -41,7 +41,7 @@ export const HeroIntro = ({ lead, cta }: HeroIntroProps) => {
       </p>
 
       {/* The cell and its icon are two shapes with a 2px gutter, not one button
-        with a divider — the icon square is the design's own asset. */}
+        with a divider - the icon square is the design's own asset. */}
       <animated.span
         style={{
           opacity: sharp,

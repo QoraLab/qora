@@ -4,7 +4,7 @@
  * The client leaf that owns the dandelion scene's lifecycle.
  *
  * React holds the canvas and the gates; `DandelionScene` holds the WebGL. The
- * loop is on demand — the scene draws only while it is on screen and the tab is
+ * loop is on demand - the scene draws only while it is on screen and the tab is
  * visible, through the app-wide ticker, throttled by the device tier's frame
  * budget (optimize-3d-scene §4, §5).
  *
@@ -45,7 +45,7 @@ const IN_VIEW_MARGIN = "100% 0px";
 /**
  * A beat between the backdrop painting and the plant starting to grow.
  *
- * Both land at once otherwise — the keyhole is cut and the thing inside it is
+ * Both land at once otherwise - the keyhole is cut and the thing inside it is
  * already moving in the same frame, which reads as the two being one event. A
  * held breath first, and the growth is something that happens *in* the hole
  * rather than something the hole arrived with.
@@ -55,7 +55,7 @@ const GROWTH_DELAY = 700;
 /**
  * How long after the last movement the plant counts the page as still, in ms.
  *
- * Long enough to cover the gaps between a wheel's notches — a plant that stood
+ * Long enough to cover the gaps between a wheel's notches - a plant that stood
  * up between two clicks of a mouse wheel would be twitching, not settling.
  */
 const STILL_AFTER = 260;
@@ -72,7 +72,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const pointerRef = useRef({ x: 0, y: 0 });
   const frozenRef = useRef(false);
-  /** No hover to read on a touch screen — the head simply stands back up. */
+  /** No hover to read on a touch screen - the head simply stands back up. */
   const coarseRef = useRef(false);
   /** The last progress the plant was told about, and when it last changed. */
   const movedAtRef = useRef(0);
@@ -86,7 +86,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
    * has been showing the page for seconds, and the one thing in it stands
    * still.
    *
-   * So it starts the moment the **backdrop** has painted — which is the moment
+   * So it starts the moment the **backdrop** has painted - which is the moment
    * the keyhole is cut, and the first moment anything of the page can be seen
    * at all. It grows through the wait, in the hole, and is well along by the
    * time the hole opens. Held before that the scene still draws, so the first
@@ -94,7 +94,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
    * plant advances.
    */
   const awakeRef = useRef(backdropIsReady());
-  /** Stage geometry, measured on mount and on resize — never per frame. */
+  /** Stage geometry, measured on mount and on resize - never per frame. */
   const stageRef = useRef(EMPTY_STAGE);
   const [running, setRunning] = useState(false);
 
@@ -116,7 +116,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
           particles,
         });
       } catch (error) {
-        // No WebGL, or the context was refused — the section's backdrop stands in.
+        // No WebGL, or the context was refused - the section's backdrop stands in.
         console.error("[dandelion] scene failed to start:", error);
         // The preloader is waiting on this; a scene that will never come is
         // still an answer, and the backdrop behind it is what there is to show.
@@ -129,14 +129,14 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
       /* **One step per frame, not all of them in one.** Compiling the programs,
          uploading the cards' textures and warming the composer is about a second
          of solid main thread; run in a single call it is a second in which
-         nothing else on the page can move — measured at 1.1 s, and the preloader
+         nothing else on the page can move - measured at 1.1 s, and the preloader
          froze for exactly that long in the middle of its own count. Spread over
          frames the work is the same and the screen stays alive through it
          (optimize-3d-scene §3). */
       const steps = scene.prewarmSteps();
       let step = 0;
       let warming = requestAnimationFrame(function warm() {
-        /* A step may be a promise — the shader compiles are handed to the driver
+        /* A step may be a promise - the shader compiles are handed to the driver
            to do off-thread where it can. Either way the next one waits for it. */
         void Promise.resolve(steps[step]()).then(() => {
           step += 1;
@@ -166,7 +166,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
       const coarse = window.matchMedia(COARSE_POINTER_QUERY);
       coarseRef.current = coarse.matches;
 
-      // Measured here, not in the loop — see `stage-progress.ts`. The gradient
+      // Measured here, not in the loop - see `stage-progress.ts`. The gradient
       // behind reads the same stage the same way, so the two can never disagree
       // about where the page is.
       stageRef.current = measureStage(canvas);
@@ -204,7 +204,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
 
       // **The pointer tilt.** Only for a fine pointer: there is no hover on touch,
       // and a tilt that never moves is a uniform doing nothing. The raw position
-      // is stored here and eased in the loop — a tilt this small reads as jitter
+      // is stored here and eased in the loop - a tilt this small reads as jitter
       // if it tracks the pointer exactly.
       const onPointer = (event: PointerEvent): void => {
         if (coarse.matches) return;
@@ -243,7 +243,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
     }
 
     /* **The flower grows in a worker.** `buildDandelion` is about a second of
-       arithmetic on a phone — the largest task of the whole load, and on the
+       arithmetic on a phone - the largest task of the whole load, and on the
        page's thread it blocked hydration and the preloader's count. The worker
        hands back the same buffers, bit for bit; the scene starts when they
        land (optimize-3d-scene §3.5). */
@@ -286,7 +286,7 @@ export const DandelionCanvas = ({ config }: DandelionCanvasProps) => {
         const delta = (time - lastTimeRef.current) / 1000;
         lastTimeRef.current = time;
 
-        // Scroll position only — cheap, and no layout is forced
+        // Scroll position only - cheap, and no layout is forced
         // (optimize-3d-scene §9). The stage's own geometry is cached, and the
         // read is straight: no second low-pass on top of Lenis.
         progressRef.current = stageProgress(stageRef.current, time);

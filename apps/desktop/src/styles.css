@@ -4,7 +4,7 @@
 @import "@fontsource/chakra-petch/600.css";
 @import "tailwindcss";
 
-/* Tier 1 — the shared palette from apps/web and apps/dapp, except the
+/* Tier 1 - the shared palette from apps/web and apps/dapp, except the
    backdrop: the desktop sits on black like the website's dark sections. */
 :root {
   --raw-color-void-950: #000000;
@@ -15,7 +15,7 @@
   --raw-color-amber-400: #ffa724;
   --raw-color-rose-400: #ff7a8a;
 
-  /* Tier 2 — semantic roles. */
+  /* Tier 2 - semantic roles. */
   --page: var(--raw-color-void-950);
   --page-raised: var(--raw-color-void-900);
   --chrome: #0a0a0a;

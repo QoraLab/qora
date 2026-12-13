@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Copy that arrives a word — or a letter — at a time.
+ * Copy that arrives a word - or a letter - at a time.
  *
  * Three readings. A heading's words **scatter**: they come in from different
- * corners, at different distances, and settle into their places — packets
+ * corners, at different distances, and settle into their places - packets
  * crossing a network arrive out of order and are put back in order, and that is
  * the one thing this site is about. A paragraph's words **rise**: the same idea
  * at a whisper, because a body of text with a dozen words flying at it from all
@@ -22,7 +22,7 @@
  *
  * Swashes are counted, not guessed: `SwashText` takes its hand-set kerning as
  * a list in the order the swashes appear, so each word is handed the slice of
- * that list its own capital S's claim. A single pair is not a list of one — it
+ * that list its own capital S's claim. A single pair is not a list of one - it
  * is the reading for every swash in the text, and it goes to every word whole.
  */
 
@@ -44,7 +44,7 @@ export interface WordFlightProps {
   text: string;
   /** How the copy comes in. */
   mode?: "scatter" | "rise" | "letters";
-  /** Added to every word's delay — how a second line follows a first. */
+  /** Added to every word's delay - how a second line follows a first. */
   offset?: number;
   className?: string;
   leadClassName?: string;
@@ -55,7 +55,7 @@ export interface WordFlightProps {
    * time, set by the caller from the scroll: each word or letter sits wherever
    * its entrance would have got to by then, on the same stagger and the same
    * curve the timed flight uses (`SCRUB`). Run it backwards and the copy leaves
-   * as the exact inverse of its arrival — last in, first out. `flightLength`
+   * as the exact inverse of its arrival - last in, first out. `flightLength`
    * says how long the clock has to run for the whole of it to land.
    *
    * Without it the flight is timed and starts when the screen arrives.
@@ -68,7 +68,7 @@ const CONFIG = {
   scatter: { tension: 180, friction: 26 },
   rise: { tension: 210, friction: 30 },
   /* The one that is **not** a spring. A letter has to come in quickly and then
-     take a long time to arrive — most of its travel spent over the last of the
+     take a long time to arrive - most of its travel spent over the last of the
      distance, which is what makes the line read as settling rather than as
      landing. No damping gives that: a spring's tail is an exponential and it is
      the same shape however it is tuned. A quintic ease-out is, and the blur
@@ -80,7 +80,7 @@ const CONFIG = {
 };
 
 /**
- * The timed flight's curves, as durations — what a scroll-driven one plays.
+ * The timed flight's curves, as durations - what a scroll-driven one plays.
  * The letters' is the timed one exactly; the word modes are springs when
  * timed, and these are the shapes those springs settle in.
  */
@@ -90,18 +90,18 @@ const SCRUB = {
   letters: { duration: 1400, easing: easings.easeOutQuint },
 };
 
-/** Words keep their spaces as tokens — see `WordFlight`. */
+/** Words keep their spaces as tokens - see `WordFlight`. */
 const splitWords = (text: string) =>
   text.split(/(\s+)/).filter((part) => part.length > 0);
 
-/** How many units a text flies in — letters, or word-and-space tokens. */
+/** How many units a text flies in - letters, or word-and-space tokens. */
 const unitsOf = (text: string, mode: NonNullable<WordFlightProps["mode"]>) =>
   mode === "letters"
     ? [...text].filter((char) => !/\s/.test(char)).length
     : splitWords(text).length;
 
 /**
- * How much flight time a text takes to land whole, in ms — the clock a
+ * How much flight time a text takes to land whole, in ms - the clock a
  * scroll-driven flight has to run to. `offset` is the same one the flight is
  * given.
  */
@@ -128,7 +128,7 @@ const cornerOf = (index: number) => ({
 });
 
 /**
- * The swash readings, split per word — one pair for the whole text, or a list
+ * The swash readings, split per word - one pair for the whole text, or a list
  * read swash by swash. Shared by the flying and the resting forms.
  */
 const readKerning = (words: string[], kerning: WordFlightProps["kerning"]) => {
@@ -138,7 +138,7 @@ const readKerning = (words: string[], kerning: WordFlightProps["kerning"]) => {
     ? undefined
     : (kerning as readonly SwashKern[] | undefined);
 
-  /* Each word takes the swash readings its own capital S's account for —
+  /* Each word takes the swash readings its own capital S's account for -
      folded rather than counted up in place, so nothing is reassigned while
      the component renders. */
   const slices = words.reduce<{
@@ -175,7 +175,7 @@ const FlyingWords = ({
      some swashes and that room is the glyph's, not a typo to collapse. */
   const words = splitWords(text);
 
-  /* One pair covers the text, a list is read swash by swash — the same two
+  /* One pair covers the text, a list is read swash by swash - the same two
      readings `SwashText` takes, told apart the same way. */
   const { whole, slices } = readKerning(words, kerning);
 
@@ -194,7 +194,7 @@ const FlyingWords = ({
     if (clock) return;
     /* **Backwards, last word first.** A screen leaving in reverse takes its
        arrival back (see `ScreenFade`'s `inverse` exit), and what the reader
-       watched assemble has to come apart the way it went together — which
+       watched assemble has to come apart the way it went together - which
        means the stagger runs the other way too, not just the springs. */
     if (!live) {
       api.start((index) => ({
@@ -211,7 +211,7 @@ const FlyingWords = ({
     }));
   }, [live, api, count, mode, offset, clock]);
 
-  /** How far unit `index` has landed, 0–1 — off the clock, or off its spring. */
+  /** How far unit `index` has landed, 0–1 - off the clock, or off its spring. */
   const landedOf = (index: number): Interpolation<number, number> => {
     if (!clock) return springs[index].landed.to((value) => value);
     const { duration, easing } = SCRUB[mode];
@@ -313,10 +313,10 @@ const FlyingWords = ({
 };
 
 /**
- * The robot form (D-016): the same words in the same spans, at rest — no
+ * The robot form (D-016): the same words in the same spans, at rest - no
  * spring per word or letter to create and hydrate. Six screens of flights were
  * the robot's TBT. They still appear only when the flying form would have
- * landed them — on arrival, or once a scroll clock passes the offset — because
+ * landed them - on arrival, or once a scroll clock passes the offset - because
  * a screen that brings itself in is hidden by nothing but its own words.
  */
 const RestingWords = ({
@@ -378,7 +378,7 @@ const RestingWords = ({
 };
 
 /**
- * People get the flying form — but not at hydration for a screen that has not
+ * People get the flying form - but not at hydration for a screen that has not
  * arrived. Until then nothing of its copy is visible either way (every word of
  * the flying form starts at opacity 0, and so does the resting form's line),
  * so the resting spans stand in and the springs are created in an idle period

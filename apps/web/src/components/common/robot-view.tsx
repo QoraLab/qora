@@ -8,14 +8,14 @@ import { createContext, useContext, useLayoutEffect } from "react";
  * jumps to its end state, and `useRobot()` lets the first screen render at
  * rest in the served HTML (see `robot-spring.tsx`).
  *
- * `skipAnimation` is set at module evaluation — before anything on the page
- * mounts — and again in a layout effect, because the root `ReducedMotion`
+ * `skipAnimation` is set at module evaluation - before anything on the page
+ * mounts - and again in a layout effect, because the root `ReducedMotion`
  * re-assigns it from the OS setting when it mounts.
  */
 /**
  * The robot form is marked by the server: `<RobotView>` renders
  * `<meta name="x-robot-view">`, so the check below reads what the server sent
- * rather than the URL — the proxy *rewrites*, so the address bar still says
+ * rather than the URL - the proxy *rewrites*, so the address bar still says
  * `/` (a pathname check never fired on cortex, 2026-09-29). People's pages
  * never carry the tag, so nothing here can touch them.
  */

@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 
 import { ActivityList } from "@/components/app/activity-list";
+import { TokenLogo } from "@/components/app/token-logo";
 import { PageHeader } from "@/components/app/page-header";
 import { UnlockPanel } from "@/components/app/unlock-panel";
 import { VaultGate } from "@/components/app/vault-gate";
@@ -130,9 +131,7 @@ export const VaultHome = () => {
               <motion.ul variants={stagger(0.05, 0.15)} initial="hidden" animate="show" className="divide-line divide-y">
                 {state.balances.map(({ token, amount, budget }) => (
                   <motion.li key={token.address} variants={fadeUp} className="flex items-center gap-4 py-3">
-                    <span className="bg-surface-strong font-display text-ink grid size-10 shrink-0 place-items-center rounded-full text-[0.6875rem] tracking-[0.04em]">
-                      {token.symbol.slice(0, 4)}
-                    </span>
+                    <TokenLogo symbol={token.symbol} size={40} />
                     <div className="min-w-0 flex-1">
                       <p className="text-ink text-[0.9375rem]">{token.symbol}</p>
                       <p className="text-ink-quiet truncate text-[0.75rem]">{token.name}</p>

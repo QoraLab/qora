@@ -4,17 +4,17 @@
  * One module decides what "mobile" means, so DPR, particle counts, bloom and the
  * frame budget can never drift apart. Read the tier at construction, hold it in a
  * mutable slot, and re-read it only when the viewport width or the pointer media
- * query actually changes — never per frame.
+ * query actually changes - never per frame.
  *
  */
 
 export type DeviceTier = "mobile" | "tablet" | "desktop";
 
-/** Breakpoints the tier is read at — aligned with the adaptive grid. */
+/** Breakpoints the tier is read at - aligned with the adaptive grid. */
 const MOBILE_MAX_WIDTH = 768;
 const TABLET_MAX_WIDTH = 1024;
 
-/** `(hover: none) and (pointer: coarse)` — the clause that catches tablets. */
+/** `(hover: none) and (pointer: coarse)` - the clause that catches tablets. */
 export const COARSE_POINTER_QUERY = "(hover: none) and (pointer: coarse)";
 
 /** Web-exposed hints that have no lib.dom typing. */
@@ -39,7 +39,7 @@ export const readTier = (): DeviceTier => {
 
 /**
  * A 3× phone renders 9× the fragments of a 1× screen for no perceptible gain on
- * soft-edged sprites — clamp hard, and apply the same value to the composer.
+ * soft-edged sprites - clamp hard, and apply the same value to the composer.
  *
  * The mobile floor is 1.0, not the 0.85 the skill suggests: the dandelion's
  * bristles are hard-edged, single-pixel detail, and below 1.0 they alias into a
@@ -53,12 +53,12 @@ export const clampPixelRatio = (tier: DeviceTier): number => {
 };
 
 /**
- * Minimum gap between frames (ms) — 0 means every tick.
+ * Minimum gap between frames (ms) - 0 means every tick.
  *
  * **Only a touch device is capped.** The tier is read off the window's width,
  * and a desktop window narrower than 1024 is a desktop GPU in a narrow window,
  * not a tablet: capped, the plant's slow sway on load went by in 30 steps a
- * second on a 60 Hz screen, and the reader saw it as the swing stuttering —
+ * second on a 60 Hz screen, and the reader saw it as the swing stuttering -
  * worst in its fastest part, the first lean. Measured at a 1000-wide window:
  * 30 scene frames a second against 60 before this, 60 after. The cap exists for
  * a phone's fill rate, so it is kept for a coarse pointer (ADR-0047).

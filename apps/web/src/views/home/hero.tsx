@@ -1,5 +1,5 @@
 /**
- * Home hero — a Server Component. The only client code it pulls in is the scene
+ * Home hero - a Server Component. The only client code it pulls in is the scene
  * leaf, and only when the visitor is not a bot.
  *
  * The section is a **scroll stage**: eleven viewports tall, with the canvas held
@@ -65,8 +65,8 @@ export const Hero = ({
     >
       {/* `svh`, not `lvh`: the first screen has to be the screen the visitor can
           actually see. On a phone `lvh` is the height with the browser's bars
-          retracted, so a frame that tall hides its own bottom edge — the relay
-          panel and the heading — behind the toolbar until the page is scrolled.
+          retracted, so a frame that tall hides its own bottom edge - the relay
+          panel and the heading - behind the toolbar until the page is scrolled.
           The stage is counted in the same unit so the flight keeps its six
           screens. */}
       <div className="sticky top-0 h-svh w-full overflow-hidden">
@@ -74,7 +74,7 @@ export const Hero = ({
             composited onto it with `screen`, which is what additive light does:
             the scene's near-black ground leaves the gradient untouched and its
             particles only ever add to it. Alpha on the scene's own canvas would
-            not do this — its bloom and tone passes flatten alpha, and straight
+            not do this - its bloom and tone passes flatten alpha, and straight
             compositing would dim every particle into the field behind it rather
             than adding to it. The section is `isolate`, so the blend never
             reaches the page. */}
@@ -89,12 +89,12 @@ export const Hero = ({
           </>
         ) : null}
 
-        {/* The header lands first and the screen under it a beat later —
+        {/* The header lands first and the screen under it a beat later -
             the same order, and the same 1.5rem, the copy screens arrive on. */}
         <ScreenFade {...heroWindow} scrim="hero" curtain={0} exit="inverse">
           {/* Above the phone frame the heading and the column are two blocks
               hung off two different edges, and the wrapper is not there at all
-              — `contents` leaves each to its own absolute place. At 390 the
+              - `contents` leaves each to its own absolute place. At 390 the
               design makes them one block, so the wrapper becomes it. */}
           <div className="max-phone:absolute max-phone:top-[7.15625rem] max-phone:left-5 max-phone:flex max-phone:w-[21.875rem] max-phone:flex-col max-phone:gap-8 contents">
             <HeroHeadline id="hero-title" lines={headline} />
@@ -135,7 +135,7 @@ export const Hero = ({
           <ConnectScreen {...connect} />
         </ScreenFade>
 
-        {/* The header belongs to the flight rather than to any one screen —
+        {/* The header belongs to the flight rather than to any one screen -
             every frame of the design carries it unchanged, until the closing
             one, which hides it. It is drawn last for the same reason the design
             keeps it the top layer of every frame: the screens' scrims are the

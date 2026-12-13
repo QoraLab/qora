@@ -16,7 +16,7 @@ export interface AdaptiveGridProps {
 }
 
 /**
- * Drives the adaptive scaling grid. Renders nothing — it only scales the root
+ * Drives the adaptive scaling grid. Renders nothing - it only scales the root
  * font-size with the viewport. Mount once, near the app root.
  */
 export const AdaptiveGrid = ({

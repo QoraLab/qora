@@ -7,7 +7,7 @@
  *
  */
 
-/** 3D simplex noise — Ashima Arts / Stefan Gustavson, MIT, the standard port. */
+/** 3D simplex noise - Ashima Arts / Stefan Gustavson, MIT, the standard port. */
 const SIMPLEX_3D = /* glsl */ `
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -90,14 +90,14 @@ in float aShade;
 in float aSize;
 in float aSeed;     // random, except on the flower's petals: the attachment radius
 in float aType;
-in float aDetail;   // when this particle joins in, along the approach — or,
+in float aDetail;   // when this particle joins in, along the approach - or,
                     // on the flower, which petal of its whorl this belongs to
 in float aSpin;     // its share of the lattice's scroll-driven rotation
 in float aTone;     // where it sits in its part's colour range
 
 uniform float uTime;
 // Brushed by the pointer: how much the head is being brushed, and how far the
-// plant brightens for it. Nothing here moves the plant — see the note where the
+// plant brightens for it. Nothing here moves the plant - see the note where the
 // wind used to be.
 uniform float uTouch;
 uniform float uTouchLit;   // how far it brightens under the hand
@@ -113,7 +113,7 @@ uniform float uMaxSize;      // sprites at the camera would otherwise be unbound
 uniform float uPixelRatio;
 uniform float uPerspective;
 uniform float uIntensity;
-uniform float uInsideGain;   // the plant's close-up exposure — not the closing figures'
+uniform float uInsideGain;   // the plant's close-up exposure - not the closing figures'
 uniform float uFade;         // the blackout at the end of the fly-through
 uniform float uDetail;       // how much of the lattice's filigree is drawn, 0–1
 uniform float uLatticeSpin;  // radians the lattice has turned, from the scroll
@@ -171,7 +171,7 @@ uniform float uIrisPupil;       // the pupil's radius, in the iris's own units
 uniform vec3 uColorIrisLime;    // the outer fibres' gradient, one end…
 uniform vec3 uColorIrisSky;     // …and the other
 uniform float uBloomStemShare; // share of the opening spent raising the stem
-uniform float uBloomPerspective; // the flower's own, fixed — see below
+uniform float uBloomPerspective; // the flower's own, fixed - see below
 uniform vec3 uColorBloomStem;
 uniform float uBudTighten;   // how far the closed bud draws in on itself
 uniform float uBloomViewZ;   // view-space z of the flower's centre
@@ -185,7 +185,7 @@ uniform vec3 uBloomForward;
 uniform float uHeadRadius;
 uniform float uHeadViewZ;    // view-space z of the head centre, for the depth cue
 uniform vec3 uHeadCenter;
-uniform float uSpin;         // rad/s, head only — the stem stays put
+uniform float uSpin;         // rad/s, head only - the stem stays put
 uniform vec3 uStemBase;      // the plant bends around this point
 uniform float uWind;         // where the one sway has the top of the stem, world units, signed
 uniform float uFocus;        // view-space distance that is in focus
@@ -232,7 +232,7 @@ float easeOutCubic(float x) {
  * The plant's own curve: it gathers itself, runs, and settles.
  *
  * Easing only *out* starts at full speed, which is the one thing a thing that
- * grows does not do — it was the fastest at the instant it began and crept for
+ * grows does not do - it was the fastest at the instant it began and crept for
  * the rest. Easing in as well costs nothing and is what makes the whole of it
  * read as one movement rather than as a release.
  */
@@ -246,13 +246,13 @@ float easeInOutCubic(float x) {
  * A linear ramp, clamped at both ends. Everything the **scroll** drives is
  * staged with this: an eased ramp speeds up and slows down while the wheel turns
  * at a constant rate, and the scene reads as fighting the scroll. The load-time
- * growth keeps its easing — nothing is driving that but the clock.
+ * growth keeps its easing - nothing is driving that but the clock.
  */
 float ramp(float edge0, float edge1, float x) {
   return clamp((x - edge0) / max(edge1 - edge0, 0.0001), 0.0, 1.0);
 }
 
-/** Overshoots a little and settles — the head springs open rather than inflating. */
+/** Overshoots a little and settles - the head springs open rather than inflating. */
 float easeOutBack(float x) {
   float c1 = 1.70158;
   float c3 = c1 + 1.0;
@@ -271,7 +271,7 @@ vec3 rotateZ(vec3 p, float a) {
   return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z);
 }
 
-/** Rodrigues — a turn about an arbitrary axis, for a petal tumbling as it goes. */
+/** Rodrigues - a turn about an arbitrary axis, for a petal tumbling as it goes. */
 vec3 rotateAxis(vec3 v, vec3 axis, float a) {
   float c = cos(a);
   float s = sin(a);
@@ -312,15 +312,15 @@ void main() {
   // then springs open into the clock. Both phases overlap slightly, so the head
   // starts unfurling while the stem is still rising.
   // **One eased clock for the whole plant.** The growth is driven by the clock,
-  // not by the reader, so it may ease — and it should: linear, it stopped dead.
+  // not by the reader, so it may ease - and it should: linear, it stopped dead.
   // Easing it once here rather than per phase is what keeps the stem and the
   // head finishing together, however the curve is shaped.
   float grown = easeInOutCubic(uGrowth);
   // **Each phase lands on its own.** The one eased clock only slows to a stop
-  // at the end of the *whole* growth; a phase that ends before that — the
-  // stem, at uStemShare — used to stop there at full speed, and the plant
+  // at the end of the *whole* growth; a phase that ends before that - the
+  // stem, at uStemShare - used to stop there at full speed, and the plant
   // visibly braked. So each phase is eased out onto its own end as well:
-  // quadratic out for the stem (its start is already slow — the clock eases
+  // quadratic out for the stem (its start is already slow - the clock eases
   // in), and a smoothstep for the opening, which begins mid-growth at speed
   // and so has to ease in as well as out. Measured on the per-frame curves:
   // the sharpest change of pace fell from 32 to 2.6 on the stem and from 41
@@ -330,7 +330,7 @@ void main() {
   float stemLength = mix(uStartLength, 1.0, stemPhase);
   // **The stem carries a shut bud up, and then the bud opens.** It used to
   // start opening 8 % in, while the head was still below the frame, and most
-  // of the growth ran behind the preloader — so by the time the keyhole had
+  // of the growth ran behind the preloader - so by the time the keyhole had
   // opened the head was nearly open and nobody ever saw a bud. Now the stem
   // brings the bud into the frame over uStemShare of the growth, the bud holds
   // shut until uOpenAt, and opens over the rest. The two overlap a little, so
@@ -351,8 +351,8 @@ void main() {
     vec3 local = position;
     bool stalk = aSpin < -0.5 && aSpin > -1.5;
     // Where this petal will go when it detaches. It has to be worked out **per
-    // petal** — from its azimuth and its lift, both of which every particle of
-    // the petal shares — never from the particle's own position. Derived per
+    // petal** - from its azimuth and its lift, both of which every particle of
+    // the petal shares - never from the particle's own position. Derived per
     // particle, the near and far ends of a petal head off in different
     // directions and the petal stretches and folds as it leaves.
     vec3 petalDir = uBloomUp;
@@ -360,7 +360,7 @@ void main() {
     // petal sets it; the stem and the heart never fly.
     vec3 petalCentre = uBloomCenter;
     // The receptacle: what the petals stand on and the stem arrives at. It sits
-    // in the face plane like a petal but takes no fold — it is the thing they
+    // in the face plane like a petal but takes no fold - it is the thing they
     // hinge on, so it only shares the bud's tightening and the flower's turn.
     bool heart = aSpin < -1.5;
 
@@ -371,14 +371,14 @@ void main() {
     float openStart = uBloomStemShare * 0.6;
     float openRaw = clamp((uBloom - openStart) / max(1.0 - openStart, 0.001), 0.0, 1.0);
     // Pushed back for a narrow viewport the flower is smaller in a taller frame,
-    // so the stem is stretched to match — otherwise it stops in mid-air.
+    // so the stem is stretched to match - otherwise it stops in mid-air.
     float stemLen = uBloomStemLength * uBloomStemReach;
     // Where the top of the stem has got to. The head rides it up.
     float top = -stemLen * (1.0 - rise);
 
     if (stalk) {
       // Elongates from its base, which stays put below the frame, and turns
-      // with the head — it is one plant, so the bow has to sweep round with it.
+      // with the head - it is one plant, so the bow has to sweep round with it.
       float cs = cos(-uBloomSpin);
       float ss = sin(-uBloomSpin);
       vec3 grown = vec3(
@@ -417,7 +417,7 @@ void main() {
       // **The petal is split along its own axis, not the flower's radius.**
       // A petal bends about one line: the tangent where it meets the
       // receptacle. Working the bend out from each point's distance to the
-      // middle of the flower — which is what this did — bends the wide part of
+      // middle of the flower - which is what this did - bends the wide part of
       // the petal further than its spine, and the petal comes out sheared and
       // creased instead of turned. Here it is decomposed into distance along
       // the petal, offset across it, and height, and only the first two of
@@ -428,8 +428,8 @@ void main() {
       float along = dot(local.xy, axis);
       float across = dot(local.xy, side);
 
-      // Petals go in turn — aDetail runs 0 at the rim to 1 at the heart, so the
-      // wave travels inward — and the far end of a petal lags its own base.
+      // Petals go in turn - aDetail runs 0 at the rim to 1 at the heart, so the
+      // wave travels inward - and the far end of a petal lags its own base.
       float lag = clamp(along / max(uBloomSpan, 0.001), 0.0, 1.0);
       float delay = aDetail * 0.45 + lag * 0.15;
       float open = clamp((openRaw - delay) / max(1.0 - delay, 0.001), 0.0, 1.0);
@@ -448,14 +448,14 @@ void main() {
       float tighten = mix(uBudTighten, 1.0, open);
 
       // **Each petal hinges about its own attachment**, at radius aSeed and
-      // height lift on the receptacle — not about the middle of the flower. A
+      // height lift on the receptacle - not about the middle of the flower. A
       // petal pivoting on the axis swings its tip across to the far side and
       // through every petal over there, and no amount of stacking fixes that.
       // The receptacle itself does not tighten: the ring the petals stand on is
       // what keeps the closed bud a set of nested cups rather than a spike.
       //
       // This is a **rigid** turn: one rotation about one line, plus one uniform
-      // scale. The petal keeps its shape exactly, whatever the fold — which is
+      // scale. The petal keeps its shape exactly, whatever the fold - which is
       // the whole point, because a petal is stiff. It does not stretch open.
       float pivot = aSeed;
       float lift = aDetail * uBloomStack;
@@ -468,9 +468,9 @@ void main() {
       // the viewer's side, and keeps turning while it comes apart; the bud's
       // packing unwinds through the same axis. Both are rotations of the petal
       // about the flower's middle, so they are one angle added to its azimuth
-      // — and adding it there keeps them rigid too.
+      // - and adding it there keeps them rigid too.
       float turn = (1.0 - open) * uBloomTwist - uBloomSpin + uBloomRoll;
-      // **A petal that has let go stops turning with the flower** — gradually.
+      // **A petal that has let go stops turning with the flower** - gradually.
       // It leaves carrying the flower's spin and the air takes it off: of what
       // the flower has turned since, it keeps only (1 - e^-ks)/k worth. Carried
       // on at the flower's rate, a petal in the air kept orbiting the head. The
@@ -487,7 +487,7 @@ void main() {
       vec3 shaped = vec3(axisNow * alongOut + sideNow * (across * tighten), upOut);
 
       // The head **nods**: a bud points up along its stem, and tips toward the
-      // viewer as it opens. The whole head moves as one here — this is the
+      // viewer as it opens. The whole head moves as one here - this is the
       // flower's own attitude, not a per-petal hinge.
       float headOpen = openRaw;
       float tilt = mix(uBloomBudTilt, uBloomTilt, headOpen);
@@ -523,7 +523,7 @@ void main() {
         + faceOut * midShaped.z * uBloomScale;
 
       // Out along its own azimuth and up out of the face, the deeper in the
-      // spiral the steeper — which is roughly where a real petal goes when it
+      // spiral the steeper - which is roughly where a real petal goes when it
       // lets go.
       vec3 away = vec3(axisNow, 0.35 + aDetail * 0.8);
       petalDir = normalize(
@@ -531,7 +531,7 @@ void main() {
       );
 
       // A closed petal is still a petal, so it does not fade in with its own
-      // opening — that left the bud a faint smudge instead of the dense thing it
+      // opening - that left the bud a faint smudge instead of the dense thing it
       // should be. But a bud is the same particles packed into a fraction of the
       // volume, so at the same brightness its middle clips to white and the
       // petals in it disappear. This is the compromise: dimmer while packed.
@@ -540,7 +540,7 @@ void main() {
 
     // ── And then it leaves ───────────────────────────────────────────────
     // In two stages, because a flower that dissolves straight into a cloud of
-    // dust never looked like it came apart — it looked like it was switched
+    // dust never looked like it came apart - it looked like it was switched
     // off. First the **petals detach whole**: each one keeps its shape, tumbles
     // about its own axis and sails away. Only then do they break up into loose
     // particles and fade, and the stem with them.
@@ -552,14 +552,14 @@ void main() {
       vec3 offset = pos - head;
 
       // aSpin is the azimuth and aDetail the place in the spiral, so the pair is
-      // unique per petal — and every particle of one petal hashes to the same
+      // unique per petal - and every particle of one petal hashes to the same
       // numbers, which is the whole reason the petal moves as one piece.
       float ps = hash11(aDetail * 53.7 + aSpin * 29.3 + 7.1);
       float ps2 = hash11(aDetail * 41.3 + aSpin * 17.9 + 19.7);
       float ps3 = hash11(aDetail * 67.1 + aSpin * 23.1 + 31.3);
       vec3 wobble = vec3(ps, ps2, ps3) - 0.5;
 
-      // **Petals let go one at a time**, outermost first — the flower unravels
+      // **Petals let go one at a time**, outermost first - the flower unravels
       // in the order it opened, and a whole ring leaving at once reads as an
       // explosion rather than a flower coming apart. A little per-petal jitter
       // on top, or the queue is a metronome. The heart waits for the stem.
@@ -575,7 +575,7 @@ void main() {
       float flyRaw = clamp((uBloomScatter - release) / max(uBloomBreak, 0.001), 0.0, 1.0);
 
       // **The plant comes apart from the heart downward, and the heart does not
-      // fly.** It is the socket the petals sit in, not one of them — sent off
+      // fly.** It is the socket the petals sit in, not one of them - sent off
       // with them it reads as a bead tumbling through the frame among the
       // petals, which is exactly what it looked like. It crumbles where it
       // stands, first, and the stem follows it down its own length: the one
@@ -601,7 +601,7 @@ void main() {
         //   s - (1 - e^-ks)/k: no velocity when it lets go, then settling to a
         //   steady drift, the way something light is carried off by air. A
         //   square law kept accelerating for as long as the petal was in shot.
-        // - It **sways and rocks together** — the falling-leaf flutter: a
+        // - It **sways and rocks together** - the falling-leaf flutter: a
         //   sideways swing, and a rock a quarter-beat ahead of it, building up
         //   as the petal gets moving.
         //
@@ -622,7 +622,7 @@ void main() {
         vec3 rel = offset - centre;
 
         // Rocking about the line across the petal, a quarter-beat ahead of the
-        // sway, with a slow steady turn under it — well under a revolution.
+        // sway, with a slow steady turn under it - well under a revolution.
         vec3 across = normalize(cross(petalDir, uBloomForward) + wobble * 0.25);
         float rock =
           cos(beat) * 0.42 * wake
@@ -643,7 +643,7 @@ void main() {
         centre += spinAxis * (ps3 - 0.5) * reach * 0.35;
         centre += uBloomRight * sin(beat) * 0.16 * uBloomScale * wake;
 
-        // Carried a little way round the flower's axis, on the same glide —
+        // Carried a little way round the flower's axis, on the same glide -
         // the group swings as it leaves, rigidly, petal and all.
         float swing = -drift * uBloomVortex * (0.7 + ps3 * 0.6);
         centre = rotateAxis(centre, spinAxis, swing);
@@ -654,7 +654,7 @@ void main() {
 
       if (breakRaw > 0.0) {
         // Now every particle goes its own way, from wherever its petal had got
-        // to. Distinct additive offsets, never close multipliers of one seed —
+        // to. Distinct additive offsets, never close multipliers of one seed -
         // those correlate, and the scatter comes out as a bar.
         float grit = position.x * 31.7 + position.y * 57.1 + position.z * 91.3;
         vec3 jitter = normalize(vec3(
@@ -676,7 +676,7 @@ void main() {
     }
   } else if (iris) {
     // Drawn in from far out, each particle on its own seeded line, and in its
-    // own time — inner fibres first, so the ring grows outward rather than
+    // own time - inner fibres first, so the ring grows outward rather than
     // switching on. Square in the camera's basis: this one is looked at, not
     // stood in the world like the plants are.
     float delay = aSpin;
@@ -687,7 +687,7 @@ void main() {
       hash11(aSeed * 43.7 + 13.1) - 0.5,
       hash11(aSeed * 97.1 + 29.7) - 0.5
     );
-    // It turns, slowly and for ever — this figure has no scroll left to drive
+    // It turns, slowly and for ever - this figure has no scroll left to drive
     // it, so its motion has to come off the clock.
     float ci = cos(uIrisTurn);
     float si = sin(uIrisTurn);
@@ -727,7 +727,7 @@ void main() {
       //
       // The offset is taken from the head's **baked** centre and re-hung on
       // where the head is *now*, so the cloud rides the bud up the stem. Measured
-      // against the moving centre instead — which it was — the shell inflates
+      // against the moving centre instead - which it was - the shell inflates
       // and slides as the plant grows, and the pollen is left behind in the air
       // the plant used to be in. It tightens with the bud, too.
       // It turns **with the head**, plus a drift of its own: the plant and the
@@ -741,7 +741,7 @@ void main() {
       orbit += snoise3(orbit * 0.9 + vec3(0.0, 0.0, uTime * 0.25)) * uPollenDrift;
 
       pos = headNow + orbit;
-      // Mote by mote, over the whole growth — the air fills as the plant does.
+      // Mote by mote, over the whole growth - the air fills as the plant does.
       // Arriving together, at a third of the way in, they read as a layer
       // switched on rather than as something gathering.
       float wake = hash11(aSeed * 13.9 + 2.3) * 0.75;
@@ -751,7 +751,7 @@ void main() {
       vec3 headOffset = rotateY(pos - uHeadCenter, uTime * uSpin);
 
       // The lattice turns with the scroll, each band at its own rate. The rate
-      // is per *structure*, not per particle — see aSpin in the geometry.
+      // is per *structure*, not per particle - see aSpin in the geometry.
       if (aSpin != 0.0) {
         headOffset = rotateY(headOffset, uLatticeSpin * aSpin);
       }
@@ -770,15 +770,15 @@ void main() {
       alpha = mix(uBudAlpha, 1.0, pow(clamp(open, 0.0, 1.0), 1.25));
     }
 
-    /* **One sway as it comes up** — and nothing else moves it. uWind is
+    /* **One sway as it comes up** - and nothing else moves it. uWind is
        where the swing has the top of the stem, signed, and zero once it has
        come to rest (see DandelionScene.update); the first scroll takes it
        away. The head is the thing being read once the reader is moving.
 
        The stem bends as a rod fixed at its base does: carried sideways by the
        square of the height up it, so the foot stays planted and the top goes
-       furthest. The head rides the top of the stem and tips with it — turned
-       to the stem's slope there, 2A/H — rigidly, hairs and all: one body
+       furthest. The head rides the top of the stem and tips with it - turned
+       to the stem's slope there, 2A/H - rigidly, hairs and all: one body
        swaying, not a cloud shaking. */
     if (uWind != 0.0) {
       float carry = uWind;
@@ -809,8 +809,8 @@ void main() {
     : lattice ? uPatternScatter : uScatter;
   // **The head loosens before it leaves.** A pappus that is perfectly solid
   // right up to the moment it blows apart reads as a prop. This is a separate,
-  // much smaller quantity on its own ramp — a little drift and a little less
-  // light — running while the camera is still on its way in. Borrowing the
+  // much smaller quantity on its own ramp - a little drift and a little less
+  // light - running while the camera is still on its way in. Borrowing the
   // scatter's ramp for it instead would blow the head apart before the camera
   // was inside it, because that one is sized to clear the frame.
   if (uThin > 0.0 && !bloom && !iris && !glow && !lattice) {
@@ -833,11 +833,11 @@ void main() {
     ) + vec3(0.0001, 0.0002, 0.0003));
     // A particle sitting on the centre has no outward direction of its own, and
     // nudging the vector before normalising sends every one of them the same
-    // way — a clump that reads as a streak. Give those a seeded direction.
+    // way - a clump that reads as a streak. Give those a seeded direction.
     vec3 dir = reach > 0.001 ? away / reach : seeded;
     // **And mix a seeded direction into every one of them.** A purely radial
     // scatter is an expansion about the centre: anything that is already a line
-    // through the centre — a spoke, a rib, the core's own axis — stays exactly
+    // through the centre - a spoke, a rib, the core's own axis - stays exactly
     // that line, just longer, and hangs in the frame as a razor streak long
     // after everything around it has turned to haze.
     dir = normalize(dir + seeded * 0.5);
@@ -857,7 +857,7 @@ void main() {
 
   // Depth cue: the back of the head sits behind the front of it, and additive
   // blending has no depth test to say so. A wide range is what gives the ball
-  // its volume — flatten it and the head reads as a printed disc.
+  // its volume - flatten it and the head reads as a printed disc.
   float cue = smoothstep(-uHeadRadius, uHeadRadius, mvPosition.z - uHeadViewZ);
   // Biased so the far half falls away quickly. Additive blending gives no
   // occlusion at all, so this curve is standing in for everything the near
@@ -888,7 +888,7 @@ void main() {
   float spread = 1.0 + blur * uDofSpread;
 
   // uPerspective tracks the fly-through's own camera distance. The flower is
-  // not part of that journey — it sits at a fixed distance of its own — so its
+  // not part of that journey - it sits at a fixed distance of its own - so its
   // grain is fixed too, and moving the flower nearer or further changes how big
   // it is in frame without changing how coarse it is.
   float persp = iris ? uIrisGrain : bloom ? uBloomPerspective : uPerspective;
@@ -902,7 +902,7 @@ void main() {
 
   vColor = palette(aType);
   // The pappus is warm-white at the middle and cools to blue at the rim, which
-  // is what the light does through a head this deep — and it ties the dandelion
+  // is what the light does through a head this deep - and it ties the dandelion
   // to the flower that replaces it.
   if (aType < 0.5) {
     float rim = clamp(length(position - uHeadCenter) / max(uHeadRadius, 0.001), 0.0, 1.0);
@@ -928,7 +928,7 @@ void main() {
   // it is exempt: only the lattice resolves progressively.
   if (!bloom && aDetail > 0.0) alpha *= ramp(aDetail, aDetail + 0.22, uDetail);
   // The rings belong to the inside of the head. They have no business being
-  // legible through the pappus from across the frame — they arrive with the
+  // legible through the pappus from across the frame - they arrive with the
   // zoom, as the camera closes far enough to be looking into the head, and
   // **one structure at a time**: aTone carries which one this is, so a band
   // comes in whole rather than the whole cage fading up together.
@@ -959,7 +959,7 @@ void main() {
     // grey disc with a hole cut in it. Outward it takes a colour: a soft
     // gradient across the figure from lime at the top left to sky at the bottom
     // right, laid in the frame rather than on the fibres, so it stays put as the
-    // iris turns — the way light falling on it would.
+    // iris turns - the way light falling on it would.
     float irisR = length(position.xy);
     float across = clamp((irisR - uIrisPupil) / max(1.0 - uIrisPupil, 0.001), 0.0, 1.0);
     alpha *= mix(0.04, 1.0, smoothstep(0.0, 0.9, across));
@@ -977,8 +977,8 @@ void main() {
   // The close-up exposure is the plant's; the flower and the iris carry their
   // own, because they are not on that journey.
   /* **Under the hand it lights up.** One multiplier on the brightness of the
-     plant itself, so the whole of it comes up together — hairs, seeds, stem and
-     the core with them — rather than some part of it being picked out. The air
+     plant itself, so the whole of it comes up together - hairs, seeds, stem and
+     the core with them - rather than some part of it being picked out. The air
      around it is left alone: the dust belongs to the room, and the flower
      catching the light while the room does not is the difference between the
      plant answering and the scene doing something. */
@@ -988,13 +988,13 @@ void main() {
   vBrightness =
     uIntensity * exposure * aShade * depth * alpha * clampCompensation * lit
       / pow(spread, 1.7);
-  // The blackout clears the old scene away; it must not take the flower — or the
-  // iris that follows it — with it.
+  // The blackout clears the old scene away; it must not take the flower - or the
+  // iris that follows it - with it.
   if (!bloom && !iris) vBrightness *= uFade;
 
   /* A point that adds exactly nothing is not rasterised. Additive blending
      makes a zero-brightness sprite a no-op on the frame, but it still cost its
-     whole square of fragments — and on most stages a large share of the cloud
+     whole square of fragments - and on most stages a large share of the cloud
      is at exactly zero (the bloom's points before the flower opens, the old
      plant after the blackout). Only an exact zero: a dim point still counts,
      because thousands of them overlap. */
@@ -1028,7 +1028,7 @@ void main() {
 
 /**
  * Final tone curve, `c = 1 − exp(−c · exposure)`, then the sRGB transfer
- * function — a raw `ShaderMaterial` writing to the default framebuffer gets no
+ * function - a raw `ShaderMaterial` writing to the default framebuffer gets no
  * colour-space conversion from three, so it is done here.
  */
 export const toneCurveShader = {

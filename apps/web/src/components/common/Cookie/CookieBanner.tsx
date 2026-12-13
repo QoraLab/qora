@@ -15,13 +15,13 @@ export const CookieBanner = () => {
   const openModal = useCookieStore((s) => s.openModal);
 
   // Server-rendered and shown until hydration reads a prior choice, so it paints
-  // with the page (it is the phone's LCP element) — a returning visitor's copy
+  // with the page (it is the phone's LCP element) - a returning visitor's copy
   // is hidden before paint by the `data-consent` mark (`consent-flag.ts`).
   // Hidden while the preferences modal is up so the two surfaces never compete
   // for focus.
   const shouldShow = (!hydrated || consent === null) && !modalOpen;
 
-  // react-spring keeps the node mounted through the leave animation — no
+  // react-spring keeps the node mounted through the leave animation - no
   // manual mount/timeout juggling needed. `initial: null`: the served banner is
   // already at rest; the entrance would start it invisible until hydration.
   const transitions = useTransition(shouldShow, {

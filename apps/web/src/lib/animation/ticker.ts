@@ -2,7 +2,7 @@
  * Shared animation ticker.
  *
  * A single, app-wide `requestAnimationFrame` loop. Every animation hook that
- * needs per-frame work subscribes here instead of starting its own rAF — so a
+ * needs per-frame work subscribes here instead of starting its own rAF - so a
  * page with N scroll-driven components runs **one** loop, not N.
  *
  * The loop is reference-counted: it starts on the first subscriber and stops
@@ -23,7 +23,7 @@ interface Subscriber {
 
 const subscribers = new Set<Subscriber>();
 
-/** ms of slack on a subscriber's frame budget — see `frame`. */
+/** ms of slack on a subscriber's frame budget - see `frame`. */
 const SLACK = 4;
 let rafId: number | null = null;
 
@@ -34,7 +34,7 @@ const frame = (time: number): void => {
     /* **A cap with room for the clock's jitter.** rAF timestamps wobble by a
        millisecond or so, and compared exactly, a frame 33.2 ms after the last
        one failed a 33.3 ms budget: a 30 fps cap skipped two frames in three
-       and ran at 20 — measured on the dandelion, at 50 ms a step. A quarter
+       and ran at 20 - measured on the dandelion, at 50 ms a step. A quarter
        of a 60 Hz frame of slack lets the frame that is due go through. */
     const budget = sub.getFramerate();
     if (budget > 0 ? time - sub.last < budget - SLACK : time <= sub.last)
@@ -43,7 +43,7 @@ const frame = (time: number): void => {
     try {
       sub.callback(time);
     } catch (error) {
-      // Isolate failures — one bad subscriber must not kill the shared loop.
+      // Isolate failures - one bad subscriber must not kill the shared loop.
       console.error("[ticker] subscriber threw:", error);
     }
   }

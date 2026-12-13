@@ -4,7 +4,7 @@
  * The live count of relays in the header's chip.
  *
  * It is not a picture of a number. A relay network gains and loses nodes, so
- * this one drifts — and it does not simply swap digits: the new figure is
+ * this one drifts - and it does not simply swap digits: the new figure is
  * pulled out of a run of noise, the way a value is before it has been relayed
  * and after it has been observed. The design's own reading.
  *

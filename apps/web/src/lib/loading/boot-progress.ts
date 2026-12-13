@@ -4,12 +4,12 @@
  * The preloader shows a real measure, not a timed animation: each of the three
  * things a visitor is actually waiting for reports in when it is done, and the
  * progress is the weight of what has reported. The scene is most of that
- * weight because it is most of the wait — a WebGL context, its shaders and the
+ * weight because it is most of the wait - a WebGL context, its shaders and the
  * first frame are what the opening screen is.
  *
  * Anything on this page may call `markBooted` more than once; only the first
  * call for a step counts. Nothing here touches the DOM, so the module is safe
- * to import from a server component's tree — it simply has no steps until the
+ * to import from a server component's tree - it simply has no steps until the
  * browser starts marking them.
  */
 
@@ -18,7 +18,7 @@ export type BootStep = "fonts" | "chunk" | "scene" | "page";
 /**
  * The scene counts twice, and on purpose. Fetching and evaluating its chunk is
  * one wait; building the context and compiling its shaders is another, and the
- * second one blocks the main thread — nothing can animate while it runs. Split
+ * second one blocks the main thread - nothing can animate while it runs. Split
  * in two, the counter gets to climb before the freeze instead of sitting on a
  * low number through it.
  */
@@ -48,7 +48,7 @@ export const markBooted = (step: BootStep): void => {
   for (const listener of listeners) listener(progress);
 };
 
-/** Marks every step at once — the way out when something never reports. */
+/** Marks every step at once - the way out when something never reports. */
 export const finishBoot = (): void => {
   (Object.keys(WEIGHT) as BootStep[]).forEach(markBooted);
 };

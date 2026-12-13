@@ -183,14 +183,16 @@ export const Skeleton = ({ className }: { className?: string }) => (
   />
 );
 
-/* ── Token mark ─────────────────────────────────────────── */
-const HUES: Record<string, string> = { USDT: "#4fd1a5", USDC: "#6aa8ff", BTCB: "#ffb347", WBNB: "#f3d35b", FDUSD: "#9fd0fe" };
-export const TokenMark = ({ symbol, size = 36 }: { symbol: string; size?: number }) => (
-  <span
-    aria-hidden
-    className="font-display grid shrink-0 place-items-center rounded-full tracking-[0.02em] text-on-accent"
-    style={{ width: size, height: size, fontSize: size < 30 ? 9 : 10, background: `radial-gradient(circle at 30% 25%, #ffffffaa, ${HUES[symbol] ?? "#bbfc9e"} 60%)` }}
-  >
-    {size < 30 ? symbol.slice(0, 1) : symbol.slice(0, 4)}
-  </span>
-);
+/* -- Token mark ------------------------------------------- */
+const TOKEN_FILES: Record<string, string> = { USDT: "usdt", USDC: "usdc", FDUSD: "fdusd", WBNB: "wbnb", BTCB: "btcb", ETH: "eth" };
+export const TokenMark = ({ symbol, size = 36 }: { symbol: string; size?: number }) => {
+  const file = TOKEN_FILES[symbol];
+  if (!file) {
+    return (
+      <span aria-hidden className="bg-accent/15 text-accent font-display grid shrink-0 place-items-center rounded-full tracking-[0.02em]" style={{ width: size, height: size, fontSize: size < 30 ? 9 : 10 }}>
+        {symbol.slice(0, 1)}
+      </span>
+    );
+  }
+  return <img src={`/tokens/${file}.png`} alt="" width={size} height={size} loading="lazy" className="shrink-0 rounded-full bg-white/5 object-cover" />;
+};

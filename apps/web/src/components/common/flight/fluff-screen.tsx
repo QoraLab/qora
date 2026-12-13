@@ -1,27 +1,27 @@
 "use client";
 
 /**
- * "04 Fluff" — Figma 4279:4269, and 4414:743 (1024), 4414:841 (768),
+ * "04 Fluff" - Figma 4279:4269, and 4414:743 (1024), 4414:841 (768),
  * 4414:942 (390).
  *
- * Two columns of amounts circle the beam, one either side of it — the left
+ * Two columns of amounts circle the beam, one either side of it - the left
  * climbing, the right descending, one wheel turning clockwise. Each column is
  * a loop: a value leaving one end comes back in at the other, faded out and in
  * beyond the drawn rows, so the stream never runs out.
  *
  * Everything hangs off the beam rather than off the middle of the frame. The
- * flower does not stand dead centre — it sways as it rises — so the axis is
+ * flower does not stand dead centre - it sways as it rises - so the axis is
  * set where the design draws the stem and where ours averages: 12 right of
  * centre, which is where every frame puts the gap the beam is drawn through.
  *
  * A value's place on its arc is what decides how it looks. The inner edge
  * bows in toward the beam along a circle fitted to the design's eleven rows
  * (see `Edge`), and the light gathers and the blur clears as a value nears the
- * middle — sampled per row, and read between two rows for a value between
+ * middle - sampled per row, and read between two rows for a value between
  * them.
  *
  * The narrow frames keep the light and the blur to the sample and redraw
- * everything else — the pitch, the size, and the arc itself, which is not the
+ * everything else - the pitch, the size, and the arc itself, which is not the
  * wide one scaled: at 1024 the waist stands 287 off the beam where a scaled
  * 357 would put it at 254. So the arcs are read per frame, and this is the one
  * screen that has to know which frame it is on: the value between two samples
@@ -47,10 +47,10 @@ export type FluffScreenProps = Omit<FluffContent, "window"> & {
   leave?: [number, number];
 };
 
-/** How a row reads once it is on its place — the same on every frame. */
+/** How a row reads once it is on its place - the same on every frame. */
 interface Light {
   opacity: number;
-  /** Design px — carried as rem so it scales with the type. */
+  /** Design px - carried as rem so it scales with the type. */
   blur: number;
 }
 
@@ -74,8 +74,8 @@ const LIGHT: readonly Light[] = [
  * design px.
  *
  * **Fitted, not sampled.** The design places each amount by hand, and read row
- * by row the right-hand column zig-zags by up to 15 px — the waist value sits
- * in, the two under it sit out — so a value travelling between those samples
+ * by row the right-hand column zig-zags by up to 15 px - the waist value sits
+ * in, the two under it sit out - so a value travelling between those samples
  * went down the column in steps while the left one, drawn cleaner, went round.
  * These are least-squares circles through the design's own rows: the left edge
  * moves by at most 6 px, the right by at most 15, and both are now one true
@@ -137,7 +137,7 @@ const edgeAt = (edge: Edge, y: number) =>
 
 /**
  * The beat between the two halves of the line the beam splits. The sentence
- * runs across the gap — it is the one about spreading — so the far half waits
+ * runs across the gap - it is the one about spreading - so the far half waits
  * for the near one to be read before it arrives.
  */
 const ACROSS = 260;
@@ -148,14 +148,14 @@ const ROWS = LIGHT.length;
 const REM = 16;
 
 /**
- * **The two columns turn round the flower as one wheel — clockwise.** The
+ * **The two columns turn round the flower as one wheel - clockwise.** The
  * left column climbs its arc, the right one descends its own, so the amounts
  * circle the beam rather than both drifting the same way past it.
  *
  * And the wheel never stands still while the screen is up: it is already
  * turning as the screen arrives and it keeps turning as it goes, the amounts
- * carried on along their arcs — up toward the top left, down toward the
- * bottom right — until they have faded out. The rate is the run's the whole
+ * carried on along their arcs - up toward the top left, down toward the
+ * bottom right - until they have faded out. The rate is the run's the whole
  * way, so at the run's start every value still sits on its own sample: the
  * frame the design draws.
  */
@@ -193,7 +193,7 @@ export const FluffScreen = ({
   const onProgress = useCallback(
     (progress: number) => {
       /* Set, not sprung: the columns ride the scroll and a spring on top of
-         it lags and wobbles — see `MigrationScreen`. */
+         it lags and wobbles - see `MigrationScreen`. */
       const at = Math.min(until, Math.max(from, progress));
       api.set({
         /* Negative on the way in, past a whole turn on the way out: it is
@@ -208,11 +208,11 @@ export const FluffScreen = ({
   useStageProgress(ref, onProgress);
 
   /**
-   * Where a value is down the arc, given how far the wheel has turned — the
+   * Where a value is down the arc, given how far the wheel has turned - the
    * left column going up it, the right one down.
    *
    * The loop is a cycle of one pitch per value, and it **wraps half a pitch
-   * outside the drawn rows** — above the first, below the last — where
+   * outside the drawn rows** - above the first, below the last - where
    * `edge` has already taken the value to nothing. So a value going round
    * never jumps from one end of the column to the other in sight, and every
    * row the design draws is at full strength.

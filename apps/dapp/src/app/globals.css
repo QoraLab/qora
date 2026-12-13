@@ -1,6 +1,6 @@
 @import "tailwindcss" source("../");
 
-/* Tier 1 — the shared primitives from apps/web, except the backdrop: the app
+/* Tier 1 - the shared primitives from apps/web, except the backdrop: the app
    sits on black like the website's dark sections. */
 :root {
   --raw-color-void-950: #000000;
@@ -23,7 +23,7 @@
   --raw-color-white-a92: rgba(255, 255, 255, 0.92);
   --raw-color-black-a35: rgba(0, 0, 0, 0.35);
 
-  /* Tier 2 — semantic roles. */
+  /* Tier 2 - semantic roles. */
   --page: var(--raw-color-void-950);
   --page-raised: var(--raw-color-void-900);
   --accent: var(--raw-color-lime-300);

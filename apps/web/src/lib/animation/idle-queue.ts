@@ -4,8 +4,8 @@
  * Hydrating a block costs what its first render costs; for the flight's word
  * springs that was a few hundred springs created in the hydration task, for
  * screens nobody can see yet. Queued here, each block hydrates its motion in a
- * short task of its own once the page is idle — after load, well before anyone
- * scrolls to it — instead of all of them in one long task at load, or at
+ * short task of its own once the page is idle - after load, well before anyone
+ * scrolls to it - instead of all of them in one long task at load, or at
  * arrival mid-scroll (aerra's lesson, optimize-performance).
  */
 
@@ -17,7 +17,7 @@ let scheduled = false;
 /**
  * Soon, not "whenever": a page whose scene draws every frame has few idle
  * periods, and a queue left to wait for them trickled its jobs out one per
- * two-second timeout — into the visitor's first scroll. The shorter timeout
+ * two-second timeout - into the visitor's first scroll. The shorter timeout
  * finishes it behind the preloader, still one short task at a time.
  */
 const IDLE_TIMEOUT = 500;

@@ -17,7 +17,7 @@ const CHUNK = 40_000n;
 /** Newest chunks first; older history loads on demand later if ever needed. */
 const MAX_CHUNKS = 24;
 
-const short = (a?: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—");
+const short = (a?: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "-");
 
 const toItem = (log: ReturnType<typeof parseEventLogs<typeof qoraVaultAbi>>[number], at: number, tokens: TokenInfo[]): ActivityItem | undefined => {
   const args = log.args as { token?: Address };

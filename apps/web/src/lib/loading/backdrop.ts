@@ -4,7 +4,7 @@
  * The preloader's keyhole is a hole cut in a black field, and a hole only
  * reads as one when what shows through it is lighter than what surrounds it.
  * Until the backdrop canvas has painted its first frame there is nothing
- * behind the field but a flat colour, so the cut would be invisible — and a
+ * behind the field but a flat colour, so the cut would be invisible - and a
  * shape that appears out of nothing once the gradient arrives is worse than
  * one that was never there. So the keyhole waits for this and fades in.
  *

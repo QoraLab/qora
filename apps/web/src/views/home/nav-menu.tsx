@@ -4,14 +4,14 @@
  * The menu the header's button opens on the narrow frames.
  *
  * It is the whole screen, not a panel: at 390 there is no room to be beside
- * anything. The list is the header's own five links and nothing else — the
+ * anything. The list is the header's own five links and nothing else - the
  * site's inner pages live in the footer, and a menu that repeated them would
  * be a second footer. Under the list goes only what the list does not say:
  * the call to action, and the places the site keeps outside itself.
  *
  * It arrives the way a hop does, and the design picked the order: a point of
  * light runs the width of each row, the rule is drawn behind it, and the
- * words land on the finished line a beat later — one row after the next. The
+ * words land on the finished line a beat later - one row after the next. The
  * same order the story tells about a packet crossing a relay. Leaving is that
  * motion taken back, quicker, because nobody watches a menu close.
  */
@@ -29,7 +29,7 @@ export interface NavMenuProps {
   links: NavLink[];
   cta: NavLink;
   social: NavLink[];
-  /** The button that opens it — focus goes back there on the way out. */
+  /** The button that opens it - focus goes back there on the way out. */
   opener: React.RefObject<HTMLButtonElement | null>;
 }
 
@@ -164,7 +164,7 @@ export const NavMenu = ({
       style={{
         opacity: veil.shown,
         /* Gone is gone: a sheet at zero must not still be catching taps. On
-           the way in it is the prop that decides, not the spring — the focus
+           the way in it is the prop that decides, not the spring - the focus
            below is moved in the same tick the sheet opens, and a `hidden`
            element cannot take focus. */
         visibility: open
@@ -172,7 +172,7 @@ export const NavMenu = ({
           : veil.shown.to((value) => (value < 0.01 ? "hidden" : "visible")),
       }}
       // `inert` would be the honest word, but it is the page behind that is
-      // inert — here it is enough that nothing under zero can be reached.
+      // inert - here it is enough that nothing under zero can be reached.
       aria-hidden={open ? undefined : true}
     >
       <nav
@@ -181,7 +181,7 @@ export const NavMenu = ({
       >
         {links.map((link, index) => (
           <div key={link.href} className="relative">
-            {/* The path, drawn from the left, before the hop lands on it —
+            {/* The path, drawn from the left, before the hop lands on it -
                 and the packet that draws it, running along the leading edge. */}
             <animated.span
               aria-hidden

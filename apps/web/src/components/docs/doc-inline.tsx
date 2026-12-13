@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /**
  * Inline markup for doc copy: `code`, **bold** and [label](href). Kept to these
- * three on purpose — a page that needs more is a page that wants a block.
+ * three on purpose - a page that needs more is a page that wants a block.
  */
 const TOKEN = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 

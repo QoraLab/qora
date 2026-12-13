@@ -1,5 +1,5 @@
 /**
- * Site-wide configuration — the single source of truth for SEO.
+ * Site-wide configuration - the single source of truth for SEO.
  *
  * Consumed by the metadata generator, `robots.ts`, `sitemap.ts`, and the
  * JSON-LD structured-data helper.
@@ -11,7 +11,7 @@
 import { getServerEnv, publicEnv } from "@/env";
 
 /**
- * Vercel's production domain, read at build time — the fallback when a deploy
+ * Vercel's production domain, read at build time - the fallback when a deploy
  * doesn't set `NEXT_PUBLIC_SITE_URL` (none did: the live canonical said
  * localhost). Server-only: every consumer of `siteConfig` renders on the server.
  */
@@ -19,10 +19,10 @@ const vercelProduction = getServerEnv().VERCEL_PROJECT_PRODUCTION_URL;
 
 export const siteConfig = {
   name: "Qora",
-  title: "Qora — lose the key, keep the vault",
+  title: "Qora Shield Post Quantum",
   description:
     "Qora vaults lock your BEP-20 tokens behind a second, hash-based signature on BNB Chain. A stolen or quantum-broken private key cannot move your vault.",
-  /** Where the full title is too long to stand — the app shell, a tile. */
+  /** Where the full title is too long to stand - the app shell, a tile. */
   tagline: "Lose the key, keep the vault",
   keywords: [
     "quantum-resistant vault",
@@ -42,13 +42,13 @@ export const siteConfig = {
     (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000"),
   /** Default Open Graph / Twitter share image (path under `public/`). */
   ogImage: "/open-graph.png",
-  ogImageAlt: "Qora — lose the key, keep the vault",
+  ogImageAlt: "Qora Shield Post Quantum",
   /**
    * The X account, once there is one. Empty is a real answer: the metadata
    * leaves the tag out rather than pointing a card at a handle nobody owns.
    */
   twitterHandle: "",
   author: "Qora",
-  /** Browser theme-color (address bar / PWA) — black, like the app and docs. */
+  /** Browser theme-color (address bar / PWA) - black, like the app and docs. */
   themeColor: "#000000",
 } as const;

@@ -7,17 +7,17 @@ import { useRobot } from "./robot-view";
 
 /**
  * spring-text-engine, except that on the robot form (D-016) the text is plain
- * text in the same tag — the engine starts its letters hidden in the served
+ * text in the same tag - the engine starts its letters hidden in the served
  * HTML. Swap a first-screen import:
  * `import { RobotText as TextEngine } from "@/components/common/robot-text"`.
  *
  * The identity transform keeps the engine's paint order: its letters are
- * transformed, which paints them in the positioned layer — above an overlay
+ * transformed, which paints them in the positioned layer - above an overlay
  * (a legibility scrim) that plain in-flow text would sit under (evolve).
  */
 const PAINT_AS_ENGINE = {
   transform: "translate(0)",
-  // The engine lays each instance out as a wrapping flex row — so two inline
+  // The engine lays each instance out as a wrapping flex row - so two inline
   // `<span>` engines stack as two lines (voxelia's headline "Play the board" /
   // "in real time." ran together without this), and `justify-*` classes align.
   display: "flex",

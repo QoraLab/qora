@@ -117,13 +117,13 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
     <div className="flex min-h-dvh flex-col">
       <header className="border-line bg-page/75 sticky top-0 z-40 border-b backdrop-blur-[1.25rem]">
         <div className="mx-auto flex h-16 max-w-[80rem] items-center gap-6 px-6 max-sm:gap-3 max-sm:px-4">
-          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Qora app home">
+          <a href={SITE_URL} className="flex shrink-0 items-center gap-3" aria-label="Qora website">
             <span className="bg-accent grid size-8 place-items-center rounded-panel">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/logo-glyph.svg" alt="" className="size-5" />
             </span>
             <span className="font-display text-ink text-[1rem] tracking-[0.08em] uppercase max-[380px]:hidden">Qora</span>
-          </Link>
+          </a>
 
           <DesktopNav pathname={pathname} prefetch={ready} />
 

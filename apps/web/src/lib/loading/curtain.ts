@@ -2,12 +2,12 @@
  * Whether the preloader is still over the page.
  *
  * The opening screen should not arrive behind a curtain and be found already
- * standing there when it lifts — it should arrive *as* it lifts. That needs
+ * standing there when it lifts - it should arrive *as* it lifts. That needs
  * one bit of shared state, because the preloader and the hero are siblings
  * with no way to see each other.
  *
- * Up is the default, and deliberately so: a page with no preloader on it — a
- * crawler's, or any later route — has nothing to wait for, and everything
+ * Up is the default, and deliberately so: a page with no preloader on it - a
+ * crawler's, or any later route - has nothing to wait for, and everything
  * that asks simply arrives at once.
  */
 

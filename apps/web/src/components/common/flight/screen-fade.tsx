@@ -13,7 +13,7 @@
  * Arriving and leaving are two values, not one: a screen fades in where it
  * stands, and lifts a little as it goes. Two dense screens dissolving through
  * each other in the same corner is unreadable, so the windows are set to hand
- * over rather than overlap — and the rise is what makes the hand-over read as
+ * over rather than overlap - and the rise is what makes the hand-over read as
  * one leaving rather than both smearing.
  *
  * The bands a screen reads against are drawn here rather than inside it, in a
@@ -39,7 +39,7 @@ import { useStageProgress } from "@/hooks/use-stage-progress";
 import { onCurtainUp } from "@/lib/loading/curtain";
 import { ramp } from "@/lib/scene/stage-progress";
 
-/** How deep a screen's bands are — the frame of the scene behind it decides. */
+/** How deep a screen's bands are - the frame of the scene behind it decides. */
 export type ScrimDepth = "hero" | "veil" | "haze";
 
 export interface ScreenWindowContent {
@@ -54,14 +54,14 @@ export interface ScreenFadeProps extends ScreenWindowContent {
   /**
    * For the screens that are already on when the page opens: they wait for
    * the preloader to lift and then arrive, this many ms after it starts. A
-   * screen further down the flight has no use for it — the scroll is what
+   * screen further down the flight has no use for it - the scroll is what
    * brings it in.
    */
   curtain?: number;
   /**
    * How the screen goes.
    *
-   * `fade` — the default — takes the whole block out as one: it fades and lifts
+   * `fade` - the default - takes the whole block out as one: it fades and lifts
    * a little, which is what a screen handing over to the next one should do.
    *
    * `inverse` plays the arrival backwards instead. The block **sinks** by the
@@ -71,19 +71,19 @@ export interface ScreenFadeProps extends ScreenWindowContent {
    * the page opens on, where the entrance is the thing the reader watched.
    *
    * `own` leaves the going to the screen itself. The block stays whole and in
-   * place through the leave window — only its bands fade — and whatever is
+   * place through the leave window - only its bands fade - and whatever is
    * inside reads the same window and takes itself out its own way. It is for a
    * screen whose exit is motion of its parts rather than of the block: the
    * amounts that fly off round the flower (`FluffScreen`).
    */
   exit?: "fade" | "inverse" | "own";
   /**
-   * How the screen comes in. `fade` — the default — fades the block up over
+   * How the screen comes in. `fade` - the default - fades the block up over
    * the enter window. `own` leaves the block at full strength and lets the
    * screen bring its own parts in, reading the same window: for a screen whose
    * copy assembles itself, where a fade on top would only dim the first
-   * letters of it. The arrival is then **not latched** — scrolled back above
-   * the window, the screen takes its contents back — because nothing else is
+   * letters of it. The arrival is then **not latched** - scrolled back above
+   * the window, the screen takes its contents back - because nothing else is
    * hiding them there.
    */
   entry?: "fade" | "own";
@@ -115,8 +115,8 @@ const ARRIVING = { tension: 110, friction: 28 };
  * Written out, never built: Tailwind reads these class names from source.
  *
  * Both the depth and the height are the screen's own and are read again on
- * every frame — the narrow ones darken different screens by different amounts
- * and over different distances — so each is a token the media queries re-set
+ * every frame - the narrow ones darken different screens by different amounts
+ * and over different distances - so each is a token the media queries re-set
  * rather than a measure written here.
  */
 const BANDS: Record<ScrimDepth, { top: string; bottom: string }> = {
@@ -137,7 +137,7 @@ const BANDS: Record<ScrimDepth, { top: string; bottom: string }> = {
 /**
  * **The arrival lives in a child, so the animated frame never re-renders.**
  *
- * It used to be state on `ScreenFade` itself, set from the scroll — and every
+ * It used to be state on `ScreenFade` itself, set from the scroll - and every
  * time it flipped, the frame re-rendered with fresh interpolations. React then
  * diffs the style against *its own* last render, not against the DOM
  * react-spring has been writing straight into since, and where the two
@@ -190,7 +190,7 @@ export const ScreenFade = ({
   }));
   /* What the blocks inside are waiting for: a screen with a window opens when
      the scroll reaches it, a screen that is already on opens when the curtain
-     goes up, and one with neither is simply open. Refs, not state — see
+     goes up, and one with neither is simply open. Refs, not state - see
      `ArrivalGate`. */
   const openFromStart =
     enter === undefined && (curtain === undefined || robot);
@@ -218,7 +218,7 @@ export const ScreenFade = ({
 
   const onProgress = useCallback(
     (progress: number) => {
-      /* **Set, not sprung** — see `MigrationScreen`. A spring re-targeted every
+      /* **Set, not sprung** - see `MigrationScreen`. A spring re-targeted every
          frame lags the page and, chasing a moving target, rings around it. The
          scroll is already smoothed once, upstream. */
       api.set({
@@ -228,7 +228,7 @@ export const ScreenFade = ({
       /* The blocks inside start the moment the window opens, not when the
          fade finishes: their own motion is the arrival. */
       /* A screen that brings itself in holds nothing up while the reader is
-         above it — the block is not faded — so its arrival is not a latch:
+         above it - the block is not faded - so its arrival is not a latch:
          scrolled back above the window, it takes its contents back. */
       if (enter && entry === "own")
         arrivedHere.current = progress >= enterStart;
@@ -298,11 +298,11 @@ export const ScreenFade = ({
 
       {/* **The frame never catches anything; what stands in it does.** Every
           screen is a full-viewport layer, so the last one rendered lies over
-          all the others — and the header is deliberately last. A frame that
+          all the others - and the header is deliberately last. A frame that
           took the pointer itself would put a sheet of glass over the screen
           beneath it: the opening screen's call to action sat under exactly
           that and could be neither hovered nor clicked. So the layer is
-          `none` and its children are `auto` — and `pointer-events` inherits,
+          `none` and its children are `auto` - and `pointer-events` inherits,
           so that reaches everything inside them. A screen on its way out gives
           its children up too, because a thing at zero opacity is still a thing
           the pointer can find. */}

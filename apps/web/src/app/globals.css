@@ -1,16 +1,16 @@
 /* `source("../")` limits class detection to `src/` (this file lives in src/app).
-   Without it Tailwind v4 scans the whole repo — including generated output and
-   documentation — where class-like patterns such as duration-[var(--duration-*)]
+   Without it Tailwind v4 scans the whole repo - including generated output and
+   documentation - where class-like patterns such as duration-[var(--duration-*)]
    parse as real candidates and emit CSS warnings. */
 @import "tailwindcss" source("../");
 
 /* A short screen is its own kind of device, and the width says nothing about
    it: a phone turned sideways is 844 across and 390 down. Only the preloader
-   asks — it is the one screen whose composition is hung off the height. */
+   asks - it is the one screen whose composition is hung off the height. */
 @custom-variant short (@media (max-height: 640px));
 
 /* ---------------------------------------------------------------------------
-   TIER 1 — PRIMITIVES  (`--raw-*`)
+   TIER 1 - PRIMITIVES  (`--raw-*`)
    Raw literal values. The only tier allowed to contain a hex/px/ms literal.
    Never referenced in markup, never bound into @theme. Rename freely.
    Grammar: --raw-<category>-<name>[-<shade>]
@@ -24,7 +24,7 @@
   --raw-duration-fast: 150ms;
   --raw-duration-normal: 250ms;
 
-  /* Dandelion palette — the hero scene. Sampled from the reference photograph:
+  /* Dandelion palette - the hero scene. Sampled from the reference photograph:
      near-black ground, cool white pappus, warm seed grains, a green stem, and
      the brown receptacle the rays converge on. */
   --raw-color-dandelion-white: #ffffff;
@@ -34,7 +34,7 @@
   /* The core burning at the centre of the head. */
   --raw-color-gold-200: #ffd79a;
   --raw-color-amber-400: #ffa724;
-  /* The gradient the flower stands on — currently Kindle, a fire front creeping
+  /* The gradient the flower stands on - currently Kindle, a fire front creeping
      across a field. A night-blue burn: the unlit ground, the char behind the
      front, the ember line, and the licks above it. */
   --raw-color-night-950: #010b24;
@@ -52,7 +52,7 @@
   --raw-color-petal-800: #3a63d6;
   --raw-color-sage-500: #7d9c8e;
 
-  /* Hero interface — Figma "01 Hero" (4337:5410). The overlay is glass over the
+  /* Hero interface - Figma "01 Hero" (4337:5410). The overlay is glass over the
      scene: one lime accent, an ink it prints on, and a ladder of white alphas
      for every surface, hairline and text level the frame uses. */
   --raw-color-lime-300: #bbfc9e;
@@ -80,7 +80,7 @@
   --raw-color-black-a50: rgba(0, 0, 0, 0.5);
   --raw-color-black-a60: rgba(0, 0, 0, 0.6);
   --raw-color-black-a30: rgba(0, 0, 0, 0.3);
-  /* The preloader — Figma 4264:3434 / 3446 / 3458. A night field, and the
+  /* The preloader - Figma 4264:3434 / 3446 / 3458. A night field, and the
      keyhole of light that closes over it as the page loads. */
   --raw-color-night: #03050a;
   /* Flat black, for the preloader's field: the page behind it is a night blue,
@@ -133,7 +133,7 @@
   --raw-text-display: 5.625rem; /* 90px */
   --raw-text-lead: 1.0625rem; /* 17px */
   --raw-text-wordmark: 0.9375rem; /* 15px */
-  --raw-text-wordmark-swash: 1.3125rem; /* 21px — the script S runs larger */
+  --raw-text-wordmark-swash: 1.3125rem; /* 21px - the script S runs larger */
   --raw-text-label: 0.875rem; /* 14px */
   --raw-text-panel: 0.8125rem; /* 13px */
   --raw-text-meta: 0.75rem; /* 12px */
@@ -143,14 +143,14 @@
      the aside beside it. Which corner each takes is the screen's business. */
   --raw-text-copy-aside: 1.5rem; /* 24px */
   --raw-text-copy-voice: 3rem; /* 48px */
-  /* The values drifting past the beam — "04 Fluff" (4279:4269). */
+  /* The values drifting past the beam - "04 Fluff" (4279:4269). */
   --raw-text-stream: 2.375rem; /* 38px */
-  /* The line the beam splits in two, under the stream — its own size on every
+  /* The line the beam splits in two, under the stream - its own size on every
      frame, and not the story's. */
   --raw-text-split: 1.5rem; /* 24px */
-  /* "07 Connect" (4209:752) — the closing screen and its footer. */
+  /* "07 Connect" (4209:752) - the closing screen and its footer. */
   --raw-text-closing: 5rem; /* 80px */
-  /* The aside beside the closing heading — the one place the design sets this
+  /* The aside beside the closing heading - the one place the design sets this
      copy to its own size rather than the story's. */
   --raw-text-closing-aside: 1.5rem; /* 24px */
   --raw-text-link: 1rem; /* 16px */
@@ -159,7 +159,7 @@
   --raw-leading-headline: 0.92;
   /* The step from the hero's first line to its second. It is the leading on
      the wide frames and tighter on two of the narrow ones, where the design
-     pulls the pair together — so it is its own reading, not the leading. */
+     pulls the pair together - so it is its own reading, not the leading. */
   --raw-leading-headline-step: 0.92;
   --raw-leading-lead: 1.5;
   --raw-leading-tight: 1.2;
@@ -167,7 +167,7 @@
   /* The font's own, which is what the design's 24px pair is set solid at. */
   --raw-leading-normal: normal;
   --raw-leading-aside: 1.15;
-  /* The swash's own inline box, flattened — see `SwashText`. */
+  /* The swash's own inline box, flattened - see `SwashText`. */
   --raw-leading-swash: 0;
 
   --raw-tracking-display: -0.03em;
@@ -181,20 +181,20 @@
   --raw-tracking-foot: 0.13333em; /* 1.6px at 12 */
   --raw-tracking-mark: 0.016em; /* 0.192px at 12 */
   --raw-tracking-aside: -0.041666em; /* the same -1px at 24 */
-  /* The script S is tucked under the letter before it — the design kerns both
+  /* The script S is tucked under the letter before it - the design kerns both
      sides of the pair by the same amount at every size. */
   --raw-tracking-swash: -0.11em;
   --raw-tracking-swash-lead: -0.01em;
   /* Where the design leaves that rule and kerns the pair by hand: the letter
      in front pulls the swash the same way under itself everywhere, and the
-     swash then gives back only what the letter after it asks for — a reading
+     swash then gives back only what the letter after it asks for - a reading
      the design takes by eye, size by size and word by word. */
   --raw-tracking-swash-tuck: -0.1em;
   /* The hero heading's own pair: the design re-reads it on every frame. */
   --raw-tracking-display-tuck: -0.11em; /* -9.9px at 90 */
-  --raw-tracking-display-swash: 0.077778em; /* +7px at 90 — "firSt." */
-  --raw-tracking-closing-swash: 0.075em; /* +6px at 80 — "firSt" */
-  --raw-tracking-closing-swash-else: 0.05em; /* +4px at 80 — "elSe" */
+  --raw-tracking-display-swash: 0.077778em; /* +7px at 90 - "firSt." */
+  --raw-tracking-closing-swash: 0.075em; /* +6px at 80 - "firSt" */
+  --raw-tracking-closing-swash-else: 0.05em; /* +4px at 80 - "elSe" */
   --raw-tracking-voice-swash: 0.041666em; /* +2px at 48 */
   --raw-tracking-aside-swash: 0.083333em; /* +2px at 24 */
 
@@ -209,7 +209,7 @@
   --raw-radius-chip: 0.125rem; /* 2px */
   /* The bands that sit the interface off the scene, top and bottom. */
   /* The bands are drawn to each frame: top and bottom separately, and each
-     screen's own — they are that frame's darkening, and a narrower screen
+     screen's own - they are that frame's darkening, and a narrower screen
      needs a different measure of it. Every frame at 1440 draws 259. */
   --raw-size-scrim-hero-top: 16.1875rem; /* 259px */
   --raw-size-scrim-hero-bottom: 16.1875rem;
@@ -220,8 +220,8 @@
 }
 
 /* ---------------------------------------------------------------------------
-   TIER 2 — SEMANTIC  (role names, no namespace prefix)
-   Purpose, not appearance. Always `var(--raw-*)` — never a literal.
+   TIER 2 - SEMANTIC  (role names, no namespace prefix)
+   Purpose, not appearance. Always `var(--raw-*)` - never a literal.
    This is the themeable layer: dark mode overrides happen HERE, which is why
    these are separate from the @theme bindings below (see the note there).
    Grammar: --<role>[-<variant>][-<state>]
@@ -237,7 +237,7 @@
      tokens.ts), so a re-theme stays a one-line change here. They do not flip
      with the colour scheme: the flower is lit against its own night. */
   /* The clear colour behind the flower. It is the gradient's own ground, so
-     that the two canvases agree and nothing flashes before WebGL starts — and
+     that the two canvases agree and nothing flashes before WebGL starts - and
      because the scene is composited onto the gradient with `screen`, where a
      colour this dark is very nearly neutral. */
   --scene-backdrop: var(--raw-color-night-950);
@@ -263,7 +263,7 @@
   --scene-iris-sky: var(--raw-color-sky-300);
   /* Backdrop roles, read by src/lib/scene/backdrop/backdrop-gradient.ts. The
      ramp is walked perceptually and the stops are placed against each other, so
-     these are the only place to recolour the gradient — never the shader. */
+     these are the only place to recolour the gradient - never the shader. */
   --scene-field-ground: var(--raw-color-night-950);
   --scene-field-deep: var(--raw-color-night-900);
   --scene-field-mid: var(--raw-color-night-800);
@@ -406,12 +406,12 @@
 }
 
 /* ---------------------------------------------------------------------------
-   THE NARROW FRAMES — 1024 (4382:985 …), 768 (4382:1044 …), 390 (4382:1106 …).
+   THE NARROW FRAMES - 1024 (4382:985 …), 768 (4382:1044 …), 390 (4382:1106 …).
 
    Everything that is only a measure scales with the grid, so the frames differ
    here in what the design actually re-drew: type sizes it re-set, and the
    readings it took again by eye. Each range restates only what the one above
-   it got wrong, and each value is read against its own frame's base — 16px is
+   it got wrong, and each value is read against its own frame's base - 16px is
    1rem at 1024, at 768 and at 390 exactly as it is at 1440. Layout that moves
    rather than scales is a `max-laptop:` / `max-tablet:` / `max-phone:` variant
    in the markup, where the block it belongs to can be read whole.
@@ -430,7 +430,7 @@
     --raw-text-stream: 1.75rem; /* 28px */
     --raw-text-split: 1.125rem; /* 18px */
     --raw-text-closing: 4.375rem; /* 70px */
-    --raw-text-closing-aside: 1.0625rem; /* 17px — and down */
+    --raw-text-closing-aside: 1.0625rem; /* 17px - and down */
 
     --raw-size-scrim-hero-top: 14.875rem; /* 238px */
     --raw-size-scrim-hero-bottom: 14.875rem;
@@ -469,7 +469,7 @@
 }
 
 /* Sideways, or a short window. The keyhole is measured against the height, so
-   it shrinks on its own — but the copy above it and the bar below it are not,
+   it shrinks on its own - but the copy above it and the bar below it are not,
    and on 390 of height the three would meet. It gives up a third. */
 @media (max-height: 640px) {
   :root {
@@ -507,7 +507,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   THEME BINDINGS — map semantic tokens into Tailwind namespaces.
+   THEME BINDINGS - map semantic tokens into Tailwind namespaces.
    Every entry is exactly `--<tw-namespace>-<role>: var(--<role>)`.
    `inline` is required: it inlines the var() into each utility, so the
    dark-mode overrides on the Tier 2 tokens above cascade. Binding a literal
@@ -516,17 +516,17 @@
    Only these namespaces generate utilities (verified against tailwindcss
    v4.3.3): --color-* --spacing-* --radius-* --leading-* --tracking-* --text-*
    --font-* --ease-* --breakpoint-* --container-* --shadow-* --blur-* --animate-*
-   NOTE: there is NO --duration-* namespace in v4 — `duration-fast` compiles to
+   NOTE: there is NO --duration-* namespace in v4 - `duration-fast` compiles to
    nothing. Durations stay Tier 2 only and are used as duration-[var(--duration-fast)].
    --------------------------------------------------------------------------- */
 @theme inline {
   /* Where the layout hands over from one drawn frame to the next. Tailwind's
      default breakpoints are in rem, which a media query resolves against the
-     browser's initial 16px rather than our `vw` root — workable, but these are
+     browser's initial 16px rather than our `vw` root - workable, but these are
      named for the frames they switch to and read as such in the markup.
 
      They are not the frames' own widths but the handovers between them, one
-     past each — `max-laptop:` is "1214 and under", which is where the 1024
+     past each - `max-laptop:` is "1214 and under", which is where the 1024
      layout starts. They must stay in step with the root-size ranges in the
      grid rule below; the two together are one decision. */
   --breakpoint-laptop: 1215px;
@@ -658,7 +658,7 @@ body {
 }
 
 @layer base {
-  /* Adaptive scaling grid — scales the root font-size with the viewport so a
+  /* Adaptive scaling grid - scales the root font-size with the viewport so a
      rem-based layout stays proportional. Each breakpoint divides FONT_BASE
      (16px) by the design base width its range was laid out at:
        font-size: 16 * 100 / baseWidth  (vw)
@@ -666,7 +666,7 @@ body {
 
      The design is drawn at 1440 and there is no wider frame, so 1440 is also
      the base **above** it: the whole composition grows with the viewport and
-     every margin keeps its share of the width — a 1360 row is 94.4 % of the
+     every margin keeps its share of the width - a 1360 row is 94.4 % of the
      screen at 2560 exactly as it is at 1440. No `px` fallback either: a fixed
      root size is only right for a viewport the design was drawn at. */
   html {
@@ -677,7 +677,7 @@ body {
      two, not the width of either: a range is only ever asked to stretch or
      shrink by the same ratio from both ends, and no viewport is left carrying
      a layout at half its size. 1440↔1024 meet at 1214, 1024↔768 at 887, and
-     768↔390 — the widest gap the design leaves — at 600, biased toward the
+     768↔390 - the widest gap the design leaves - at 600, biased toward the
      phone because a phone layout grown by half still reads as a phone, while
      a tablet layout shrunk by a quarter reads as a mistake.
 
@@ -686,8 +686,8 @@ body {
      and 1214, 768 between 601 and 887, 390 below 601. Nothing here changes
      what any of them looks like.
 
-     The layout variants in the markup switch on the same widths — see the
-     `--breakpoint-*` block — because a 1440 layout under a 1024 root would be
+     The layout variants in the markup switch on the same widths - see the
+     `--breakpoint-*` block - because a 1440 layout under a 1024 root would be
      a composition 1.4 times wider than the screen it is standing on. */
   @media (max-width: 1214px) {
     html {
@@ -719,7 +719,7 @@ body {
 
    Registered as a **utility**, not a component: a component sits in a lower
    layer than `text-*`, so any colour utility on the same element beat its
-   `color: transparent` — the fill then had nothing to show through, and where
+   `color: transparent` - the fill then had nothing to show through, and where
    no colour utility was set the word vanished instead. As a utility it wins,
    and the resting colour comes from `--ink-from` rather than from a class,
    since `currentColor` is transparent once the clip is on.
@@ -755,13 +755,13 @@ body {
 }
 
 /**
- * The call to action's plate — the same lime, running over the box rather than
+ * The call to action's plate - the same lime, running over the box rather than
  * through the letters.
  *
  * The button is the page's own sentence as an object: a plate, and a square
  * that collects a packet and sends it. Under the pointer the lime crosses the
  * plate from the left and arrives at the square, which is the path being
- * travelled — the same reading as the lit stretch of the relay panel's track.
+ * travelled - the same reading as the lit stretch of the relay panel's track.
  * The label is set in the colour the accent is meant to carry, so it is legible
  * at both ends of the sweep and nothing about it has to change on the way.
  */

@@ -14,9 +14,9 @@ import { NavMenu } from "@/views/home/nav-menu";
 export type HeroNavProps = HeroNavContent;
 
 /**
- * The floating header — Figma "01 Hero" 4337:5444, and 4380:7999 (1024),
+ * The floating header - Figma "01 Hero" 4337:5444, and 4380:7999 (1024),
  * 4382:1080 (768), 4382:1142 (390). Three glass islands on a row the width of
- * the frame's own gutters — 1360, then 960, 720, 350: the logo, the nav, and
+ * the frame's own gutters - 1360, then 960, 720, 350: the logo, the nav, and
  * the connect button, the last two carrying the lime accent bar on their
  * edges.
  *
@@ -27,8 +27,8 @@ export type HeroNavProps = HeroNavContent;
  *
  * The button's two bars are the menu's only tell: they spring together into a
  * cross and back, so the thing that opened it is visibly the thing that shuts
- * it. Everything else it does — trapping the keyboard, holding the scroll,
- * handing focus back — belongs to `NavMenu`.
+ * it. Everything else it does - trapping the keyboard, holding the scroll,
+ * handing focus back - belongs to `NavMenu`.
  */
 
 /** Where the bars sit when they are a burger, and when they are a cross. */
@@ -40,7 +40,7 @@ const MORPH = { tension: 260, friction: 26 };
 export const HeroNav = ({ brand, links, connect, menu }: HeroNavProps) => {
   const [open, setOpen] = useState(false);
   /* The chip's edge is drawn rather than switched on, and a spring cannot be
-     started by `group-hover` — so the island says when it is being pointed at.
+     started by `group-hover` - so the island says when it is being pointed at.
      Focus counts as well: the keyboard reaches this link too. */
   const [pointed, setPointed] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -70,10 +70,10 @@ export const HeroNav = ({ brand, links, connect, menu }: HeroNavProps) => {
     <>
       {/* Above the sheet it opens, not under it: the button that opened the
           menu has to be the button that shuts it, and the logo stays where it
-          was — which is what the design draws over the open menu too. */}
+          was - which is what the design draws over the open menu too. */}
       <header className="absolute inset-x-0 top-4 z-50 flex justify-center">
         <div className="max-laptop:w-[60rem] max-tablet:w-[45rem] max-phone:w-[21.875rem] flex w-[85rem] items-center justify-between">
-          {/* The logo and the nav share the left 918 of the row — below it the
+          {/* The logo and the nav share the left 918 of the row - below it the
               design stops measuring that share and sets the gap itself. */}
           <div className="max-laptop:w-auto max-laptop:gap-[5.3125rem] flex w-[57.375rem] items-center justify-between">
             <Link
@@ -155,7 +155,7 @@ export const HeroNav = ({ brand, links, connect, menu }: HeroNavProps) => {
               onClick={() => setOpen((was) => !was)}
               className="bg-surface-glass shadow-glass-edge rounded-panel max-tablet:block group relative hidden size-[3.0625rem] overflow-clip"
             >
-              {/* The bars take the accent under the hand — the same lime every
+              {/* The bars take the accent under the hand - the same lime every
                   other thing on this row lights with. */}
               <animated.span
                 aria-hidden

@@ -1,7 +1,7 @@
 /**
  * Builds the dandelion's particle buffers off the main thread.
  *
- * `buildDandelion` is pure arithmetic over typed arrays — about a second of
+ * `buildDandelion` is pure arithmetic over typed arrays - about a second of
  * solid main thread on a phone (4× CPU), which was the largest single task of
  * the page's load. Run here, the page keeps hydrating and the preloader keeps
  * counting while the flower is grown; the arrays are **transferred** back, not

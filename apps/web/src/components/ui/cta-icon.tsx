@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The lime square at the end of every call to action — two dots and an arrow.
+ * The lime square at the end of every call to action - two dots and an arrow.
  *
  * It is the relay path in miniature, so it behaves like one even when nobody
  * is touching it: the dots fill one after the other, and once both are in the
@@ -10,7 +10,7 @@
  * 49 pixels.
  *
  * Under the pointer the loop stops and the square holds: both dots lit, the
- * arrow leaning forward. A packet ready to go, rather than one going — it
+ * arrow leaning forward. A packet ready to go, rather than one going - it
  * leaves when the button is actually pressed, and an idle animation running
  * under the cursor reads as the button ignoring the hand on it.
  *

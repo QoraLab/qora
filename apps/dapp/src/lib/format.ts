@@ -1,7 +1,7 @@
 import { formatUnits, parseUnits, type Address } from "viem";
 
 export const shortAddress = (address?: string) =>
-  address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "—";
+  address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "-";
 
 export const formatAmount = (value: bigint, decimals: number, maxFraction = 4) => {
   const [whole, fraction = ""] = formatUnits(value, decimals).split(".");

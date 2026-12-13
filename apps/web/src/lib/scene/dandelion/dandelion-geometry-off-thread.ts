@@ -16,7 +16,7 @@ import {
 /**
  * `buildDandelion` in a module worker (`dandelion-geometry.worker.ts`), so the
  * second of arithmetic it costs a phone never blocks the page's thread. The
- * output is the same function's, bit for bit — only the thread differs. Where a
+ * output is the same function's, bit for bit - only the thread differs. Where a
  * worker cannot start, or fails, it builds here instead.
  */
 export const buildDandelionOffThread = (

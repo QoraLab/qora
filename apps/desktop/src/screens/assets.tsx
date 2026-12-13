@@ -79,7 +79,7 @@ export const Assets = () => {
                     <p className="text-ink font-mono tabular-nums"><Private hidden={settings.hideBalances}>{num(a.amount)}</Private></p>
                     {!live && <p className="text-ink-quiet font-mono text-[0.75rem] tabular-nums"><Private hidden={settings.hideBalances}>{usd(a.amount * a.price)}</Private></p>}
                   </td>
-                  <td className="text-ink-muted text-right font-mono tabular-nums">{a.budget ? num(a.budget) : "—"}</td>
+                  <td className="text-ink-muted text-right font-mono tabular-nums">{a.budget ? num(a.budget) : "-"}</td>
                   <td className="w-32 pl-6">
                     {!live ? (
                       <div className="flex items-center justify-end gap-2">
@@ -89,7 +89,7 @@ export const Assets = () => {
                         <span className="text-ink-quiet w-10 text-right font-mono text-[0.75rem]">{((value / total) * 100).toFixed(0)}%</span>
                       </div>
                     ) : (
-                      <span className="text-ink-quiet block text-right font-mono text-[0.75rem]">—</span>
+                      <span className="text-ink-quiet block text-right font-mono text-[0.75rem]">-</span>
                     )}
                   </td>
                   <td className="w-[11rem] pl-4 text-right">

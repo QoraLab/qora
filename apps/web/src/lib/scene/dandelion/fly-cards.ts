@@ -1,11 +1,11 @@
 /**
- * The cards that leave with the petals — Figma "РАЗЛЁТ 25/50/75/100 %"
+ * The cards that leave with the petals - Figma "РАЗЛЁТ 25/50/75/100 %"
  * (4369:743, 4369:840, 4369:937, 4354:6698).
  *
  * They are **in** the scene: each card is a plane in the same space as the
  * flower, seen by the same camera, so it takes the perspective of wherever it
  * is. A DOM layer over the canvas could only ever slide in the page's own flat
- * plane. They are drawn in a pass of their own, over the composed image — a
+ * plane. They are drawn in a pass of their own, over the composed image - a
  * card is a printed surface and the design keeps it crisp, where the bloom
  * would pile sixteen sheets of glass into one white blot.
  *
@@ -14,9 +14,9 @@
  * box sits, how big it is against its own final size, how far it is turned,
  * how far out of focus, and how much ink it is given. The size says how far
  * away the card must be for the camera to draw it that big, and the box says
- * where on that plane it sits — so a drawn frame becomes a place in space, and
+ * where on that plane it sits - so a drawn frame becomes a place in space, and
  * the card is flown between those places. Out of focus is a real blur, taken
- * around the sample — a mip bias is cheaper, but a mip is a shrunken copy, and
+ * around the sample - a mip bias is cheaper, but a mip is a shrunken copy, and
  * blown back up to the size of a card near the camera it shows its own pixels.
  *
  * Each card is drawn once into a canvas at `TEXTURE_SCALE`, in the setting the
@@ -79,7 +79,7 @@ export interface FlyCardSpec {
 }
 
 export interface FlyCardsLook {
-  /** Resolved family name — the page's display face, as the browser named it. */
+  /** Resolved family name - the page's display face, as the browser named it. */
   font: string;
   surface: string;
   border: string;
@@ -262,7 +262,7 @@ export class FlyCards {
   private readonly here = new Vector3();
   /** Where it is born, the four drawn places, and a phantom at either end. */
   private readonly stops = [0, 1, 2, 3, 4, 5, 6].map(() => new Vector3());
-  /** Whether any card is on screen — the scene skips its pass when none is. */
+  /** Whether any card is on screen - the scene skips its pass when none is. */
   private shown = false;
   /** Kept from the prewarm, so a redraw can be uploaded rather than deferred. */
   private renderer: WebGLRenderer | null = null;
@@ -436,7 +436,7 @@ export class FlyCards {
 
   /**
    * Place every card for this frame. `scatter` is the petals' own ramp, and
-   * `spent` is how far past the end of it the stage has gone — the last drawn
+   * `spent` is how far past the end of it the stage has gone - the last drawn
    * frame is the end of the scatter, and the cards leave over the breath after
    * it rather than hanging in the air.
    */
@@ -505,10 +505,10 @@ export class FlyCards {
 
       /* **One curve for the whole flight, not a line from each place to the
          next.** Straight legs change speed and heading at every drawn frame,
-         and the card visibly kinks there — worst where it leaves the middle
+         and the card visibly kinks there - worst where it leaves the middle
          of the flower for its first box, measured as a turn from climbing to
          sliding in one step. Catmull-Rom through where it is born (the middle
-         of the frame, at a quarter of its first size — which is further away)
+         of the frame, at a quarter of its first size - which is further away)
          and the four drawn places, with a phantom either end, passes through
          every one of them exactly and has no corner at any. The phantom after
          the last is also the course it leaves on, so the flight and the
@@ -561,7 +561,7 @@ export class FlyCards {
          only toward the end of the breath. */
       const fading = clamp01(spent);
       uniforms.uInk.value = ink * (opening ? t : 1) * (1 - fading * fading);
-      // The blur the design gives the card, as a share of the card — so it
+      // The blur the design gives the card, as a share of the card - so it
       // holds whatever the card's size on screen turns out to be.
       const radius = uniforms.uBlur.value as Vector2;
       radius.set(blur / Math.max(w, 1), blur / Math.max(h, 1));
@@ -576,7 +576,7 @@ export class FlyCards {
     }
   }
 
-  /** True while any card is placed — see `DandelionScene.drawCards`. */
+  /** True while any card is placed - see `DandelionScene.drawCards`. */
   get showing(): boolean {
     return this.shown;
   }
@@ -591,7 +591,7 @@ export class FlyCards {
   /**
    * One step per card, rather than one for all sixteen. Uploading a texture is
    * a synchronous stall in the driver, and sixteen of them in a row is a frame
-   * nothing else can happen in — see `DandelionScene.prewarmSteps`.
+   * nothing else can happen in - see `DandelionScene.prewarmSteps`.
    */
   prewarmSteps(renderer: WebGLRenderer): (() => void)[] {
     this.renderer = renderer;
@@ -604,7 +604,7 @@ export class FlyCards {
   /**
    * Every card on, for a warming compile or draw. Called **in the same task**
    * as that compile or draw: the scene's loop runs between prewarm steps, and
-   * its `update` puts every card away while the scatter is still ahead — so
+   * its `update` puts every card away while the scatter is still ahead - so
    * cards made visible one step earlier were hidden again by the time the
    * compile walked the scene (three compiles visible objects only), the card
    * program was never built, and it linked on the first frame of the scatter:
@@ -614,7 +614,7 @@ export class FlyCards {
     for (const card of this.cards) card.mesh.visible = true;
   }
 
-  /** Put them away again — the flight starts before the scatter does. */
+  /** Put them away again - the flight starts before the scatter does. */
   hide(): void {
     this.shown = false;
     for (const card of this.cards) card.mesh.visible = false;

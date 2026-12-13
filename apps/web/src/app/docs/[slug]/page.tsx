@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const page = findDoc(slug);
   if (!page) return {};
-  return pageMetadata({ title: `${page.title} — Qora docs`, description: page.lead, url: `/docs/${slug}` });
+  return pageMetadata({ title: `${page.title} - Qora docs`, description: page.lead, url: `/docs/${slug}` });
 }
 
 export default async function DocPage({ params }: Params) {

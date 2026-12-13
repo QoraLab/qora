@@ -7,7 +7,7 @@
  * (`src/lib/scene/stage-progress.ts`): the stage is measured on mount and on
  * resize, **never per frame**, and a frame reads `window.scrollY` and nothing
  * else. An overlay that called `getBoundingClientRect()` every frame would
- * force a layout in the frame Lenis and the WebGL loop are already sharing —
+ * force a layout in the frame Lenis and the WebGL loop are already sharing -
  * the stutter optimize-3d-scene §9 is about.
  *
  */

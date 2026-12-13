@@ -44,13 +44,13 @@ export const ReviewCard = ({
       <div>
         <dt className="text-ink-quiet">Gas</dt>
         <dd className="text-ink font-mono">
-          {prepared.gas ? prepared.gas.toLocaleString("en-US") : simulated ? "Simulated" : "—"}
+          {prepared.gas ? prepared.gas.toLocaleString("en-US") : simulated ? "Simulated" : "-"}
         </dd>
       </div>
       <div>
         <dt className="text-ink-quiet">Est. fee</dt>
         <dd className="text-ink font-mono">
-          {prepared.fee ? `${Number(formatEther(prepared.fee)).toFixed(6)} BNB` : simulated ? "Simulated" : "—"}
+          {prepared.fee ? `${Number(formatEther(prepared.fee)).toFixed(6)} BNB` : simulated ? "Simulated" : "-"}
         </dd>
       </div>
       <div className="col-span-2 sm:col-span-4">

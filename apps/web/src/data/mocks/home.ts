@@ -1,7 +1,7 @@
 /**
  * Placeholder content and scene parameters for the home page.
  *
- * Components take everything through props — this is the only place the values
+ * Components take everything through props - this is the only place the values
  * live, so replacing the copy or retuning the flower never means editing a
  */
 
@@ -20,18 +20,18 @@ export interface HeroNavContent {
   connect: NavLink & { count: string };
   /**
    * What the menu button opens on the narrow frames. The five links above are
-   * the menu's own list; this is only what the list does not already carry —
+   * the menu's own list; this is only what the list does not already carry -
    * the call to action, and the places the site keeps outside itself.
    */
   menu: { cta: NavLink; social: NavLink[] };
-  /** Stage progress over which the header goes — "07 Connect" has none. */
+  /** Stage progress over which the header goes - "07 Connect" has none. */
   leave: [number, number];
 }
 
 export interface HeroPanelContent {
   title: string;
   status: string;
-  /** Rendered as written — the hex and the units are not upper-cased copy. */
+  /** Rendered as written - the hex and the units are not upper-cased copy. */
   broadcast: string;
   age: string;
   hop: string;
@@ -41,7 +41,7 @@ export interface HeroPanelContent {
 /**
  * A screen's stretch of the stage, in scroll progress (0 → 1 over the whole
  * flight). Both frames of the design are moments of the one camera move, so
- * this is how they take their turns — and the numbers are set against the
+ * this is how they take their turns - and the numbers are set against the
  * scene's own journey below, not against a clock.
  */
 export interface ScreenWindow {
@@ -53,7 +53,7 @@ export interface ScreenWindow {
 export interface MigrationContent {
   /** Which of the design's column pairs the screen is set in. */
   layout: "leak" | "stem" | "integrate";
-  /** Copy already settled top left — a screen that captions rather than moves. */
+  /** Copy already settled top left - a screen that captions rather than moves. */
   settled?: string;
   /**
    * The rest of it, in the pieces it travels in: one line of the waiting
@@ -65,10 +65,10 @@ export interface MigrationContent {
   /**
    * For a screen whose copy arrives and leaves **on the scroll** rather than
    * on a timer: the stretch its words and letters land over, and the stretch
-   * they take themselves back over — the arrival run backwards.
+   * they take themselves back over - the arrival run backwards.
    */
   scrub?: { arrive: [number, number]; depart: [number, number] };
-  /** How deep the screen's bands are — the frame behind decides. */
+  /** How deep the screen's bands are - the frame behind decides. */
   scrim: "veil" | "haze";
   window: ScreenWindow;
 }
@@ -104,7 +104,7 @@ export interface ConnectContent {
 export interface HeroContent {
   /**
    * The page's `h1`, set two lines as the design breaks it. A capital S marks
-   * a swash — see `SwashText`.
+   * a swash - see `SwashText`.
    */
   headline: [string, string];
   lead: string;
@@ -120,12 +120,12 @@ export interface HeroContent {
 }
 
 /**
- * The preloader — Figma 4264:3434 / 3446 / 3458. The sentence the page opens
+ * The preloader - Figma 4264:3434 / 3446 / 3458. The sentence the page opens
  * on while it is still closing, and the three marks along the bar under it.
  */
 export interface PreloaderContent {
   lines: readonly string[];
-  /** Bottom left, and bottom centre — the centre goes on the narrow frames. */
+  /** Bottom left, and bottom centre - the centre goes on the narrow frames. */
   mark: string;
   note: string;
   /** What the counter is doing: "CLOSING 08%". */
@@ -150,10 +150,10 @@ export const homeHero: HeroContent = {
   nav: {
     brand: "Qora",
     links: [
-      { label: "Protocol", href: "/docs/how-it-works" },
-      { label: "Security", href: "/docs/security" },
+      { label: "X", href: LINKS.x },
+      { label: "Github", href: LINKS.github },
       { label: "Docs", href: "/docs" },
-      { label: "Status", href: "/docs/status" },
+      { label: "Desktop app", href: "/download" },
       { label: "$QORA", href: "/docs/token" },
     ],
     connect: { label: "Launch app", href: APP_URL, count: "BSC" },
@@ -178,8 +178,8 @@ export const homeHero: HeroContent = {
   /* Every window below is set against the scene itself, not against the
      journey's numbers: the stage was swept frame by frame and the states the
      design asks for matched to the progress that draws them. Two of those are
-     fixed points — the head centred with its rings at 0.22, where the copy
-     starts, and the bud on its beam at 0.51, where the fourth screen does —
+     fixed points - the head centred with its rings at 0.22, where the copy
+     starts, and the bud on its beam at 0.51, where the fourth screen does -
      and the two copy screens share everything in between. The opening screen
      is on from the first frame, its own backdrop being the plant at 0.03, and
      leaves while the head is still whole. */
@@ -199,15 +199,15 @@ export const homeHero: HeroContent = {
       "reading the public key",
       "you already Showed.",
     ],
-    /* The copy starts where the head stands centred with its rings inside —
-       the frame of "02 The leak" — and takes the first share of the stretch. */
+    /* The copy starts where the head stands centred with its rings inside -
+       the frame of "02 The leak" - and takes the first share of the stretch. */
     run: [0.1765, 0.2872],
     window: { enter: [0.128, 0.1765], leave: [0.2872, 0.308] },
   },
   stem: {
     layout: "stem",
     /* Both sentences make the trip, so the screen opens on an empty column and
-       fills it — the same machine the leak runs, which is what carries the
+       fills it - the same machine the leak runs, which is what carries the
        reader across the hand-over. Figma draws the half-way state: the first
        sentence settled, the second still waiting. */
     phrases: [
@@ -310,7 +310,7 @@ export const homeHero: HeroContent = {
     ],
     split: ["Your wallet Signs it,", "then a key that burns."],
     /* The run sets the wheel's rate and its phase: at its start every value
-       sits on its own sample — the frame Figma draws — but the columns are
+       sits on its own sample - the frame Figma draws - but the columns are
        already turning through the enter window and keep turning through the
        leave one. */
     run: [0.5779, 0.7024],
@@ -327,7 +327,7 @@ export const homeHero: HeroContent = {
  * viewport so `framingRadius` always fits.
  */
 /* ─────────────────────────────────────────────────────────────────────────
-   LOOK — the knobs to reach for first.
+   LOOK - the knobs to reach for first.
 
    **Colour lives in `src/app/globals.css`**, under "Dandelion palette": the
    backdrop (`--scene-backdrop`), the pappus and its blue rim (`--scene-fluff`,
@@ -342,7 +342,7 @@ export const homeHeroLook = {
   /* The halo. `strength` is how much of it, `radius` how far it spreads,
      `threshold` how bright a particle must be to earn one. */
   /* The threshold has to sit **below** what the scene's particles actually reach,
-     or `strength` has nothing to act on and the knob feels dead — which is how
+     or `strength` has nothing to act on and the knob feels dead - which is how
      0.5 felt against a head whose particles sit around 0.3–1.5. */
   bloom: { strength: 0.75, radius: 0.7, threshold: 0.14 },
   /* The halo is computed at this height whatever the viewport is, so it scales
@@ -369,19 +369,19 @@ export const homeHeroLook = {
   glowStagger: 0.65,
   glowReach: 0.4,
   /* Motes adrift around the head. `pollenClose` is how tightly the cloud hugs
-     the bud before the plant has grown — it rides the head up the stem. */
+     the bud before the plant has grown - it rides the head up the stem. */
   pollenParticles: 1_300,
   pollenDrift: 0.09,
   pollenSpin: 0.12,
   pollenClose: 0.3,
   /* The head loosening on the way in: how far its particles drift, and how much
-     light that costs. Small on purpose — this is not the scatter. */
+     light that costs. Small on purpose - this is not the scatter. */
   thinDrift: 0.16,
   thinFade: 0.45,
 } as const;
 
 /**
- * The gradient behind the flower — **Kindle**: a fire front creeping across a
+ * The gradient behind the flower - **Kindle**: a fire front creeping across a
  * field, char behind it, an ember line, licks above.
  *
  * Colours are **not** here: they are design tokens (`--scene-field-*`), read at
@@ -395,7 +395,7 @@ export const homeHeroBackdrop: BackdropConfig = {
   /* How fast the licks climb off the ember line. */
   rise: 0.3,
   /* The fuel level the front sits at, and how thick the ember line is. A
-     threshold that ramps would have to wrap, and a wrap in a fire is a seam —
+     threshold that ramps would have to wrap, and a wrap in a fire is a seam -
      so the fuel scrolls past this instead. */
   threshold: 0.63,
   ember: 0.15,
@@ -447,18 +447,18 @@ export const homeHeroScene: DandelionSceneConfig = {
   /* Absolute count: sparse, individually countable things must not thin with
      the tier, or a phone shows a different composition. */
   dustParticles: 3_400,
-  /* The lattice the camera flies through — see the journey below. */
+  /* The lattice the camera flies through - see the journey below. */
   patternShare: 0.17,
   patternRadius: 0.46,
   /* The core the camera flies at. */
   glowParticles: 26_000,
   glowRadius: 0.16,
   glowGain: 3.2,
-  /* The flower that opens once the core has gone — see the reference in the
+  /* The flower that opens once the core has gone - see the reference in the
      scene note. Its geometry is local to the camera's plane. */
   flower: {
     share: 0.36,
-    /* One spiral of petals at the golden angle — see the scene note. */
+    /* One spiral of petals at the golden angle - see the scene note. */
     petals: 26,
     length: 1.05,
     width: 0.26,
@@ -467,7 +467,7 @@ export const homeHeroScene: DandelionSceneConfig = {
     innerScale: 0.26,
     /* Small on purpose: the petals converge on the heart of the flower, where
        the stem arrives. A wide attachment ring leaves a hole there, and it also
-       makes the closed bud squat — the bud's width is the attachment radius and
+       makes the closed bud squat - the bud's width is the attachment radius and
        the petal's half-width in quadrature. */
     attachOuter: 0.1,
     attachInner: 0.02,
@@ -495,7 +495,7 @@ export const homeHeroScene: DandelionSceneConfig = {
     budTilt: 1.16,
     /* The whole flower's turn in its own face plane. */
     roll: 0.2,
-    /* How far a petal's section rolls about its own spine — one sign for every
+    /* How far a petal's section rolls about its own spine - one sign for every
        petal, or each one's margin turns into its neighbour's and they cross. */
     petalRoll: 0.22,
     grain: 0.72,
@@ -516,11 +516,11 @@ export const homeHeroScene: DandelionSceneConfig = {
     stagger: 0.45,
     breakPoint: 0.38,
     /* The heart gives way first and the stem follows it down, so the plant
-       comes apart from the top. The heart does not fly with the petals — it is
+       comes apart from the top. The heart does not fly with the petals - it is
        the socket they sat in. */
     heartBreak: 0.06,
     flyDistance: 2.1,
-    /* A slow flutter about the petal's own short axis — under half a turn over
+    /* A slow flutter about the petal's own short axis - under half a turn over
        the whole flight. It was most of a turn, about a random axis, on top of
        the swirl and the flower's own spin. */
     tumble: 0.8,
@@ -545,7 +545,7 @@ export const homeHeroScene: DandelionSceneConfig = {
     depthBack: 0.42,
     depthFront: 1.55,
   },
-  /* The iris that gathers out of the dark once the flower has gone — the last
+  /* The iris that gathers out of the dark once the flower has gone - the last
      figure of the scroll. Its radii are in its own units, where the fibres
      reach 1. */
   iris: {
@@ -598,17 +598,17 @@ export const homeHeroScene: DandelionSceneConfig = {
     onset: 1.1,
   },
 
-  /* The head turns on its stem for ever — the whole of it, rings and core
+  /* The head turns on its stem for ever - the whole of it, rings and core
      included, and the pollen with it. */
   spinSpeed: 0.16,
   timeScale: 0.45,
   /* The plant grows in on load: the stem rises carrying a shut bud, the bud
      holds, and opens (`growthStemShare`, `growthOpenAt`).
-     Long enough that the opening lands after the keyhole has opened on it —
+     Long enough that the opening lands after the keyhole has opened on it -
      at 2.8 s the keyhole opened at 73 % of the growth and was gone at 90 %. */
   growthDuration: 3.8,
   /* The stem brings a shut bud up into the frame over the first 80 % of the
-     growth, and the bud opens from 30 % to the end — overlapping, so it reads
+     growth, and the bud opens from 30 % to the end - overlapping, so it reads
      as a bud growing open rather than rise, pause, open (which the first cut
      at 60 % / 45 % did, and was reported as stepped). (It used to be
      stem and head together across the whole of it, and the bud was never
@@ -618,22 +618,22 @@ export const homeHeroScene: DandelionSceneConfig = {
   budScale: 0.18,
   growthOpenAt: 0.3,
   /* A shut bud is the same particles in a fraction of the space, so it keeps
-     less of its light — but enough to be seen: at 0.035 it was invisible, and
+     less of its light - but enough to be seen: at 0.035 it was invisible, and
      the growth read as a flower appearing rather than a bud opening. */
   budAlpha: 0.2,
   /* The scroll: the camera orbits the flower through a half turn, dives through
      the head and out the far side, the frame fades to black, a flower opens and
      comes apart in a vortex, and an iris gathers in the dark. The stage is six
-     viewports tall — see views/home/hero.tsx. */
-  /* The readings that leave with the petals — Figma "РАЗЛЁТ 25/50/75/100 %"
+     viewports tall - see views/home/hero.tsx. */
+  /* The readings that leave with the petals - Figma "РАЗЛЁТ 25/50/75/100 %"
      (4369:743, 4369:840, 4369:937, 4354:6698). Every number is read off those
      four frames: the middle of the card's box, the card's own width there, how
      far it is turned, how far out of focus, and how much ink it is given. The
-     height is what is left of the box once the turn is taken out of it — the
+     height is what is left of the box once the turn is taken out of it - the
      design re-sets a card between frames rather than scaling it, so its
      proportions are its own at each one. `type` is its setting at the last
      frame, which is the one it is drawn at. The scene flies it between those
-     readings through space — see src/lib/scene/dandelion/fly-cards.ts. */
+     readings through space - see src/lib/scene/dandelion/fly-cards.ts. */
   cards: {
     frame: { width: 1440, height: 800 },
     specs: [
@@ -1448,7 +1448,7 @@ export const homeHeroScene: DandelionSceneConfig = {
     ],
   },
   journey: {
-    /* Half a turn, over the **orbit** leg only — the dive that follows goes
+    /* Half a turn, over the **orbit** leg only - the dive that follows goes
        straight, which is what makes it read as a dive. */
     turnDegrees: 180,
     travelStart: 0.0173,
@@ -1476,7 +1476,7 @@ export const homeHeroScene: DandelionSceneConfig = {
     darkenStart: 0.0208,
     darkenEnd: 0.1903,
     /* The plant is off-centre in the opening composition and centred by the
-       time the zoom starts — the camera has to fly into the middle of the frame. */
+       time the zoom starts - the camera has to fly into the middle of the frame. */
     centreStart: 0.0277,
     centreEnd: 0.1176,
     /* The rings arrive with the zoom, not from across the frame… */
@@ -1500,13 +1500,13 @@ export const homeHeroScene: DandelionSceneConfig = {
     patternScatterStart: 0.4256,
     patternScatterEnd: 0.5917,
     scatterDistance: 9,
-    /* The flower starts from the dark the dandelion leaves — the stem screen's
-       last third, not after it — and finishes opening exactly where it did,
+    /* The flower starts from the dark the dandelion leaves - the stem screen's
+       last third, not after it - and finishes opening exactly where it did,
        as the ETH screen hands over. Starting earlier on the same end is a
        longer, slower growth, not a later bloom. */
     bloomStart: 0.44,
     bloomEnd: 0.7024,
-    /* The flower keeps turning, then comes apart into the dark — whole petals
+    /* The flower keeps turning, then comes apart into the dark - whole petals
        first, loose particles after. */
     /* The ending gets nearly a third of the stage. The petals have a spiral to
        describe and then a break to play out, and both were being rushed. */
@@ -1521,7 +1521,7 @@ export const homeHeroScene: DandelionSceneConfig = {
   },
   ...homeHeroLook,
   fov: 40,
-  /* The pointer tilt: radians at the edge of the viewport. Small — it is a
+  /* The pointer tilt: radians at the edge of the viewport. Small - it is a
      breath of parallax, not a camera control. */
   pointerTilt: { yaw: 0.055, pitch: 0.04, roll: 0.022 },
   cameraDistance: 5.4,

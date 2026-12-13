@@ -2,7 +2,7 @@ import type { DocGroup, DocPage } from "./types";
 
 /**
  * Qora documentation. Every technical value on these pages (constants, domain
- * tags, encodings) matches `packages/sdk` — change one, change the other.
+ * tags, encodings) matches `packages/sdk` - change one, change the other.
  */
 
 const overview: DocPage = {
@@ -430,12 +430,12 @@ const usingTheApp: DocPage = {
     {
       type: "list",
       items: [
-        "USDT — [0x55d398326f99059fF775485246999027B3197955](https://bscscan.com/token/0x55d398326f99059fF775485246999027B3197955)",
-        "USDC — [0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d](https://bscscan.com/token/0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d)",
-        "FDUSD — [0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409](https://bscscan.com/token/0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409)",
-        "WBNB — [0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c](https://bscscan.com/token/0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c)",
-        "BTCB — [0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c](https://bscscan.com/token/0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c)",
-        "ETH — [0x2170Ed0880ac9A755fd29B2688956BD959F933F8](https://bscscan.com/token/0x2170Ed0880ac9A755fd29B2688956BD959F933F8)",
+        "USDT - [0x55d398326f99059fF775485246999027B3197955](https://bscscan.com/token/0x55d398326f99059fF775485246999027B3197955)",
+        "USDC - [0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d](https://bscscan.com/token/0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d)",
+        "FDUSD - [0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409](https://bscscan.com/token/0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409)",
+        "WBNB - [0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c](https://bscscan.com/token/0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c)",
+        "BTCB - [0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c](https://bscscan.com/token/0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c)",
+        "ETH - [0x2170Ed0880ac9A755fd29B2688956BD959F933F8](https://bscscan.com/token/0x2170Ed0880ac9A755fd29B2688956BD959F933F8)",
       ],
     },
     { type: "h2", id: "keys", text: "Watching your keys" },
@@ -546,8 +546,8 @@ const status: DocPage = {
         ["SDK (TypeScript)", "Draft, unaudited", "Dec 2026"],
         ["Contracts", "Mainnet and testnet live, E2E passed, not audited", "Dec 2026"],
         ["Desktop app (Tauri)", "Preview 0.1.0 for Windows, not audited", "Dec 2026"],
-        ["Independent audit", "Not started", "—"],
-        ["$QORA token", "Not launched", "—"],
+        ["Independent audit", "Not started", "-"],
+        ["$QORA token", "Not launched", "-"],
       ],
     },
     { type: "h2", id: "channels", text: "Official channels" },

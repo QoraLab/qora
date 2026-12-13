@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * The preloader — Figma 4264:3434 (start), 4264:3446 (mid), 4264:3458 (end).
+ * The preloader - Figma 4264:3434 (start), 4264:3446 (mid), 4264:3458 (end).
  *
  * A small keyhole is cut out of a night field, and it holds that size for the
  * whole of the load. **The bar under it is what moves while the page is
- * arriving**; when the bar is full, the keyhole opens — once, evenly, straight
- * out past the corners of the screen — and the bar and the sentence go with it.
+ * arriving**; when the bar is full, the keyhole opens - once, evenly, straight
+ * out past the corners of the screen - and the bar and the sentence go with it.
  *
  * **What is behind it is the page, from the first frame.** The hole is a hole:
  * the hero is drawing there the whole time and the night simply stops covering
@@ -14,7 +14,7 @@
  * another, which is why there is no seam between the two screens anywhere.
  *
  * The percentage is a real measure and never a timed animation: it is whatever
- * `boot-progress` says has arrived — the fonts, the scene, the page — eased by
+ * `boot-progress` says has arrived - the fonts, the scene, the page - eased by
  * a spring so a step that lands at once still reads as travel rather than as a
  * jump. The opening is the same number: nothing here animates on its own.
  */
@@ -37,7 +37,7 @@ export type PreloaderProps = PreloaderContent;
 
 /**
  * The opening, as a share of the shape's drawn size: a point of light at 0, and
- * well past its own size once everything has arrived — by a hundred per cent
+ * well past its own size once everything has arrived - by a hundred per cent
  * the keyhole is most of the height of the screen and there is plenty of page
  * to see through it. What is left after that is the exit, which carries it on
  * out to `cover`.
@@ -45,7 +45,7 @@ export type PreloaderProps = PreloaderContent;
 /**
  * The keyhole's size while the page loads, as a share of the shape's drawn
  * size. It does not move: **the bar is the thing that is loading**, and a shape
- * tied to a real measure cannot be even — the boot lands in four lumps, so it
+ * tied to a real measure cannot be even - the boot lands in four lumps, so it
  * shot forward, hung in the middle waiting for the rest, and crawled to the
  * end. One even move, after the wait, is what an opening wants to be.
  */
@@ -71,17 +71,17 @@ const PATIENCE = 9000;
  * What arrives, arrives in three pieces, and three pieces is three jumps: a
  * number that stands still and then leaps reads as broken however well it is
  * sprung. So between one arrival and the next the target creeps on across the
- * gap — `REACH` of it at most, and asymptotically, so it slows as it goes and
+ * gap - `REACH` of it at most, and asymptotically, so it slows as it goes and
  * never reaches the next mark on its own. It is a pace, not a claim.
  */
 const TRICKLE = 900;
 const REACH = 0.45;
-/** The drift only needs to move the goal, not draw it — 30 a second is ample. */
+/** The drift only needs to move the goal, not draw it - 30 a second is ample. */
 const DRIFT_FRAME = 1000 / 30;
 
 /**
- * Every spring here is overdamped on purpose — friction well past the `2√k`
- * that critical damping asks for — so none of them can pass their goal and
+ * Every spring here is overdamped on purpose - friction well past the `2√k`
+ * that critical damping asks for - so none of them can pass their goal and
  * come back. A counter that overshoots reads a hundred and one; a curtain that
  * overshoots fades out and then ghosts back in on the page behind it.
  */
@@ -98,7 +98,7 @@ const ARRIVING = { tension: 130, friction: 30 };
  * three times:
  *
  * - *Linear* reads as a slow start and a run away at the end, because a shape
- *   opening toward the viewer is not read at the rate its scale changes — the
+ *   opening toward the viewer is not read at the rate its scale changes - the
  *   same step of scale sweeps a little more of the screen each time.
  * - *Ease-out cubic* takes that out, but it is at full speed in its first
  *   frame, and a move that starts at full speed has no beginning.
@@ -111,7 +111,7 @@ const OPENING = { duration: OPEN, easing: easings.easeInOutSine };
  * The field is cleared before it is lifted, and that is two moves rather than
  * one: the keyhole, the sentence and the bar go first, leaving plain night, and
  * only then does the night itself go. Nothing of the preloader is ever on the
- * screen at the same time as the page — two sets of type dissolving through
+ * screen at the same time as the page - two sets of type dissolving through
  * each other is not a hand-over, it is a smear.
  */
 const CLEARING = { tension: 150, friction: 32 };
@@ -119,8 +119,8 @@ const CLEARING = { tension: 150, friction: 32 };
 /**
  * The keyhole's own silhouette, traced off the design row by row: a circle of
  * 50 running down to the neck at 92, a neck held at 55 wide, and a skirt
- * flaring straight out to 80 at the foot. It is drawn twice — once as the
- * light, once as the hole that light turns into — so it is written once.
+ * flaring straight out to 80 at the foot. It is drawn twice - once as the
+ * light, once as the hole that light turns into - so it is written once.
  */
 const KEYHOLE =
   "M77 92.6A50 50 0 1 0 23 92.6c-.7 4.4-1 7.4-.8 11.4L10 152c-.6 5 3 9 8 9h64c5 0 8.6-4 8-9l-12.2-48c.2-4-.1-7-.8-11.4Z";
@@ -128,8 +128,8 @@ const KEYHOLE =
 /**
  * Where the shape sits, in its own 100 x 161 box: the middle of the circle
  * across, and the point the CSS transform pivots about down the box. Both are
- * read straight off the rules on the element below — `left-1/2`, `top-[47.6%]`
- * and `translate(-50%, -31.06%)` — so the hole can be placed in SVG user
+ * read straight off the rules on the element below - `left-1/2`, `top-[47.6%]`
+ * and `translate(-50%, -31.06%)` - so the hole can be placed in SVG user
  * units at exactly the same place as the light.
  */
 const PIVOT_X = 50;
@@ -139,13 +139,13 @@ const ANCHOR_Y = 0.476;
 const ANCHOR_DROP = 0.305;
 /**
  * How far the circle's middle climbs per unit of scale, as a share of the
- * shape's width — the pivot sits below it, so growing lifts it.
+ * shape's width - the pivot sits below it, so growing lifts it.
  */
 const CIRCLE_RISE = 0.305;
-/** Slack on the scale that clears the screen — a hair, not a safety net. */
+/** Slack on the scale that clears the screen - a hair, not a safety net. */
 const CLEARANCE = 1.06;
 /**
- * How soft the cut edge is, in the shape's own units — so it is the same
+ * How soft the cut edge is, in the shape's own units - so it is the same
  * softness relative to the opening at every size, rather than a hairline once
  * the hole is wide.
  *
@@ -159,11 +159,11 @@ const EDGE = 9;
 
 /**
  * **The soft edge is blurred once, not every frame.** It used to be an SVG
- * `feGaussianBlur` inside the mask, in the shape's own units — so as the hole
+ * `feGaussianBlur` inside the mask, in the shape's own units - so as the hole
  * scaled out to `cover` the blur radius grew with it, and WebKit re-rasterised
  * a full-screen mask through a Gaussian hundreds of device pixels wide on
  * every frame of the opening. Measured in WebKit at 402×874 @3x: 5 fps across
- * the hand-off, frames up to 530 ms — the whole of the "lag after the loader".
+ * the hand-off, frames up to 530 ms - the whole of the "lag after the loader".
  *
  * Now the blurred silhouette is drawn once into a small bitmap (the stamp) and
  * the night is a 2D canvas that fills itself and punches that stamp out,
@@ -173,20 +173,20 @@ const EDGE = 9;
  * through the same hand-off.
  *
  * `STAMP_RES` is pixels per shape unit. The stamp is a Gaussian, so bilinear
- * upscaling of it is still a Gaussian — resolution only has to hold the small
+ * upscaling of it is still a Gaussian - resolution only has to hold the small
  * keyhole's silhouette, where it is drawn near 1:1.
  */
 const STAMP_RES = 4;
 /** Room around the silhouette for the blur's tail: three sigma. */
 const STAMP_MARGIN = EDGE * 3;
-/** Past this the field is flat black at any softness — no finer buffer helps. */
+/** Past this the field is flat black at any softness - no finer buffer helps. */
 const FIELD_DPR = 2;
 
 /**
  * The keyhole, blurred by `EDGE`, as an alpha bitmap. The blur is a canvas
  * shadow rather than `ctx.filter`, which older Safari does not have: the shape
- * is drawn far off the bitmap and only its shadow — `shadowBlur` is twice the
- * sigma — is offset back onto it.
+ * is drawn far off the bitmap and only its shadow - `shadowBlur` is twice the
+ * sigma - is offset back onto it.
  */
 const buildStamp = (): HTMLCanvasElement => {
   const stamp = document.createElement("canvas");
@@ -295,7 +295,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
   }));
 
   /* **The keyhole waits for something to show through it.** Cut before the
-     gradient behind has painted, it is a black shape on black — and one that
+     gradient behind has painted, it is a black shape on black - and one that
      appears the instant the gradient arrives is a shape popping into being.
      So it is not there at all until the backdrop says it has drawn, and then
      it fades in. */
@@ -335,7 +335,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
    * Leaving is two moves and they are taken in turn: 0 while the field is
    * held, 1 while what it carries is cleared off it, 2 while the field itself
    * lifts. The second move is started from an effect rather than from the
-   * first's `onRest` — a spring started inside another's rest callback runs,
+   * first's `onRest` - a spring started inside another's rest callback runs,
    * but its own rest is never announced, and the page behind would wait for a
    * signal that had already been swallowed.
    */
@@ -388,7 +388,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
       arrived.current = progress;
       /* Re-based rather than restarted. The creep is measured from the mark it
          is crossing, so a new mark would put it back at the beginning of a gap
-         it has already walked — and the counter would stand still until the
+         it has already walked - and the counter would stand still until the
          creep caught up with itself. Instead the clock is moved so the drift
          reads exactly where it already is, and simply carries on. */
       const room = (1 - progress) * REACH;
@@ -402,9 +402,9 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
       done.current = true;
       window.clearTimeout(rescue);
       /* Everything has arrived, but the counter has not: it is a spring, and it
-         is still on its way to a hundred. It goes straight there — a number
+         is still on its way to a hundred. It goes straight there - a number
          that stops halfway while the page is already behind the hole is the one
-         thing a preloader must not do — and the field goes when the number the
+         thing a preloader must not do - and the field goes when the number the
          visitor is watching has arrived *and* the shape has finished growing. */
       api.start({
         shut: 1,
@@ -420,7 +420,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
     });
 
     /* The drift. It only moves the goal; the spring is what draws it, and the
-       goal never steps back — a new arrival resets the creep, and without this
+       goal never steps back - a new arrival resets the creep, and without this
        the counter would fall back to the mark it had just passed. */
     const untick = subscribeToTicker(
       (time) => {
@@ -487,7 +487,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
   }, [frame]);
 
   /**
-   * **The night is drawn, not masked** — see `STAMP_RES`. One fill of the
+   * **The night is drawn, not masked** - see `STAMP_RES`. One fill of the
    * field, then the blurred keyhole punched out of it at the opening's scale,
    * placed at the same point the CSS puts the light: the middle of the screen
    * across, and the element's top plus the pivot's drop down. It redraws only
@@ -547,7 +547,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
 
     draw();
     /* The element's own background is the night until the canvas has drawn
-       it — the server's paint and the first frame before hydration. Once it
+       it - the server's paint and the first frame before hydration. Once it
        has, the background has to go, or it shows through the hole. */
     canvas.style.background = "transparent";
     return subscribeToTicker(draw, () => 0);
@@ -563,7 +563,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
         pointerEvents: opened.to((value) => (value > 0.001 ? "none" : "auto")),
       }}
       // It is a curtain, not a document: what is behind it is not ready to be
-      // read. The counter is not announced per cent by per cent — that is a
+      // read. The counter is not announced per cent by per cent - that is a
       // number changing sixty times a second, and no one needs it read out.
       role="status"
       aria-label={status}
@@ -572,7 +572,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
           keyhole punched out of it, so the hole is a hole: what shows through
           is whatever the page has drawn there, at full strength, with nothing
           cross-fading over it. Its CSS background and text colour are the same
-          token — the background covers the page until the first draw, the
+          token - the background covers the page until the first draw, the
           colour is what the draw reads. */}
       <canvas
         ref={fieldRef}
@@ -597,7 +597,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
                 className="bg-seed block rounded-full"
                 style={{ width: `${size}px`, height: `${size}px` }}
               />
-              {/* The thread a seed falls on — the design draws it under the
+              {/* The thread a seed falls on - the design draws it under the
                 brightest of them, fading out as it goes. */}
               {tail ? (
                 <span
@@ -616,7 +616,7 @@ export const Preloader = ({ lines, mark, note, status }: PreloaderProps) => {
 
         {/* The sentence is what the visitor reads while they wait, so it is
           written to them rather than posted: word by word, line after line,
-          and the last line — the one that answers the first two — lands after
+          and the last line - the one that answers the first two - lands after
           a breath of its own. */}
         <p className="font-display text-lead leading-lead tracking-lead text-foreground-lead max-tablet:px-6 max-phone:px-5 short:top-8 absolute top-20 right-0 left-0 text-center uppercase">
           {lines.map((line, index) => (

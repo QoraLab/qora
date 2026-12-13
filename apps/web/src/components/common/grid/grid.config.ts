@@ -4,7 +4,7 @@
  *
  * The grid keeps a rem-based design proportional across viewports by scaling
  * the root (`<html>`) font-size. Each breakpoint maps a viewport `maxWidth` to
- * the design `baseWidth` it was laid out at — at `baseWidth` the root
+ * the design `baseWidth` it was laid out at - at `baseWidth` the root
  * font-size equals `FONT_BASE` and rem values match the design 1:1.
  *
  * - Scaling DOWN (viewport at or below `GRID_BASE_WIDTH`) is driven by the
@@ -13,7 +13,7 @@
  *   `AdaptiveGrid` component / `useAdaptiveGrid` hook.
  *
  * Changing these values means updating the `html` media queries in
- * `globals.css` to match — the formula is:
+ * `globals.css` to match - the formula is:
  *   font-size: FONT_BASE * 100 / baseWidth  (vw)
  */
 
@@ -36,7 +36,7 @@ export interface GridBreakpoint {
  *
  * The thresholds below are the handovers between the drawn frames, taken at
  * the geometric middle of each pair so neither side is asked to stretch more
- * than the other — 1214, 887, and 600 for the 768↔390 gap, biased toward the
+ * than the other - 1214, 887, and 600 for the 768↔390 gap, biased toward the
  * phone. Every drawn width lands inside its own range and renders at exactly
  * `FONT_BASE`, which is the point: the four frames do not move.
  */
@@ -49,7 +49,7 @@ export const GRID_BREAKPOINTS: readonly GridBreakpoint[] = [
 ];
 
 /**
- * The width the scale-up is measured from — the design width of the widest
+ * The width the scale-up is measured from - the design width of the widest
  * range, not its upper bound. Above it `AdaptiveGrid` carries the root
  * font-size on from where the `vw` rule in `globals.css` leaves it, so the two
  * meet at the same value instead of stepping.
