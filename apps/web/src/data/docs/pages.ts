@@ -297,17 +297,17 @@ const contracts: DocPage = {
       type: "table",
       head: ["Network", "Chain ID", "Factory", "Status"],
       rows: [
-        ["BNB Smart Chain", "56", "—", "Not deployed"],
+        ["BNB Smart Chain", "56", "0x7095cd9a5472596399194EE01e9F46c99E4C9e21", "Deployed, verified"],
         ["BNB Smart Chain testnet", "97", "0x31bB445e596605f2D65c4F7B4395967a2f1C9579", "Deployed, verified"],
       ],
     },
     {
       type: "p",
-      text: "The vault implementation is `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`. Test tokens have no value: `tUSDT` `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`, `tUSDC` `0xEF475adff8B61c3E367172779717F1b1c4518AE1`, fee token `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`.",
+      text: "Mainnet vault implementation `0x7169D0E1a98b5406755ac409e45d6460E14eddA9`; testnet implementation `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`. Test tokens have no value: `tUSDT` `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`, `tUSDC` `0xEF475adff8B61c3E367172779717F1b1c4518AE1`, fee token `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`.",
     },
     {
       type: "p",
-      text: "The contracts are implemented in `contracts/` and covered by Foundry tests that read the same vectors as the SDK. They have not been audited or deployed. Addresses will be published here and verified on [BscScan](https://bscscan.com). Only trust addresses listed on this page.",
+      text: "Mainnet source is verified on [Sourcify](https://sourcify.dev/#/lookup/0x7095cd9a5472596399194EE01e9F46c99E4C9e21/56); BscScan source verification is pending. The contracts are implemented in `contracts/` and covered by Foundry tests that read the same vectors as the SDK. They have not been audited. Only trust addresses listed on this page.",
     },
     { type: "h2", id: "interface", text: "Vault interface (draft)" },
     {
@@ -534,7 +534,7 @@ const token: DocPage = {
 const status: DocPage = {
   slug: "status",
   title: "Status",
-  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are deployed on BSC testnet and the on-chain flow passed, but they are not audited and mainnet is not deployed.",
+  lead: "Qora is in development: the website, documentation, app, SDK and contracts are built; contracts are live on BSC mainnet and testnet and the on-chain flow passed, but they are not audited.",
   blocks: [
     { type: "h2", id: "components", text: "Components" },
     {
@@ -542,10 +542,10 @@ const status: DocPage = {
       head: ["Component", "State", "Updated"],
       rows: [
         ["Website and documentation", "Live", "Dec 2026"],
-        ["App (web)", "Testnet live, demo fallback", "Dec 2026"],
+        ["App (web)", "Mainnet and testnet live, demo fallback", "Dec 2026"],
         ["SDK (TypeScript)", "Draft, unaudited", "Dec 2026"],
-        ["Contracts", "Testnet live, E2E passed, not audited", "Dec 2026"],
-        ["Desktop app (Tauri)", "Planned", "—"],
+        ["Contracts", "Mainnet and testnet live, E2E passed, not audited", "Dec 2026"],
+        ["Desktop app (Tauri)", "In development", "—"],
         ["Independent audit", "Not started", "—"],
         ["$QORA token", "Not launched", "—"],
       ],
