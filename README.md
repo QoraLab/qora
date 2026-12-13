@@ -189,6 +189,7 @@ The web app and the Windows desktop app were then driven end to end with real US
 | Repository | What it is |
 | --- | --- |
 | [qora](https://github.com/QoraLab/qora) | Monorepo: contracts, SDK, web app, website, desktop app |
+| [contracts](https://github.com/QoraLab/contracts) | Standalone contracts, tests, ABIs and deployment records |
 | [whitepaper](https://github.com/QoraLab/whitepaper) | Protocol and product whitepaper, Markdown and PDF |
 | [QoraLab](https://github.com/QoraLab/QoraLab) | This profile and the public index |
 
