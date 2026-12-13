@@ -1,4 +1,4 @@
-import { createConfig, http, type CreateConnectorFn } from "wagmi";
+import { createConfig, fallback, http, type CreateConnectorFn } from "wagmi";
 import { bsc, bscTestnet } from "wagmi/chains";
 import { injected, walletConnect } from "wagmi/connectors";
 
@@ -28,8 +28,16 @@ if (WALLETCONNECT_ID) {
 export const PRIVY_APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID || "";
 
 export const transports = {
-  [bscTestnet.id]: http(process.env.NEXT_PUBLIC_RPC_97 || undefined),
-  [bsc.id]: http(process.env.NEXT_PUBLIC_RPC_56 || undefined),
+  [bscTestnet.id]: fallback([
+    ...(process.env.NEXT_PUBLIC_RPC_97 ? [http(process.env.NEXT_PUBLIC_RPC_97)] : []),
+    http("https://data-seed-prebsc-1-s1.bnbchain.org:8545"),
+    http("https://bsc-testnet-rpc.publicnode.com"),
+  ]),
+  [bsc.id]: fallback([
+    ...(process.env.NEXT_PUBLIC_RPC_56 ? [http(process.env.NEXT_PUBLIC_RPC_56)] : []),
+    http("https://bsc-dataseed.bnbchain.org"),
+    http("https://bsc-rpc.publicnode.com"),
+  ]),
 };
 
 /** Wallet-only config: injected wallets and WalletConnect, no auth provider. */
