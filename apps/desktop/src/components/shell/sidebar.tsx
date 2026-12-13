@@ -2,7 +2,6 @@ import { Activity, ArrowUpRight, KeyRound, LayoutGrid, MonitorSmartphone, PanelL
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { VAULT } from "@/data/mock";
 import { cn, EASE, short } from "@/lib/util";
 import { useApp, type View } from "@/store/app";
 
@@ -124,7 +123,7 @@ export const Sidebar = () => {
           </span>
         </span>
         <Fade show={!collapsed} className="min-w-0 flex-1">
-          <span className="text-ink block truncate font-mono text-[0.8125rem]">{short(VAULT.address)}</span>
+          <span className="text-ink block truncate font-mono text-[0.8125rem]">{short(state.vault)}</span>
           <span className="text-ink-quiet block truncate text-[0.6875rem]">Keystore sealed on this device</span>
         </Fade>
       </div>

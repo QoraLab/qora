@@ -5,6 +5,7 @@
 import {
   Action,
   actionDigestHex,
+  buildTree,
   fromHex,
   qoraVaultAbi,
   rekeyExtra,
@@ -90,7 +91,6 @@ export const setRecovery = async (session: Session, vault: Address, recovery: Ad
 
 /** Re-keys to the next generation and returns the new session. */
 export const rekey = async (session: Session, vault: Address, leaf: number): Promise<Session> => {
-  const { buildTree } = await import("@qora/sdk");
   const nextGeneration = session.generation + 1;
   const nextOps = buildTree(session.master, nextGeneration);
   const nextVouchers = buildTree(session.master, voucherGeneration(nextGeneration));

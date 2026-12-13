@@ -2,7 +2,6 @@ import { Lock, Minus, Search, Square, Wifi, WifiOff, X } from "lucide-react";
 import { motion } from "motion/react";
 
 import { Kbd } from "@/components/ui/primitives";
-import { VAULT } from "@/data/mock";
 import { modKey, platform, windowControls } from "@/lib/tauri";
 import { cn } from "@/lib/util";
 import { useApp } from "@/store/app";
@@ -54,7 +53,7 @@ export const TitleBar = () => {
           className="hover:bg-surface-hover mr-1 flex h-7 items-center gap-2 rounded-full px-2.5 transition-colors"
         >
           {offline ? <WifiOff className="text-warn size-3.5" /> : <Wifi className="text-accent size-3.5" />}
-          <span className="font-display text-ink-muted text-[0.625rem] tracking-[0.12em] uppercase">{offline ? "Offline" : VAULT.network}</span>
+          <span className="font-display text-ink-muted text-[0.625rem] tracking-[0.12em] uppercase">{offline ? "Offline" : "BNB Chain"}</span>
           {!offline && (
             <span className="relative flex size-1.5">
               <motion.span className="bg-accent absolute inset-0 rounded-full" animate={{ scale: [1, 2.2], opacity: [0.6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} />

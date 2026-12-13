@@ -8,18 +8,17 @@ import { Sparkline } from "@/components/ui/charts";
 import { Modal } from "@/components/ui/modal";
 import { PageHeader, Private } from "@/components/ui/page-header";
 import { Badge, Button, Panel, Segmented, TokenMark } from "@/components/ui/primitives";
-import { VAULT } from "@/data/mock";
 import { cn, EASE, num, usd } from "@/lib/util";
 import { totalUsd, useApp } from "@/store/app";
 
 type Sort = "value" | "change" | "name";
 
 export const Assets = () => {
-  const { assets, settings, go } = useApp();
+  const { assets, settings, go, live, vault } = useApp();
   const [sort, setSort] = useState<Sort>("value");
   const [q, setQ] = useState("");
   const [deposit, setDeposit] = useState<string | null>(null);
-  const total = totalUsd(assets);
+  const total = totalUsd(assets) || 1;
 
   const rows = useMemo(() => {
     const f = assets.filter((a) => `${a.symbol} ${a.name}`.toLowerCase().includes(q.toLowerCase()));
@@ -43,9 +42,9 @@ export const Assets = () => {
           <thead>
             <tr className="font-display text-ink-quiet border-line border-b text-[0.625rem] tracking-[0.14em] uppercase">
               <th className="pb-3 font-normal">Token</th>
-              <th className="pb-3 text-right font-normal">Price</th>
-              <th className="pb-3 text-right font-normal">24h</th>
-              <th className="pb-3 pl-6 font-normal">30 days</th>
+              {!live && <th className="pb-3 text-right font-normal">Price</th>}
+              {!live && <th className="pb-3 text-right font-normal">24h</th>}
+              {!live && <th className="pb-3 pl-6 font-normal">30 days</th>}
               <th className="pb-3 text-right font-normal">In vault</th>
               <th className="pb-3 text-right font-normal">ColdNote budget</th>
               <th className="pb-3 text-right font-normal">Share</th>
@@ -66,24 +65,30 @@ export const Assets = () => {
                       </div>
                     </div>
                   </td>
-                  <td className="text-ink-soft text-right font-mono tabular-nums">{usd(a.price, a.price < 10 ? 4 : 2)}</td>
-                  <td className={cn("text-right font-mono tabular-nums", a.change > 0 ? "text-accent" : a.change < 0 ? "text-danger" : "text-ink-quiet")}>
-                    {a.change > 0 ? "+" : ""}
-                    {a.change.toFixed(2)}%
-                  </td>
-                  <td className="pl-6"><Sparkline values={a.spark} up={a.change >= 0} /></td>
+                  {!live && <td className="text-ink-soft text-right font-mono tabular-nums">{usd(a.price, a.price < 10 ? 4 : 2)}</td>}
+                  {!live && (
+                    <td className={cn("text-right font-mono tabular-nums", a.change > 0 ? "text-accent" : a.change < 0 ? "text-danger" : "text-ink-quiet")}>
+                      {a.change > 0 ? "+" : ""}
+                      {a.change.toFixed(2)}%
+                    </td>
+                  )}
+                  {!live && <td className="pl-6"><Sparkline values={a.spark} up={a.change >= 0} /></td>}
                   <td className="text-right">
                     <p className="text-ink font-mono tabular-nums"><Private hidden={settings.hideBalances}>{num(a.amount)}</Private></p>
-                    <p className="text-ink-quiet font-mono text-[0.75rem] tabular-nums"><Private hidden={settings.hideBalances}>{usd(a.amount * a.price)}</Private></p>
+                    {!live && <p className="text-ink-quiet font-mono text-[0.75rem] tabular-nums"><Private hidden={settings.hideBalances}>{usd(a.amount * a.price)}</Private></p>}
                   </td>
                   <td className="text-ink-muted text-right font-mono tabular-nums">{a.budget ? num(a.budget) : "—"}</td>
                   <td className="w-32 pl-6">
-                    <div className="flex items-center justify-end gap-2">
-                      <div className="bg-line h-1 w-16 overflow-hidden rounded-full">
-                        <motion.div className="bg-accent h-full rounded-full" initial={{ width: 0 }} animate={{ width: `${(value / total) * 100}%` }} transition={{ duration: 0.8, delay: 0.2 + i * 0.05, ease: EASE }} />
+                    {!live ? (
+                      <div className="flex items-center justify-end gap-2">
+                        <div className="bg-line h-1 w-16 overflow-hidden rounded-full">
+                          <motion.div className="bg-accent h-full rounded-full" initial={{ width: 0 }} animate={{ width: `${(value / total) * 100}%` }} transition={{ duration: 0.8, delay: 0.2 + i * 0.05, ease: EASE }} />
+                        </div>
+                        <span className="text-ink-quiet w-10 text-right font-mono text-[0.75rem]">{((value / total) * 100).toFixed(0)}%</span>
                       </div>
-                      <span className="text-ink-quiet w-10 text-right font-mono text-[0.75rem]">{((value / total) * 100).toFixed(0)}%</span>
-                    </div>
+                    ) : (
+                      <span className="text-ink-quiet block text-right font-mono text-[0.75rem]">—</span>
+                    )}
                   </td>
                   <td className="w-[11rem] pl-4 text-right">
                     <span className="inline-flex gap-1.5 opacity-60 transition-opacity group-hover:opacity-100">
@@ -101,11 +106,11 @@ export const Assets = () => {
       <Modal open={deposit !== null} onOpenChange={(v) => !v && setDeposit(null)} title={`Deposit ${deposit ?? ""}`} description="Send BEP-20 tokens to your vault on BNB Chain. Use your owner wallet, so the deposit is credited to you.">
         <div className="flex flex-col items-center">
           <motion.div className="rounded-panel bg-white p-3" initial={{ scale: 0.9, opacity: 0, filter: "blur(6px)" }} animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-            <QRCodeSVG value={VAULT.address} size={176} />
+            <QRCodeSVG value={vault ?? ""} size={176} />
           </motion.div>
-          <p className="text-ink mt-4 font-mono text-[0.8125rem] break-all" data-selectable>{VAULT.address}</p>
+          <p className="text-ink mt-4 font-mono text-[0.8125rem] break-all" data-selectable>{vault}</p>
           <div className="mt-4 flex w-full gap-2">
-            <Button variant="ghost" className="flex-1" onClick={() => { void navigator.clipboard?.writeText(VAULT.address); toast.success("Vault address copied"); }}>
+            <Button variant="ghost" className="flex-1" onClick={() => { void navigator.clipboard?.writeText(vault ?? ""); toast.success("Vault address copied"); }}>
               <Copy className="size-3.5" />Copy address
             </Button>
           </div>

@@ -5,7 +5,6 @@ import { toast } from "sonner";
 
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge, Button, Field, Panel, Segmented, Switch } from "@/components/ui/primitives";
-import { VAULT } from "@/data/mock";
 import { inTauri, modKey, platform } from "@/lib/tauri";
 import { cn, short } from "@/lib/util";
 import { useApp } from "@/store/app";
@@ -23,7 +22,7 @@ const Row = ({ title, detail, children }: { title: string; detail?: string; chil
 type Tab = "security" | "network" | "appearance" | "about";
 
 export const SettingsScreen = () => {
-  const { settings, setSetting } = useApp();
+  const { settings, setSetting, recovery, inactivityDays } = useApp();
   const [tab, setTab] = useState<Tab>("security");
   const [rpc, setRpc] = useState(settings.rpc);
 
@@ -49,8 +48,8 @@ export const SettingsScreen = () => {
               </Row>
             </Panel>
             <Panel title="Backup and recovery">
-              <Row title="Recovery address" detail={`Receives everything after ${VAULT.inactivityDays} days of inactivity. Changing it uses one key.`}>
-                <span className="text-ink font-mono text-[0.875rem]">{short(VAULT.recovery)}</span>
+              <Row title="Recovery address" detail={`Receives everything after ${inactivityDays} days of inactivity. Changing it uses one key.`}>
+                <span className="text-ink font-mono text-[0.875rem]">{short(recovery)}</span>
               </Row>
               <Row title="Verify your 24 words" detail="Type four random words from your paper copy to make sure it still matches.">
                 <Button variant="ghost" size="sm" onClick={() => toast("Backup check", { description: "Preview: the word check opens here." })}>Start check</Button>
@@ -65,7 +64,7 @@ export const SettingsScreen = () => {
         {tab === "network" && (
           <Panel title="BNB Chain">
             <Row title="Network" detail="Testnet until the audited contracts are live on mainnet.">
-              <Badge tone="info" dot>{VAULT.network}</Badge>
+              <Badge tone="info" dot>BNB Chain</Badge>
             </Row>
             <div className="pt-4">
               <Field label="RPC endpoint" value={rpc} onChange={(e) => setRpc(e.target.value)} hint="Use your own node for privacy" />

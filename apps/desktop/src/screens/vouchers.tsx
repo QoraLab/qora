@@ -22,7 +22,7 @@ const B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
 const previewCode = () => "QORA1:" + Array.from({ length: 3866 }, () => B45[Math.floor(Math.random() * B45.length)]).join("");
 
 export const Vouchers = () => {
-  const { assets, vouchers, usedVoucherKeys, offline, setOffline, signVoucher } = useApp();
+  const { assets, vouchers, usedVoucherKeys, offline, setOffline, signVoucher, live } = useApp();
   const funded = assets.filter((a) => a.budget > 0);
   const [symbol, setSymbol] = useState(funded[0]?.symbol ?? assets[0].symbol);
   const [amount, setAmount] = useState("");
@@ -46,6 +46,18 @@ export const Vouchers = () => {
       toast.success("ColdNote signed offline", { description: `${num(value)} ${symbol} · ColdNote key #${usedVoucherKeys}` });
     }, 900);
   };
+
+  if (live)
+    return (
+      <>
+        <PageHeader eyebrow="Offline payments" title="ColdNotes" lead="Quantum-resistant payments signed on this computer, even with the network off." />
+        <Panel title="Signing is not enabled in this desktop build">
+          <p className="text-ink-muted text-[0.875rem] leading-[1.6]">
+            Fund a ColdNote budget and sign vouchers in the web app at <span className="text-accent">qora.sh</span>. The desktop build reads the same vault and verifies every signature locally, but it does not emit claimable ColdNote codes yet.
+          </p>
+        </Panel>
+      </>
+    );
 
   return (
     <>

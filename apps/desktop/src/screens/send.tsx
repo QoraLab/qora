@@ -5,8 +5,7 @@ import { toast } from "sonner";
 
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge, Button, Field, Panel, Segmented, TokenMark } from "@/components/ui/primitives";
-import { VAULT } from "@/data/mock";
-import { cn, EASE, num, short, SPRING, usd } from "@/lib/util";
+import { cn, EASE, num, short, SPRING } from "@/lib/util";
 import { useApp } from "@/store/app";
 
 type Step = 0 | 1 | 2 | 3;
@@ -83,7 +82,7 @@ const SignatureAnatomy = ({ seed, running, onDone }: { seed: string; running: bo
 };
 
 export const Send = () => {
-  const { assets, usedKeys, spend, offline, settings } = useApp();
+  const { assets, usedKeys, spend, offline, settings, account, vault, generation } = useApp();
   const [step, setStep] = useState<Step>(0);
   const [mode, setMode] = useState<"withdraw" | "send">("withdraw");
   const [symbol, setSymbol] = useState(assets[0].symbol);
@@ -92,12 +91,13 @@ export const Send = () => {
   const [pass, setPass] = useState("");
   const [signing, setSigning] = useState(false);
   const [sentKey, setSentKey] = useState<number>();
+  const [submitting, setSubmitting] = useState(false);
 
   const asset = assets.find((a) => a.symbol === symbol)!;
   const value = Number(amount);
   const amountOk = value > 0 && value <= asset.amount;
   const toOk = mode === "withdraw" || /^0x[0-9a-fA-F]{40}$/.test(to.trim());
-  const dest = mode === "withdraw" ? VAULT.owner : to.trim();
+  const dest = mode === "withdraw" ? account ?? "" : to.trim();
 
   const reset = () => {
     setStep(0);
@@ -107,11 +107,18 @@ export const Send = () => {
     setSigning(false);
   };
 
-  const confirm = () => {
-    const key = spend(mode, symbol, value, dest);
-    setSentKey(key);
-    setStep(3);
-    toast.success(mode === "send" ? "Sent" : "Withdrawn", { description: `${num(value)} ${symbol} · key #${key} · preview` });
+  const confirm = async () => {
+    setSubmitting(true);
+    try {
+      const key = await spend(mode, symbol, value, dest);
+      setSentKey(key);
+      setStep(3);
+      toast.success(mode === "send" ? "Sent" : "Withdrawn", { description: `${num(value)} ${symbol} · key #${key}` });
+    } catch (error) {
+      toast.error("Transaction failed", { description: error instanceof Error ? error.message : "The node rejected it" });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -160,7 +167,7 @@ export const Send = () => {
                       </motion.div>
                     ) : (
                       <motion.p key="w" className="text-ink-muted text-[0.875rem]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                        Withdraws to your owner wallet <span className="text-ink font-mono">{short(VAULT.owner)}</span>.
+                        Withdraws to your owner wallet <span className="text-ink font-mono">{short(account)}</span>.
                       </motion.p>
                     )}
                   </AnimatePresence>
@@ -176,12 +183,12 @@ export const Send = () => {
                   </p>
                   <dl className="border-line mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t pt-5 text-[0.8125rem]">
                     {[
-                      ["Value", usd(value * asset.price)],
-                      ["Network", VAULT.network],
-                      ["Vault", short(VAULT.address)],
-                      ["Tree / key", `${0} / #${usedKeys}`],
+                      ["Amount", `${num(value)} ${symbol}`],
+                      ["Network", "BNB Chain"],
+                      ["Vault", short(vault)],
+                      ["Tree / key", `${generation} / #${usedKeys}`],
                       ["Signature", "2,464 bytes"],
-                      ["Network fee", "≈ 0.0004 BNB"],
+                      ["Network fee", "Estimated by the node"],
                     ].map(([k, v]) => (
                       <div key={k}>
                         <dt className="text-ink-quiet">{k}</dt>
@@ -212,8 +219,8 @@ export const Send = () => {
                   </div>
                   <div className="mt-auto flex gap-2 pt-6">
                     <Button variant="ghost" onClick={() => setStep(1)} disabled={signing}><ArrowLeft className="size-4" />Back</Button>
-                    <Button className="flex-1" size="lg" disabled={signing || offline} onClick={confirm}>
-                      <Wallet className="size-4" />{offline ? "Go online to submit" : "Confirm in wallet"}
+                    <Button className="flex-1" size="lg" disabled={signing || submitting || offline} onClick={() => void confirm()}>
+                      <Wallet className="size-4" />{offline ? "Go online to submit" : submitting ? "Submitting" : "Confirm in wallet"}
                     </Button>
                   </div>
                 </div>
@@ -237,9 +244,9 @@ export const Send = () => {
         <Panel className="col-span-5 max-[1100px]:col-span-12" title="What the signature binds">
           <ul className="space-y-3 text-[0.875rem]">
             {[
-              ["Network", "Chain ID 97", true],
-              ["Vault", short(VAULT.address), true],
-              ["Key", `Tree 0 · #${usedKeys}`, true],
+              ["Network", "BNB Chain · 56", true],
+              ["Vault", short(vault), true],
+              ["Key", `Tree ${generation} · #${usedKeys}`, true],
               ["Action", mode === "send" ? "Send" : "Withdraw", true],
               ["Token", symbol, true],
               ["Recipient", dest ? short(dest) : "—", Boolean(dest) && toOk],

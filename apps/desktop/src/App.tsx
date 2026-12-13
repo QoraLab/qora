@@ -12,6 +12,7 @@ import { Boot } from "@/screens/boot";
 import { Devices } from "@/screens/devices";
 import { Keys } from "@/screens/keys";
 import { Lock } from "@/screens/lock";
+import { Onboarding } from "@/screens/onboarding";
 import { Overview } from "@/screens/overview";
 import { Send } from "@/screens/send";
 import { SettingsScreen } from "@/screens/settings";
@@ -85,13 +86,19 @@ const Shell = () => {
 export const App = () => {
   const phase = useApp((s) => s.phase);
   const booted = useApp((s) => s.booted);
+  const init = useApp((s) => s.init);
   const reduce = useApp((s) => s.settings.reduceMotion);
   useShortcuts();
+
+  useEffect(() => {
+    void init();
+  }, [init]);
 
   return (
     <MotionConfig reducedMotion={reduce ? "always" : "user"}>
       <AnimatePresence mode="wait">
         {phase === "boot" && <Boot key="boot" onDone={booted} />}
+        {phase === "onboarding" && <Onboarding key="onboarding" />}
         {phase === "locked" && <Lock key="lock" />}
         {phase === "app" && <Shell key="app" />}
       </AnimatePresence>

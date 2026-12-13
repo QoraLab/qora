@@ -5,7 +5,7 @@ import { AnimatedDigits, CountUp } from "@/components/ui/animated-number";
 import { AreaChart, Sparkline } from "@/components/ui/charts";
 import { PageHeader, Private } from "@/components/ui/page-header";
 import { Badge, Button, Panel, Ring, TokenMark } from "@/components/ui/primitives";
-import { HISTORY, VAULT } from "@/data/mock";
+import { HISTORY } from "@/data/mock";
 import { ago, cn, fadeUp, num, short, stagger, usd } from "@/lib/util";
 import { totalUsd, useApp } from "@/store/app";
 
@@ -13,15 +13,15 @@ const DAY = 86_400_000;
 const labels = HISTORY.map((_, i) => new Date(Date.now() - (HISTORY.length - 1 - i) * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "short" }));
 
 export const Overview = () => {
-  const { assets, activity, usedKeys, lastActivity, settings, go, devices } = useApp();
+  const { assets, activity, usedKeys, lastActivity, settings, go, devices, live, vault, recovery, inactivityDays } = useApp();
   const total = totalUsd(assets);
   // The last point is always the live total, so the chart and the headline agree.
   const series = [...HISTORY.slice(0, -1), total];
   const change = ((total - series[0]) / series[0]) * 100;
   const left = 1024 - usedKeys;
-  const recoveryIn = Math.max(0, Math.ceil(VAULT.inactivityDays - (Date.now() - lastActivity) / DAY));
+  const recoveryIn = Math.max(0, Math.ceil(inactivityDays - (Date.now() - lastActivity) / DAY));
   const checks = [
-    { ok: true, label: "Recovery address set", detail: short(VAULT.recovery) },
+    { ok: Boolean(recovery), label: "Recovery address set", detail: short(recovery) },
     { ok: true, label: "24-word backup confirmed", detail: "During setup" },
     { ok: settings.autoLockMinutes > 0, label: "Auto-lock on", detail: settings.autoLockMinutes ? `After ${settings.autoLockMinutes} min` : "Off" },
     { ok: devices.filter((d) => d.signsVouchers).length <= 1, label: "One ColdNote-signing device", detail: "Prevents key reuse" },
@@ -44,21 +44,36 @@ export const Overview = () => {
       />
 
       <div className="grid grid-cols-12 gap-3">
-        <Panel className="col-span-8 max-[1100px]:col-span-12" title="Vault value" action={<Badge tone="warn" dot>Preview data</Badge>}>
+        <Panel className="col-span-8 max-[1100px]:col-span-12" title={live ? "Vault holdings" : "Vault value"} action={<Badge tone={live ? "accent" : "warn"} dot>{live ? "Live · BNB Chain" : "Preview data"}</Badge>}>
           <div className="flex items-end gap-4">
             <p className="font-display text-ink text-[2.75rem] leading-none">
-              <Private hidden={settings.hideBalances}>
-                <AnimatedDigits value={usd(total)} />
-              </Private>
+              {live ? (
+                <>
+                  <CountUp value={assets.filter((a) => a.amount > 0).length} /> <span className="text-ink-muted text-[1.25rem]">tokens</span>
+                </>
+              ) : (
+                <Private hidden={settings.hideBalances}>
+                  <AnimatedDigits value={usd(total)} />
+                </Private>
+              )}
             </p>
-            <span className={cn("mb-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[0.75rem]", change >= 0 ? "bg-accent/15 text-accent" : "bg-danger/15 text-danger")}>
-              <TrendingUp className="size-3" /> {change >= 0 ? "+" : ""}
-              {change.toFixed(2)}% · 30d
-            </span>
+            {!live && (
+              <span className={cn("mb-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[0.75rem]", change >= 0 ? "bg-accent/15 text-accent" : "bg-danger/15 text-danger")}>
+                <TrendingUp className="size-3" /> {change >= 0 ? "+" : ""}
+                {change.toFixed(2)}% · 30d
+              </span>
+            )}
           </div>
-          <div className="mt-5">
-            <AreaChart values={series} labels={labels} />
-          </div>
+          {!live && (
+            <div className="mt-5">
+              <AreaChart values={series} labels={labels} />
+            </div>
+          )}
+          {live && (
+            <p className="text-ink-muted mt-4 text-[0.875rem]">
+              Vault <span className="text-ink font-mono">{short(vault)}</span>. USD prices are not loaded on the desktop; amounts are shown per token.
+            </p>
+          )}
         </Panel>
 
         <Panel className="col-span-4 max-[1100px]:col-span-5" title="Key reserve" action={<span className="text-ink-quiet font-mono text-[0.6875rem]">WOTS+ · h=10</span>}>
@@ -85,10 +100,10 @@ export const Overview = () => {
                   <p className="text-ink text-[0.9375rem]">{a.symbol}</p>
                   <p className="text-ink-quiet truncate text-[0.75rem]">{a.name}</p>
                 </div>
-                <Sparkline values={a.spark} up={a.change >= 0} />
+                {!live && <Sparkline values={a.spark} up={a.change >= 0} />}
                 <div className="w-32 text-right">
                   <p className="text-ink font-mono text-[0.9375rem] tabular-nums"><Private hidden={settings.hideBalances}>{num(a.amount)}</Private></p>
-                  <p className="text-ink-quiet font-mono text-[0.75rem] tabular-nums"><Private hidden={settings.hideBalances}>{usd(a.amount * a.price)}</Private></p>
+                  {!live && <p className="text-ink-quiet font-mono text-[0.75rem] tabular-nums"><Private hidden={settings.hideBalances}>{usd(a.amount * a.price)}</Private></p>}
                 </div>
               </motion.li>
             ))}
@@ -109,14 +124,14 @@ export const Overview = () => {
           </Panel>
           <Panel title="Recovery clock">
             <div className="flex items-center gap-4">
-              <Ring value={1 - recoveryIn / VAULT.inactivityDays} size={64} stroke={6} tone="info">
+              <Ring value={1 - recoveryIn / inactivityDays} size={64} stroke={6} tone="info">
                 <ShieldCheck className="text-info size-5" />
               </Ring>
               <div>
                 <p className="text-ink text-[0.9375rem]">
                   <CountUp value={recoveryIn} className="font-mono" /> days of quiet left
                 </p>
-                <p className="text-ink-quiet mt-0.5 text-[0.75rem]">Then anyone can sweep the vault to {short(VAULT.recovery)}. Any action resets it.</p>
+                <p className="text-ink-quiet mt-0.5 text-[0.75rem]">Then anyone can sweep the vault to {short(recovery)}. Any action resets it.</p>
               </div>
             </div>
           </Panel>

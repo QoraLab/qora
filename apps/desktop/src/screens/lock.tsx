@@ -1,9 +1,8 @@
-import { Eye, EyeOff, Fingerprint, KeyRound } from "lucide-react";
+import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/primitives";
-import { VAULT } from "@/data/mock";
 import { cn, EASE, short, SPRING } from "@/lib/util";
 import { useApp } from "@/store/app";
 
@@ -65,7 +64,9 @@ const Clock = () => {
  */
 export const Lock = () => {
   const unlock = useApp((s) => s.unlock);
-  const hello = useApp((s) => s.settings.windowsHello);
+  const vault = useApp((s) => s.vault);
+  const error = useApp((s) => s.error);
+  const busy = useApp((s) => s.busy);
   const [pass, setPass] = useState("");
   const [show, setShow] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "error" | "open">("idle");
@@ -75,20 +76,17 @@ export const Lock = () => {
     input.current?.focus();
   }, []);
 
-  const submit = (e?: FormEvent) => {
+  const submit = async (e?: FormEvent) => {
     e?.preventDefault();
-    if (!pass) return;
+    if (!pass || state === "busy") return;
     setState("busy");
-    // Preview: any passphrase of 8+ characters opens. The real build derives the key with PBKDF2 (600k) and AES-GCM.
-    window.setTimeout(() => {
-      if (pass.length < 8) {
-        setState("error");
-        window.setTimeout(() => setState("idle"), 700);
-        return;
-      }
-      setState("open");
-      window.setTimeout(unlock, 650);
-    }, 650);
+    const ok = await unlock(pass);
+    if (!ok) {
+      setState("error");
+      window.setTimeout(() => setState("idle"), 900);
+      return;
+    }
+    setState("open");
   };
 
   return (
@@ -110,7 +108,7 @@ export const Lock = () => {
         </div>
         <h2 className="font-display text-ink mt-3 text-center text-[1rem] tracking-[0.08em] uppercase">Unlock your vault</h2>
         <p className="text-ink-muted mt-1 text-center text-[0.8125rem]">
-          Vault <span className="text-ink font-mono">{short(VAULT.address)}</span> · {VAULT.network}
+          Vault <span className="text-ink font-mono">{vault ? short(vault) : "not deployed"}</span> · BNB Chain mainnet
         </p>
 
         <div className={cn("border-line bg-code focus-within:border-accent/70 mt-6 flex h-12 items-center gap-2 rounded-panel border px-3 transition-colors", state === "error" && "border-danger/70 animate-[shake_0.45s]")}>
@@ -150,12 +148,9 @@ export const Lock = () => {
             "Unlock"
           )}
         </Button>
-        {hello && (
-          <Button variant="ghost" size="lg" className="mt-2 w-full" onClick={() => { setState("open"); window.setTimeout(unlock, 650); }}>
-            <Fingerprint className="size-4" /> Windows Hello
-          </Button>
-        )}
-        <p className="text-ink-quiet mt-5 text-center text-[0.75rem] leading-[1.5]">Your keys are decrypted on this computer only. Preview build: any passphrase of 8+ characters opens it.</p>
+        <p className="text-ink-quiet mt-5 text-center text-[0.75rem] leading-[1.5]">
+          {error && !busy ? error : "Your keys are decrypted on this computer only. Nothing is sent anywhere."}
+        </p>
       </motion.form>
     </motion.div>
   );

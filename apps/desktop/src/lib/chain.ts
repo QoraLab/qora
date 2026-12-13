@@ -41,6 +41,8 @@ export type VaultRead = {
   balances: { token: Token; amount: bigint; budget: bigint }[];
 };
 
+export const bnbBalance = (owner: Address) => client.getBalance({ address: owner });
+
 export const vaultOf = async (owner: Address): Promise<Address | undefined> => {
   const vault = await client.readContract({ address: FACTORY, abi: qoraFactoryAbi, functionName: "vaultOf", args: [owner] });
   return vault === zeroAddress ? undefined : vault;
