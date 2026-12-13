@@ -12,7 +12,7 @@ type Root = ComponentType<{ children: ReactNode }>;
 /** A returning session should not wait for a click to restore its wallet. */
 const hasWalletSession = () => {
   try {
-    return Object.keys(localStorage).some((key) => key.startsWith("privy:") || key.startsWith("wc@2:") || key === "wagmi");
+    return Object.keys(localStorage).some((key) => key.startsWith("privy:") || key.startsWith("wc@2:") || key.startsWith("wagmi"));
   } catch {
     return false;
   }
