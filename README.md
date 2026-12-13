@@ -1,142 +1,207 @@
-# Qora
+<div align="center">
 
-**Quantum-resistant vaults for BEP-20 tokens on BNB Smart Chain.**
+<img src="https://raw.githubusercontent.com/QoraLab/qora/main/apps/web/public/assets/logo.svg" width="96" alt="Qora" />
 
-Qora is a self-custody vault where every outbound action needs two independent keys:
+# QORA
 
-1. the owner wallet (ECDSA, `msg.sender == owner`), and
-2. a one-time **WOTS+** signature verified on chain with keccak256 against a Merkle root stored in the vault.
+**The vault that needs two keys. One of them is not a curve.**
 
-A stolen wallet key, a leaked wallet seed, or a future quantum attack on ECDSA is not enough to drain a vault. The second key is derived on the user's device from a separate 24-word mnemonic and never leaves the client.
+<p>
+  <a href="https://qora.sh"><img alt="Website" src="https://img.shields.io/badge/Website-qora.sh-C9FCC0?style=for-the-badge&labelColor=0A0A0A" /></a>
+  <a href="https://app.qora.sh"><img alt="App" src="https://img.shields.io/badge/Launch-App-C9FCC0?style=for-the-badge&labelColor=0A0A0A" /></a>
+  <a href="https://qora.sh/download"><img alt="Desktop" src="https://img.shields.io/badge/Desktop-Windows-C9FCC0?style=for-the-badge&labelColor=0A0A0A" /></a>
+  <a href="https://x.com/qoradotsh"><img alt="X" src="https://img.shields.io/badge/X-@qoradotsh-C9FCC0?style=for-the-badge&labelColor=0A0A0A" /></a>
+</p>
 
-> **Status:** contracts are deployed on BNB Smart Chain testnet and the full create → deposit → withdraw → send → ColdNote → re-key flow passed on chain. They have not been audited and mainnet is not deployed. Do not use with real funds.
+<p>
+  <img alt="Solidity" src="https://img.shields.io/badge/Solidity-0.8.28-363636?style=flat-square&logo=solidity&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=000" />
+  <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white" />
+  <img alt="BNB Chain" src="https://img.shields.io/badge/BNB%20Smart%20Chain-56-F0B90B?style=flat-square&logo=binance&logoColor=000" />
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-3DA639?style=flat-square" />
+</p>
+
+<p>
+  <a href="https://github.com/QoraLab/qora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/QoraLab/qora/actions/workflows/ci.yml/badge.svg" /></a>
+  <img alt="Tests" src="https://img.shields.io/badge/contract%20tests-25%20passing-2EA44F?style=flat-square" />
+  <img alt="Verified" src="https://img.shields.io/badge/source-verified%20on%20Sourcify-2EA44F?style=flat-square" />
+  <img alt="Audit" src="https://img.shields.io/badge/audit-not%20yet-CA6A00?style=flat-square" />
+</p>
+
+</div>
+
+Qora is a self-custody vault for BEP-20 tokens on BNB Smart Chain. Every action that moves tokens out needs **two independent keys**: the owner wallet (ECDSA) and a **one-time WOTS+ signature** verified on chain with keccak256 against a Merkle root. A stolen wallet key, a leaked seed, or a future quantum attack on ECDSA is not enough to drain a vault.
+
+The second key is derived on the user's device from a separate 24-word mnemonic. It never leaves the browser or the desktop app. The verifier uses only hash functions: no elliptic curves, no pairings, no trusted setup.
+
+## What is live
+
+| Component | State | Where |
+| --- | --- | --- |
+| `QoraFactory` | Live | BNB Smart Chain, `0x7095cd9a5472596399194EE01e9F46c99E4C9e21` |
+| `QoraVault` implementation | Live | `0x7169D0E1a98b5406755ac409e45d6460E14eddA9` |
+| Web app | Live | [app.qora.sh](https://app.qora.sh) |
+| Website and docs | Live | [qora.sh](https://qora.sh) |
+| Desktop app | Released | [Qora Desktop v0.1.3](https://github.com/QoraLab/qora/releases/tag/desktop-v0.1.3) |
+| Whitepaper | Published | [QoraLab/whitepaper](https://github.com/QoraLab/whitepaper) |
+| Independent audit | Not yet | Contracts are unaudited |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  Owner["Owner wallet<br/>ECDSA"] -->|"approve / call"| Vault["QoraVault<br/>per-user clone"]
-  Key["One-time key<br/>WOTS+ leaf"] -->|"signature"| Vault
-  Vault -->|"root check"| Verifier["WotsVerifier<br/>keccak256"]
-  Vault -->|"transfer"| Token["BEP-20 token"]
-  Factory["QoraFactory"] -->|"EIP-1167 clone"| Vault
-  Vault -->|"mint / burn"| Receipt["QoraReceipt<br/>non-transferable"]
+  O["Owner wallet<br/>ECDSA"] -->|"deposit / call"| V["QoraVault<br/>EIP-1167 clone"]
+  K["One-time key<br/>WOTS+ leaf"] -->|"signature"| V
+  F["QoraFactory"] -->|"CREATE2 clone"| V
+  V -->|"Merkle root"| W["WotsVerifier<br/>keccak256"]
+  V -->|"transfer"| T["BEP-20 token"]
+  V -->|"mint / burn"| R["QoraReceipt<br/>non-transferable"]
+  C["ColdNote voucher"] -->|"claim by anyone"| V
 ```
 
-The vault accepts deposits with the wallet alone. Everything that moves tokens out needs both keys, and the signature is bound to the exact action: chain, vault, key generation, leaf, action code, token, recipient, amount and extra data.
+The signature binds the exact action:
 
-### Withdraw or send
+```text
+keccak256(
+  ACTION_TAG, chainId, vault, generation, leaf,
+  action, token, to, amount, extra
+)
+```
+
+`action` is `1 withdraw`, `2 send`, `3 fund ColdNotes`, `4 re-key`, `5 set recovery`. A proof for one vault, chain, amount or recipient cannot be replayed anywhere else.
+
+## The second key
+
+| Parameter | Value |
+| --- | --- |
+| Scheme | WOTS+ with `w = 16` |
+| Hash | keccak256 |
+| Message digest | 32 bytes |
+| Chains per signature | 67 (64 message + 3 checksum) |
+| Merkle tree | height 10, 1,024 one-time leaves |
+| Signature size | 2,464 bytes |
+| Keys per generation | 1,024 |
+| Voucher tree | separate 1,024-leaf tree |
+
+Each leaf signs once. The vault stores `nextLeaf` and rejects any signature below it, so the same key can never authorize two actions. When the reserve runs low, the owner signs a **re-key** that installs a fresh tree from the same 24 words.
+
+## User flow
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant U as Owner
-  participant A as App + SDK
+  actor U as User
+  participant W as Wallet
+  participant A as Qora app
   participant V as QoraVault
-  participant T as BEP-20 token
-  U->>A: Unlock vault key
-  A->>V: Read nextLeaf and generation
-  A->>A: Build action digest and WOTS+ signature
-  A->>V: withdraw(token, amount, sig)
-  V->>V: Check leaf, signature and Merkle root
-  V->>T: Transfer tokens
+  participant T as BEP-20
+
+  U->>W: Connect wallet
+  U->>A: Write down 24 words, seal them locally
+  A->>V: createVault(opsRoot, voucherRoot, seeds, recovery)
+  U->>A: Deposit
+  A->>T: approve(vault, amount)
+  A->>V: deposit(token, amount)
+  Note over V: receipt minted to owner
+  U->>A: Withdraw or send
+  A->>V: read nextLeaf + generation
+  A->>A: digest + WOTS+ signature, verify locally
+  A->>V: withdraw / send with signature
+  V->>T: transfer tokens
 ```
 
-### Vault lifecycle
+Desktop follows the same flow with a local owner wallet:
 
 ```mermaid
-flowchart TB
-  F["QoraFactory"] -->|"CREATE2 + EIP-1167"| V["Vault clone"]
-  V --> D["Deposit<br/>receipt minted"]
-  V --> X["Withdraw / Send<br/>two-key signature"]
-  V --> C["ColdNote<br/>offline vouchers"]
-  V --> K["Re-key<br/>fresh WOTS+ tree"]
-  V --> R["Recovery<br/>after inactivity"]
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant D as Qora Desktop
+  participant K as OS keychain
+  participant V as QoraVault
+
+  U->>D: Create passphrase
+  D->>D: owner key + 24 words, build 1,024 keys
+  D->>K: sealed keystore (PBKDF2 + AES-GCM)
+  U->>D: Fund owner address with BNB
+  D->>V: deploy vault
+  U->>D: Deposit from the owner wallet
+  U->>D: Withdraw / send
+  D->>D: sign and verify locally
+  D->>V: broadcast
 ```
 
-## Cryptography
+## Mainnet proof
 
-| Parameter | Value |
+A disposable vault was created on BNB Smart Chain mainnet and exercised with real USDT. Vault `0x3f8de4c904d02EEEea5e3a4240039757FF445263`.
+
+| Step | Transaction |
 | --- | --- |
-| Hash | keccak256, the only hash used |
-| WOTS+ | `n = 32`, `w = 16`, `len = 67` chains |
-| Merkle tree | height 10, 1,024 one-time keys per tree |
-| Signature | 2,144 bytes + 320-byte authentication path |
-| Operation trees | generation `0, 1, 2, …` |
-| ColdNote trees | generation `0x80000000 + n` |
+| Create vault | [`0xecbadc1e…89b1e61`](https://bscscan.com/tx/0xecbadc1ec2849ee132e3af6c3258ba79f8ce73750c6c233bf569b2a3789b1e61) |
+| Approve USDT | [`0x1b4f1477…389342a9`](https://bscscan.com/tx/0x1b4f14771922d81bf9c328a467319c4751886490aab8f5194b5d5e9b389342a9) |
+| Deposit 1 USDT | [`0x65293b19…c530d083`](https://bscscan.com/tx/0x65293b1927dc43e9951e5fb11bb5bcaf7bee3182dfb3f18177ed7862c530d083) |
+| Withdraw 0.2 USDT | [`0x3efd854f…f8b1e94`](https://bscscan.com/tx/0x3efd854f8d3170b23ee022ceda4e014d7540e4456f46a780cfe53fc26f8b1e94) |
+| Send 0.15 USDT | [`0x1303d6a9…0347553a`](https://bscscan.com/tx/0x1303d6a9eb506912e6af7063d83d635255b4853af2e76db2d02524fc0347553a) |
+| Fund ColdNotes 0.3 | [`0x75a0a556…888c74aa`](https://bscscan.com/tx/0x75a0a5562e6edff1383dcddc6012879ae914b57bb32495764312d34f888c74aa) |
+| Claim ColdNote 0.1 | [`0x8edf370b…fe1ab1f`](https://bscscan.com/tx/0x8edf370b1132ad34448d38053f562556c782b00175bae2a5f3b070e10fe1ab1f) |
+| Set recovery | [`0x6cecb876…c8f50a59`](https://bscscan.com/tx/0x6cecb8763e13337921b2366f4409d4a5e5bebe47c52f4eb7fd3fb455c8f50a59) |
+| Re-key to generation 1 | [`0xbfb6e7a7…c77a1f0d`](https://bscscan.com/tx/0xbfb6e7a730bf9a961a272cd6a2970ba24887a2c6549b383dc5876ef0c77a1f0d) |
+| Withdraw remainder | [`0xffed4a8c…87677681`](https://bscscan.com/tx/0xffed4a8c575f7cfd2c1602ce5ac4e97602f8226bf64bcbe11ea8026f87677681) |
 
-The action digest binds every field that matters:
+The same run also proved the failure cases: a second vault for the same owner reverts, a reused leaf reverts, an expired ColdNote reverts, and a ColdNote signed for another recipient reverts.
 
-```solidity
-keccak256(abi.encode(
-    keccak256("QORA/ACTION/V1"),
-    block.chainid, address(vault), uint32 generation, uint32 leaf,
-    uint8 action, address token, address to, uint256 amount, bytes32 extra
-))
-```
+The web app and the Windows desktop app were then driven end to end with real USDT: connect, create, deposit, withdraw, send, fund and claim ColdNotes (web), and deposit, withdraw, send (desktop). See the whitepaper for the full record.
 
-Action codes: `1` withdraw, `2` send, `3` fund ColdNotes, `4` re-key, `5` set recovery.
+## Stack
 
-The Solidity verifier in `contracts/src/WotsVerifier.sol` recomputes the same root. Its Foundry tests read the JSON vectors written by the SDK, so a change to hashing, tags or tree indexing has to keep both sides green.
-
-## Repository
-
-| Path | Package | What |
-| --- | --- | --- |
-| `apps/web` | `@qora/web` | Website and product documentation |
-| `apps/dapp` | `@qora/dapp` | Web app: onboarding, vault, deposit, send, ColdNotes, settings |
-| `apps/desktop` | `@qora/desktop` | Desktop app interface on preview data, Tauri v2 shell |
-| `packages/sdk` | `@qora/sdk` | WOTS+, Merkle tree, digests, draft ABI, encrypted keystore |
-| `contracts/` | — | Foundry project: WOTS+ verifier, vault, factory, receipt; Foundry tests green; deployed on BSC testnet |
-
-## Quick start
-
-Node 20.19+ (22 recommended), npm workspaces. Foundry for the contracts.
-
-```bash
-npm install
-npm run dev:web       # http://localhost:3100
-npm run dev:app       # http://localhost:3101
-npm run dev:desktop   # http://localhost:3102
-npm run test:sdk
-npm run typecheck
-npm run lint
-npm run build
-forge test --root contracts   # WOTS+ verifier against the SDK vectors
-```
-
-The dApp runs in **demo mode** when no factory address is configured: real keys and signatures, simulated balances. To connect a chain, copy `apps/dapp/.env.example` to `.env.local` and set the public factory and RPC values.
-
-Never put the Privy App secret in a client environment file. Only `NEXT_PUBLIC_PRIVY_APP_ID` belongs there.
-
-## Deployments
-
-| Network | Chain | QoraFactory | Status |
-| --- | --- | --- | --- |
-| BNB Smart Chain testnet | 97 | `0x31bB445e596605f2D65c4F7B4395967a2f1C9579` | Deployed, verified, not audited |
-| BNB Smart Chain | 56 | — | Not deployed |
-
-The vault implementation is `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`. Test tokens have no value: `tUSDT` `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`, `tUSDC` `0xEF475adff8B61c3E367172779717F1b1c4518AE1`, fee token `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`.
-
-The full testnet flow was exercised on chain: create, deposit, withdraw, send, fund and claim a ColdNote, change recovery and re-key. The [QoraLab profile](https://github.com/QoraLab) lists every transaction and block.
+| Layer | Choice |
+| --- | --- |
+| Contracts | Solidity 0.8.28, Foundry, OpenZeppelin v5 |
+| Signature | WOTS+ `w=16`, height-10 Merkle tree, keccak256 |
+| SDK | TypeScript, viem, `@noble/hashes`, `@scure/bip39` |
+| Web app | Next.js 16, React 19, wagmi, Privy (owner wallet only) |
+| Desktop | Tauri 2, Rust keychain, React, viem |
+| Hosting | Cloudflare Pages, static export |
+| Tests | 25 Foundry tests, fuzz + invariant, SDK vectors, mainnet smoke |
 
 ## Security model
 
-Protected against:
+- **Two keys.** The owner wallet and the vault key are independent. The vault key is never derived from the wallet, a wallet signature, or the sign-in provider.
+- **One-time leaves.** The contract enforces `leaf == nextLeaf` and increments it. The client never signs two digests with one leaf.
+- **Bound digests.** Chain, vault, generation, leaf, action, token, recipient, amount and extra data are all signed.
+- **No arbitrary calls.** The vault only transfers BEP-20 tokens, mints and burns receipts, and fills or claims ColdNotes.
+- **No admin over funds.** The factory deploys clones by CREATE2 with the owner as salt; it has no power over an existing vault and no upgrade proxy sits over user funds.
+- **Recovery without the vault key.** After 180 days without activity, anyone can trigger recovery to the address fixed at creation.
+- **Client-side secrets.** The 24 words and WOTS secrets never reach a server. At rest they are sealed with PBKDF2-SHA256 (600,000 rounds) and AES-256-GCM; the desktop keeps the sealed keystore in the OS keychain.
 
-- a stolen wallet key alone;
-- a leaked wallet seed alone, without the owner wallet;
-- a quantum computer breaking ECDSA, because the vault signature uses only hash functions;
-- front-running and replay across chains, vaults, actions or leaves.
+### Known limits
 
-Known limits, kept visible on purpose:
+- The owner wallet and the recovery address are still ECDSA. Tokens outside a vault, and the BNB used for gas, are not protected by the hash-based key.
+- BEP-20 token contracts are not quantum-safe.
+- The contracts are **not audited**. Treat them as draft software.
+- A per-vault deposit cap is not implemented yet.
+- ColdNote signing and claiming are not enabled in the desktop build; use the web app.
 
-- the owner wallet and the recovery address are still ECDSA;
-- if both the wallet key and the vault mnemonic leak, funds can move;
-- recovery after the inactivity period trusts the address fixed at creation;
-- tokens and bridges outside the vault are not protected;
-- a malicious BEP-20 token can still misbehave.
+## Repositories
 
-## Contributing
+| Repository | What it is |
+| --- | --- |
+| [qora](https://github.com/QoraLab/qora) | Monorepo: contracts, SDK, web app, website, desktop app |
+| [whitepaper](https://github.com/QoraLab/whitepaper) | Protocol and product whitepaper, Markdown and PDF |
+| [QoraLab](https://github.com/QoraLab/QoraLab) | This profile and the public index |
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through [SECURITY.md](SECURITY.md), never a public issue. The project is licensed under [MIT](LICENSE).
+## Links
+
+- Website and documentation: [qora.sh](https://qora.sh)
+- App: [app.qora.sh](https://app.qora.sh)
+- Desktop download: [qora.sh/download](https://qora.sh/download)
+- X: [@qoradotsh](https://x.com/qoradotsh)
+- Whitepaper: [github.com/QoraLab/whitepaper](https://github.com/QoraLab/whitepaper)
+
+---
+
+<div align="center">
+  <sub>Draft software, unaudited. Use only what you can afford to lose. MIT licensed.</sub>
+</div>
