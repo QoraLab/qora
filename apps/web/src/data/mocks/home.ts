@@ -259,6 +259,7 @@ export const homeHero: HeroContent = {
         links: [
           { label: "Contracts", href: "/docs/contracts" },
           { label: "Status", href: "/docs/status" },
+          { label: "Desktop app", href: "/download" },
           { label: "App", href: APP_URL },
         ],
       },

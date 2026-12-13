@@ -545,7 +545,7 @@ const status: DocPage = {
         ["App (web)", "Mainnet and testnet live, demo fallback", "Dec 2026"],
         ["SDK (TypeScript)", "Draft, unaudited", "Dec 2026"],
         ["Contracts", "Mainnet and testnet live, E2E passed, not audited", "Dec 2026"],
-        ["Desktop app (Tauri)", "In development", "—"],
+        ["Desktop app (Tauri)", "Preview 0.1.0 for Windows, not audited", "Dec 2026"],
         ["Independent audit", "Not started", "—"],
         ["$QORA token", "Not launched", "—"],
       ],
