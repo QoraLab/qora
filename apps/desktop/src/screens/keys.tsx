@@ -7,35 +7,28 @@ import { CountUp } from "@/components/ui/animated-number";
 import { Modal } from "@/components/ui/modal";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge, Button, Panel, Segmented } from "@/components/ui/primitives";
+import { toHex } from "@qora/sdk";
+
 import { cn, EASE } from "@/lib/util";
 import { useApp } from "@/store/app";
 
 const N = 1024;
 const COLS = 32;
 
-/** A believable leaf hash for the hover card (display only). */
-const fakeHash = (gen: number, leaf: number) => {
-  let x = (Math.imul(gen + 1, 0x9e3779b1) ^ Math.imul(leaf + 1, 0x85ebca6b)) >>> 0;
-  let out = "0x";
-  for (let i = 0; i < 16; i++) {
-    x = (Math.imul(x, 1103515245) + 12345) >>> 0;
-    out += ((x >>> 16) & 15).toString(16);
-  }
-  return `${out}…`;
-};
-
 /**
  * All 1,024 one-time keys of the current tree as a 32 × 32 map. Spent keys
  * dim, the next key pulses, hover shows the leaf. Re-keying rebuilds the map.
  */
 export const Keys = () => {
-  const { usedKeys, usedVoucherKeys, generation, rekey } = useApp();
+  const { usedKeys, usedVoucherKeys, generation, rekey, session } = useApp();
   const [tree, setTree] = useState<"ops" | "vouchers">("ops");
   const [hover, setHover] = useState<number | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [building, setBuilding] = useState(0);
   const used = tree === "ops" ? usedKeys : usedVoucherKeys;
   const cells = useMemo(() => Array.from({ length: N }, (_, i) => i), []);
+  const leaves = tree === "ops" ? session?.ops.leaves : session?.vouchers.leaves;
+  const leafHash = (i: number) => (leaves?.[i] ? `${toHex(leaves[i]).slice(0, 18)}…` : "—");
 
   const startRekey = () => {
     setConfirm(false);
@@ -46,9 +39,9 @@ export const Keys = () => {
       setBuilding(p);
       if (p < 1) requestAnimationFrame(tick);
       else {
-        rekey();
-        setBuilding(0);
-        toast.success("Re-keyed", { description: `Tree ${generation + 1} is live with 1,024 fresh keys · preview` });
+        void rekey()
+          .catch((error) => toast.error("Re-key failed", { description: error instanceof Error ? error.message.split("\n")[0] : "The node rejected it" }))
+          .finally(() => setBuilding(0));
       }
     };
     requestAnimationFrame(tick);
@@ -129,7 +122,7 @@ export const Keys = () => {
                       </div>
                     </div>
                     <dl className="mt-4 space-y-2 text-[0.8125rem]">
-                      <div className="flex justify-between"><dt className="text-ink-quiet">Leaf hash</dt><dd className="text-ink font-mono">{fakeHash(generation, hover)}</dd></div>
+                      <div className="flex justify-between"><dt className="text-ink-quiet">Leaf hash</dt><dd className="text-ink font-mono">{leafHash(hover)}</dd></div>
                       <div className="flex justify-between"><dt className="text-ink-quiet">Chains</dt><dd className="text-ink font-mono">67 × 15 steps</dd></div>
                       <div className="flex justify-between"><dt className="text-ink-quiet">Auth path</dt><dd className="text-ink font-mono">10 nodes</dd></div>
                       <div className="flex justify-between"><dt className="text-ink-quiet">Signature</dt><dd className="text-ink font-mono">2,464 B</dd></div>

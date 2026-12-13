@@ -160,7 +160,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
 
       <footer className="border-line border-t max-lg:pb-24">
         <div className="text-ink-quiet mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-3 px-6 py-6 text-[0.8125rem] max-sm:px-4">
-          <span>Qora · draft software, unaudited. Use testnet or demo funds.</span>
+          <span>Qora · draft software, unaudited. Use only what you can afford to lose.</span>
           <span className="flex flex-wrap gap-5">
             <Link href="/claim" prefetch={ready} className="hover:text-ink">Claim a ColdNote</Link>
             <Link href="/recover" prefetch={ready} className="hover:text-ink">Recovery</Link>

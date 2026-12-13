@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge, Panel, Segmented } from "@/components/ui/primitives";
-import type { ActivityKind } from "@/data/mock";
+import type { ActivityKind } from "@/types";
 import { EASE } from "@/lib/util";
 import { useApp } from "@/store/app";
 

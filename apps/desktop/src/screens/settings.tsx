@@ -3,8 +3,10 @@ import { motion } from "motion/react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import { Modal } from "@/components/ui/modal";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge, Button, Field, Panel, Segmented, Switch } from "@/components/ui/primitives";
+import { client } from "@/lib/chain";
 import { inTauri, modKey, platform } from "@/lib/tauri";
 import { cn, short } from "@/lib/util";
 import { useApp } from "@/store/app";
@@ -22,9 +24,11 @@ const Row = ({ title, detail, children }: { title: string; detail?: string; chil
 type Tab = "security" | "network" | "appearance" | "about";
 
 export const SettingsScreen = () => {
-  const { settings, setSetting, recovery, inactivityDays } = useApp();
+  const { settings, setSetting, recovery, inactivityDays, session, forget } = useApp();
   const [tab, setTab] = useState<Tab>("security");
   const [rpc, setRpc] = useState(settings.rpc);
+  const [words, setWords] = useState(false);
+  const [removeArmed, setRemoveArmed] = useState(false);
 
   return (
     <>
@@ -51,11 +55,13 @@ export const SettingsScreen = () => {
               <Row title="Recovery address" detail={`Receives everything after ${inactivityDays} days of inactivity. Changing it uses one key.`}>
                 <span className="text-ink font-mono text-[0.875rem]">{short(recovery)}</span>
               </Row>
-              <Row title="Verify your 24 words" detail="Type four random words from your paper copy to make sure it still matches.">
-                <Button variant="ghost" size="sm" onClick={() => toast("Backup check", { description: "Preview: the word check opens here." })}>Start check</Button>
+              <Row title="Back up the 24 words" detail="Write them down or store them offline. They rebuild the one-time keys on any computer.">
+                <Button variant="ghost" size="sm" onClick={() => { if (session) setWords(true); else toast.error("Unlock the vault first"); }}>Show 24 words</Button>
               </Row>
-              <Row title="Remove keys from this computer" detail="Deletes the encrypted keystore here. The vault is untouched; import the words again any time.">
-                <Button variant="danger" size="sm" onClick={() => toast.error("Not in preview", { description: "Removal is disabled in the interface preview." })}>Remove</Button>
+              <Row title="Remove keys from this computer" detail="Deletes the encrypted keystore here. The vault is untouched; the 24 words restore it.">
+                <Button variant="danger" size="sm" onClick={async () => { if (!removeArmed) { setRemoveArmed(true); toast("Click again to remove the keys"); return; } setRemoveArmed(false); await forget(); }}>
+                  {removeArmed ? "Confirm remove" : "Remove"}
+                </Button>
               </Row>
             </Panel>
           </>
@@ -63,14 +69,14 @@ export const SettingsScreen = () => {
 
         {tab === "network" && (
           <Panel title="BNB Chain">
-            <Row title="Network" detail="Testnet until the audited contracts are live on mainnet.">
+            <Row title="Network" detail="BNB Smart Chain mainnet. Contracts are unaudited.">
               <Badge tone="info" dot>BNB Chain</Badge>
             </Row>
             <div className="pt-4">
               <Field label="RPC endpoint" value={rpc} onChange={(e) => setRpc(e.target.value)} hint="Use your own node for privacy" />
               <div className="mt-3 flex gap-2">
                 <Button size="sm" disabled={rpc === settings.rpc} onClick={() => { setSetting("rpc", rpc); toast.success("RPC saved"); }}>Save</Button>
-                <Button size="sm" variant="ghost" onClick={() => toast.success("RPC reachable", { description: "Preview: latency 84 ms" })}>Test</Button>
+                <Button size="sm" variant="ghost" onClick={async () => { const t0 = performance.now(); try { await client.getBlockNumber(); toast.success("RPC reachable", { description: `${Math.round(performance.now() - t0)} ms` }); } catch { toast.error("RPC did not answer"); } }}>Test</Button>
               </div>
             </div>
           </Panel>
@@ -100,16 +106,30 @@ export const SettingsScreen = () => {
               <span className="bg-accent grid size-14 place-items-center rounded-[1rem]"><img src="/logo-glyph.svg" alt="" className="size-8" /></span>
               <div>
                 <p className="font-display text-ink text-[1.125rem] tracking-[0.1em] uppercase">Qora</p>
-                <p className="text-ink-quiet font-mono text-[0.75rem]">v0.1.0 · {inTauri() ? "Tauri" : "browser preview"} · {platform()}</p>
+                <p className="text-ink-quiet font-mono text-[0.75rem]">v0.1.2 · {inTauri() ? "Tauri" : "browser"} · {platform()}</p>
               </div>
             </div>
             <p className={cn("text-ink-muted mt-5 flex gap-2 text-[0.875rem] leading-[1.55]")}>
               <Info className="text-info mt-0.5 size-4 shrink-0" />
-              Interface preview. Balances, keys and history shown here are sample data; the app is not yet connected to contracts. Open source under the MIT license.
+              Balances, key reserve and recovery are read from your vault contract on BNB Chain. Keys stay on this computer. Draft software, unaudited. Open source under the MIT license.
             </p>
           </Panel>
         )}
       </motion.div>
+
+      <Modal open={words} onOpenChange={setWords} title="Your 24 words" description="Anyone with these words can rebuild the vault keys. Write them down offline; never paste them into a website or chat.">
+        <div className="px-5 pb-5">
+          <ol className="grid grid-cols-4 gap-2 max-sm:grid-cols-3">
+            {session?.secret.mnemonic.split(" ").map((word, i) => (
+              <li key={`${word}-${i}`} className="border-line bg-code rounded-panel flex items-center gap-2 border px-2 py-1.5 text-[0.8125rem]">
+                <span className="text-ink-quiet font-mono text-[0.6875rem]">{i + 1}</span>
+                <span className="text-ink font-mono">{word}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="text-danger mt-4 text-[0.8125rem] leading-[1.5]">If you lose both the words and this computer, the vault can only be recovered by the recovery address after 180 days.</p>
+        </div>
+      </Modal>
     </>
   );
 };

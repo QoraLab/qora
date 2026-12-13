@@ -16,9 +16,15 @@ export const ModeBadge = () => {
         <Badge tone="warn" dot>Demo<span className="max-sm:hidden"> · not deployed</span></Badge>
       </span>
     );
+  if (!demoPreferred)
+    return (
+      <span title="Live vault on BNB Chain">
+        <Badge tone="accent" dot>Live</Badge>
+      </span>
+    );
   return (
-    <button type="button" onClick={() => storage.setDemoMode(!demoPreferred)} title="Switch between the live vault and the demo">
-      {mode === "demo" ? <Badge tone="warn" dot>Demo</Badge> : <Badge tone="accent" dot>Live</Badge>}
+    <button type="button" onClick={() => storage.setDemoMode(false)} title="Leave demo mode and use the live vault">
+      <Badge tone="warn" dot>Demo</Badge>
     </button>
   );
 };

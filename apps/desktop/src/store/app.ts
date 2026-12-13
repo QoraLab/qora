@@ -2,12 +2,12 @@ import { formatUnits } from "viem";
 import { toast } from "sonner";
 import { create } from "zustand";
 
-import type { Activity, Asset, Device, SignedVoucher } from "@/data/mock";
+import type { Activity, Asset, Device, SignedVoucher } from "@/types";
 import { TOKENS, readVault, vaultOf } from "@/lib/chain";
-import { readKeystore, writeKeystore } from "@/lib/keychain";
+import { clearKeystore, readKeystore, writeKeystore } from "@/lib/keychain";
 import { openSecret, sealSecret } from "@/lib/secret";
 import { ensureVault, newDesktopSecret, openSession, type Session } from "@/lib/vault";
-import { deposit as depositAction, send as sendAction, withdraw } from "@/lib/vault-actions";
+import { deposit as depositAction, rekey as rekeyAction, send as sendAction, withdraw } from "@/lib/vault-actions";
 
 export type Phase = "boot" | "onboarding" | "locked" | "app";
 export type View = "overview" | "assets" | "send" | "vouchers" | "keys" | "activity" | "devices" | "settings";
@@ -57,6 +57,7 @@ type State = {
   unlock: (passphrase: string) => Promise<boolean>;
   refresh: () => Promise<void>;
   lock: () => void;
+  forget: () => Promise<void>;
   go: (view: View) => void;
   setCollapsed: (v: boolean) => void;
   setPalette: (v: boolean) => void;
@@ -65,11 +66,11 @@ type State = {
   spend: (kind: "withdraw" | "send", symbol: string, amount: number, to?: string) => Promise<number>;
   deposit: (symbol: string, amount: number) => Promise<void>;
   signVoucher: (symbol: string, amount: number, recipient: string, days: number, code: string) => SignedVoucher;
-  rekey: () => void;
+  rekey: () => Promise<void>;
   forgetDevice: (id: string) => void;
 };
 
-/** Interface state. Before unlock the screens run on preview data; after it every value comes from chain reads. */
+/** Interface state. Every value is read from the vault contract after unlock. */
 export const useApp = create<State>((set, get) => ({
   phase: "boot",
   view: "overview",
@@ -192,6 +193,27 @@ export const useApp = create<State>((set, get) => ({
 
   lock: () => set({ phase: "locked", paletteOpen: false, session: undefined, live: false }),
 
+  forget: async () => {
+    await clearKeystore();
+    set({
+      phase: "onboarding",
+      session: undefined,
+      account: undefined,
+      vault: undefined,
+      recovery: undefined,
+      hasKeystore: false,
+      live: false,
+      usedKeys: 0,
+      usedVoucherKeys: 0,
+      generation: 0,
+      activity: [],
+      vouchers: [],
+      assets: TOKENS.map((t) => emptyAsset(t.symbol, t.name)),
+      error: undefined,
+    });
+    toast.success("Keys removed", { description: "The encrypted keystore was deleted from this computer." });
+  },
+
   go: (view) => set({ view, paletteOpen: false }),
   setCollapsed: (collapsed) => set({ collapsed }),
   setPalette: (paletteOpen) => set({ paletteOpen }),
@@ -259,7 +281,21 @@ export const useApp = create<State>((set, get) => ({
     return v;
   },
 
-  rekey: () => set((s) => ({ generation: s.generation + 1, usedKeys: 0, usedVoucherKeys: 0, lastActivity: Date.now() })),
+  rekey: async () => {
+    const state = get();
+    if (!state.session || !state.vault) throw new Error("Unlock the vault first");
+    const next = await rekeyAction(state.session, state.vault as `0x${string}`, state.usedKeys);
+    set((s) => ({
+      session: next,
+      generation: next.generation,
+      usedKeys: 0,
+      usedVoucherKeys: 0,
+      lastActivity: Date.now(),
+      activity: [{ id: id(), kind: "rekey", title: "Re-keyed", detail: `Tree ${next.generation} authorized by key #${s.usedKeys}`, at: Date.now() }, ...s.activity],
+    }));
+    toast.success("Re-keyed", { description: `Tree ${next.generation} is live with 1,024 fresh keys` });
+    void get().refresh();
+  },
   forgetDevice: (deviceId) => set((s) => ({ devices: s.devices.filter((d) => d.id !== deviceId) })),
 }));
 
