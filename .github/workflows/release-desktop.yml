@@ -36,7 +36,7 @@ jobs:
             The installer is unsigned: Windows SmartScreen may warn. Verify the
             SHA-256 checksum before running. Testnet and mainnet vaults use the
             same app; keys stay on this device.
-          releaseDraft: false
+          releaseDraft: true
           prerelease: false
           args: --bundles nsis
 
