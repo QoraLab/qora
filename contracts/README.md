@@ -1,8 +1,9 @@
 # Qora contracts
 
 Foundry project for the Qora vault. Solidity `^0.8.28`, OpenZeppelin v5.1.0.
+Targets BNB Smart Chain mainnet (chain 56) and BSC testnet (chain 97).
 
-Not audited, not deployed. Testnet only when it is deployed; never use it with real funds before an audit.
+Not audited. Live on BNB Smart Chain mainnet and testnet; see Deployments below.
 
 ## Layout
 
@@ -55,24 +56,40 @@ report on the receipt helpers.
 
 ## Deployments
 
-BSC testnet (chain 97), verified on BscScan:
+All protocol contracts are verified on BscScan.
+
+BNB Smart Chain mainnet (chain 56):
 
 | Contract | Address |
 | --- | --- |
-| `QoraFactory` | `0x31bB445e596605f2D65c4F7B4395967a2f1C9579` |
-| `QoraVault` implementation | `0x2B6afef5ee9B71C9571E0aB6FAB622144022151D` |
-| `tUSDT` mock | `0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99` |
-| `tUSDC` mock | `0xEF475adff8B61c3E367172779717F1b1c4518AE1` |
-| Fee-on-transfer mock | `0xfde1caF84886E070BDdf7239e2AEB6221280e0fc` |
+| `QoraFactory` | [`0x7095cd9a5472596399194EE01e9F46c99E4C9e21`](https://bscscan.com/address/0x7095cd9a5472596399194EE01e9F46c99E4C9e21#code) |
+| `QoraVault` implementation | [`0x7169D0E1a98b5406755ac409e45d6460E14eddA9`](https://bscscan.com/address/0x7169D0E1a98b5406755ac409e45d6460E14eddA9#code) |
 
-No mainnet deployment. Test tokens have no value.
+Deployment transaction: [`0xeebffcb2…54c0a700`](https://bscscan.com/tx/0xeebffcb28f02540682d295b7d546deb8e878a3b989b0d4c80fb1b3e354c0a700).
 
-Deploy with a testnet-only key in the environment; never commit it:
+BSC testnet (chain 97):
+
+| Contract | Address |
+| --- | --- |
+| `QoraFactory` | [`0x31bB445e596605f2D65c4F7B4395967a2f1C9579`](https://testnet.bscscan.com/address/0x31bB445e596605f2D65c4F7B4395967a2f1C9579#code) |
+| `QoraVault` implementation | [`0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`](https://testnet.bscscan.com/address/0x2B6afef5ee9B71C9571E0aB6FAB622144022151D#code) |
+| `tUSDT` mock | [`0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`](https://testnet.bscscan.com/address/0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99#code) |
+| `tUSDC` mock | [`0xEF475adff8B61c3E367172779717F1b1c4518AE1`](https://testnet.bscscan.com/address/0xEF475adff8B61c3E367172779717F1b1c4518AE1#code) |
+| Fee-on-transfer mock | [`0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`](https://testnet.bscscan.com/address/0xfde1caF84886E070BDdf7239e2AEB6221280e0fc#code) |
+
+Test tokens have no value. Machine-readable network config is in [`../bnbconfig.json`](../bnbconfig.json).
+
+Deploy. Never commit the private key:
 
 ```bash
+# BSC testnet (deploys the factory and mock BEP-20 tokens)
 export DEPLOYER_PRIVATE_KEY=0x...
 export BSC_TESTNET_RPC_URL=https://...
 forge script script/Deploy.s.sol:Deploy --rpc-url "$BSC_TESTNET_RPC_URL" --broadcast --non-interactive --start-fresh --legacy
+
+# BNB Smart Chain mainnet (deploys the factory; the vault implementation is created in its constructor)
+export BSC_MAINNET_RPC_URL=https://...
+forge script script/DeployMainnet.s.sol:DeployMainnet --rpc-url "$BSC_MAINNET_RPC_URL" --broadcast --non-interactive
 ```
 
-The script sets a 1 gwei gas price because some testnet RPCs return a near-zero estimate.
+The testnet script sets a 1 gwei gas price because some testnet RPCs return a near-zero estimate.

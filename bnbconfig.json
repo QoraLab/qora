@@ -1,0 +1,57 @@
+{
+  "project": "Qora",
+  "description": "Self-custody vault for BEP-20 tokens on BNB Smart Chain. Two-key withdrawals with WOTS+ one-time signatures.",
+  "ecosystem": "BNB Chain",
+  "supportedChainIds": [56, 97],
+  "chains": [
+    {
+      "name": "BNB Smart Chain Mainnet",
+      "network": "mainnet",
+      "chainId": 56,
+      "rpc": [
+        "https://bsc-dataseed.bnbchain.org",
+        "https://bsc-rpc.publicnode.com"
+      ],
+      "explorer": "https://bscscan.com",
+      "nativeCurrency": { "symbol": "BNB", "decimals": 18 },
+      "wrappedNative": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "contracts": {
+        "QoraFactory": "0x7095cd9a5472596399194EE01e9F46c99E4C9e21",
+        "QoraVaultImplementation": "0x7169D0E1a98b5406755ac409e45d6460E14eddA9"
+      },
+      "deployTransaction": "0xeebffcb28f02540682d295b7d546deb8e878a3b989b0d4c80fb1b3e354c0a700",
+      "deployScript": "contracts/script/DeployMainnet.s.sol",
+      "bep20Tokens": {
+        "USDT": "0x55d398326f99059fF775485246999027B3197955",
+        "USDC": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+        "FDUSD": "0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409",
+        "WBNB": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+        "BTCB": "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
+        "ETH": "0x2170Ed0880ac9A755fd29B2688956BD959F933F8"
+      }
+    },
+    {
+      "name": "BNB Smart Chain Testnet",
+      "network": "testnet",
+      "chainId": 97,
+      "rpc": [
+        "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "https://bsc-testnet-rpc.publicnode.com"
+      ],
+      "explorer": "https://testnet.bscscan.com",
+      "nativeCurrency": { "symbol": "tBNB", "decimals": 18 },
+      "contracts": {
+        "QoraFactory": "0x31bB445e596605f2D65c4F7B4395967a2f1C9579",
+        "QoraVaultImplementation": "0x2B6afef5ee9B71C9571E0aB6FAB622144022151D"
+      },
+      "deployScript": "contracts/script/Deploy.s.sol",
+      "bep20Tokens": {
+        "tUSDT": "0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99",
+        "tUSDC": "0xEF475adff8B61c3E367172779717F1b1c4518AE1",
+        "tFEE": "0xfde1caF84886E070BDdf7239e2AEB6221280e0fc"
+      }
+    }
+  ],
+  "repository": "https://github.com/QoraLab/qora",
+  "license": "MIT"
+}

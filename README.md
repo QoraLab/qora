@@ -26,7 +26,7 @@
 <p>
   <a href="https://github.com/QoraLab/qora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/QoraLab/qora/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Tests" src="https://img.shields.io/badge/contract%20tests-25%20passing-2EA44F?style=flat-square" />
-  <img alt="Verified" src="https://img.shields.io/badge/source-verified%20on%20Sourcify-2EA44F?style=flat-square" />
+  <img alt="Verified" src="https://img.shields.io/badge/source-verified%20on%20BscScan-2EA44F?style=flat-square" />
   <img alt="Audit" src="https://img.shields.io/badge/audit-not%20yet-CA6A00?style=flat-square" />
 </p>
 
@@ -36,12 +36,54 @@ Qora is a self-custody vault for BEP-20 tokens on BNB Smart Chain. Every action 
 
 The second key is derived on the user's device from a separate 24-word mnemonic. It never leaves the browser or the desktop app. The verifier uses only hash functions: no elliptic curves, no pairings, no trusted setup.
 
-## What is live
+## Deployed on BNB Smart Chain
+
+Qora is built for and deployed on the **BNB Chain** ecosystem. Contracts, SDK, web app and desktop app target **BNB Smart Chain mainnet (chain ID 56)** and **BNB Smart Chain testnet (chain ID 97)** only. No other chain is configured or supported.
+
+| Network | Chain ID | Gas token | Explorer | Status |
+| --- | --- | --- | --- | --- |
+| BNB Smart Chain Mainnet | `56` | BNB | [bscscan.com](https://bscscan.com) | Live |
+| BNB Smart Chain Testnet | `97` | tBNB | [testnet.bscscan.com](https://testnet.bscscan.com) | Live |
+
+### Mainnet deployments (BSC, chain 56)
+
+| Contract | Address | Verification |
+| --- | --- | --- |
+| `QoraFactory` | [`0x7095cd9a5472596399194EE01e9F46c99E4C9e21`](https://bscscan.com/address/0x7095cd9a5472596399194EE01e9F46c99E4C9e21#code) | Verified on BscScan, Sourcify match |
+| `QoraVault` implementation | [`0x7169D0E1a98b5406755ac409e45d6460E14eddA9`](https://bscscan.com/address/0x7169D0E1a98b5406755ac409e45d6460E14eddA9#code) | Verified on BscScan, Sourcify match |
+
+Deployment transaction: [`0xeebffcb2…54c0a700`](https://bscscan.com/tx/0xeebffcb28f02540682d295b7d546deb8e878a3b989b0d4c80fb1b3e354c0a700). The factory creates one EIP-1167 `QoraVault` clone per owner with CREATE2 (`salt = owner`) and holds no power over existing vaults.
+
+### Testnet deployments (BSC testnet, chain 97)
+
+| Contract | Address | Verification |
+| --- | --- | --- |
+| `QoraFactory` | [`0x31bB445e596605f2D65c4F7B4395967a2f1C9579`](https://testnet.bscscan.com/address/0x31bB445e596605f2D65c4F7B4395967a2f1C9579#code) | Verified on BscScan |
+| `QoraVault` implementation | [`0x2B6afef5ee9B71C9571E0aB6FAB622144022151D`](https://testnet.bscscan.com/address/0x2B6afef5ee9B71C9571E0aB6FAB622144022151D#code) | Verified on BscScan |
+| `tUSDT` mock | [`0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99`](https://testnet.bscscan.com/address/0x294d9E2046cDFa033DB81EDf81DbF007d46Ffe99#code) | Verified, no value |
+| `tUSDC` mock | [`0xEF475adff8B61c3E367172779717F1b1c4518AE1`](https://testnet.bscscan.com/address/0xEF475adff8B61c3E367172779717F1b1c4518AE1#code) | Verified, no value |
+| Fee-on-transfer mock (`tFEE`) | [`0xfde1caF84886E070BDdf7239e2AEB6221280e0fc`](https://testnet.bscscan.com/address/0xfde1caF84886E070BDdf7239e2AEB6221280e0fc#code) | Verified, no value |
+
+### BNB Chain configuration evidence
+
+| File | What it configures |
+| --- | --- |
+| [`bnbconfig.json`](./bnbconfig.json) | Machine-readable BNB Chain config: chain IDs 56 and 97, BSC RPC endpoints, BscScan explorers, BNB/tBNB gas, WBNB, BEP-20 tokens, deployed addresses and deploy scripts |
+| [`apps/dapp/src/config/chains.ts`](./apps/dapp/src/config/chains.ts) | `SUPPORTED_CHAINS = [bscTestnet, bsc]` from wagmi, BSC RPC fallbacks (`bnbchain.org`, `publicnode.com`), BscScan explorer per chain |
+| [`apps/dapp/src/config/contracts.ts`](./apps/dapp/src/config/contracts.ts) | `QoraFactory` address per chain, keyed by chain ID 56 and 97 |
+| [`apps/dapp/src/config/tokens.ts`](./apps/dapp/src/config/tokens.ts) | BEP-20 token list for chain 56 (USDT, USDC, FDUSD, WBNB, BTCB, ETH) and chain 97 mocks |
+| [`apps/desktop/src/lib/chain.ts`](./apps/desktop/src/lib/chain.ts) | Desktop reads BNB Smart Chain mainnet through `viem/chains` `bsc`: vault, BEP-20 balances, BNB gas |
+| [`apps/desktop/src/lib/vault-actions.ts`](./apps/desktop/src/lib/vault-actions.ts) | Desktop writes signed transactions on `bsc`, gas paid in BNB |
+| [`contracts/script/DeployMainnet.s.sol`](./contracts/script/DeployMainnet.s.sol) | Deploys `QoraFactory` on BNB Smart Chain mainnet; expects `BSC_MAINNET_RPC_URL` |
+| [`contracts/script/Deploy.s.sol`](./contracts/script/Deploy.s.sol) | Deploys `QoraFactory` and mock BEP-20 tokens on BSC testnet |
+| [`packages/sdk/src/abi.ts`](./packages/sdk/src/abi.ts) | Factory, vault and receipt ABI used for BEP-20 deposits, transfers and ColdNotes |
+
+The vault moves **BEP-20 tokens only** (`SafeERC20`, balance-delta accounting). Gas is paid in **BNB**, block exploration uses **BscScan**, and **WBNB** is one of the default BEP-20 tokens. There is no deployment outside BNB Smart Chain.
+
+### Products
 
 | Component | State | Where |
 | --- | --- | --- |
-| `QoraFactory` | Live | BNB Smart Chain, `0x7095cd9a5472596399194EE01e9F46c99E4C9e21` |
-| `QoraVault` implementation | Live | `0x7169D0E1a98b5406755ac409e45d6460E14eddA9` |
 | Web app | Live | [app.qora.sh](https://app.qora.sh) |
 | Website and docs | Live | [qora.sh](https://qora.sh) |
 | Desktop app | Released | [Qora Desktop v0.1.3](https://github.com/QoraLab/qora/releases/tag/desktop-v0.1.3) |
@@ -186,12 +228,14 @@ The web app and the Windows desktop app were then driven end to end with real US
 
 ## Repositories
 
+`QoraLab/qora` is the official source repository of Qora and the primary repository for the BNB Chain ecosystem.
+
 | Repository | What it is |
 | --- | --- |
-| [qora](https://github.com/QoraLab/qora) | Monorepo: contracts, SDK, web app, website, desktop app |
-| [contracts](https://github.com/QoraLab/contracts) | Standalone contracts, tests, ABIs and deployment records |
+| [qora](https://github.com/QoraLab/qora) | Official monorepo: contracts, SDK, web app, website, desktop app |
+| [contracts](https://github.com/QoraLab/contracts) | Standalone Foundry project mirror with ABIs and deployment records |
 | [whitepaper](https://github.com/QoraLab/whitepaper) | Protocol and product whitepaper, Markdown and PDF |
-| [QoraLab](https://github.com/QoraLab/QoraLab) | This profile and the public index |
+| [QoraLab](https://github.com/QoraLab/QoraLab) | Organization profile and the public index |
 
 ## Links
 
